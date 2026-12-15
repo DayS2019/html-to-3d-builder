@@ -1,13 +1,19 @@
 name: Auto Build Windows EXE & Android AAB
 
 on:
-  push:
-    paths:
-      - 'output/**'
   workflow_dispatch:
+  push:
+    branches: [ "main" ]
+    paths:
+      - 'output/upgraded_game.html'
+      - 'output/assets/**'
+
+permissions:
+  contents: write
 
 jobs:
   build-windows-exe:
+    name: Build Windows Portable EXE
     runs-on: windows-latest
     steps:
       - name: Checkout Repository
@@ -18,64 +24,71 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Prepare Electron Wrapper
+      - name: Prepare Electron Desktop App
+        shell: pwsh
         run: |
-          mkdir win_app
-          Copy-Item "output\upgraded_game.html" "win_app\index.html"
-          if (Test-Path "output\assets") {
-            Copy-Item "output\assets" "win_app\assets" -Recurse
+          New-Item -ItemType Directory -Force -Path "dist_win\app\assets" | Out-Null
+          Copy-Item "output\upgraded_game.html" "dist_win\app\index.html" -Force
+          if (Test-Path "output\assets\*") {
+            Copy-Item "output\assets\*" "dist_win\app\assets\" -Recurse -Force
           }
-          Set-Location win_app
-          @'
+
+          $pkgJson = @'
           {
             "name": "upgraded-3d-game",
             "version": "1.0.0",
             "main": "main.js",
             "scripts": {
-              "dist": "electron-builder --win portable"
+              "pack": "electron-builder --win portable --x64"
             },
             "devDependencies": {
               "electron": "^31.0.0",
-              "electron-builder": "^25.1.8"
-            },
-            "build": {
-              "appId": "com.studio.upgraded3dgame",
-              "productName": "Upgraded3DGame",
-              "win": {
-                "target": "portable"
-              }
+              "electron-builder": "^24.13.3"
             }
           }
-          '@ | Out-File -Encoding utf8 package.json
+          '@
+          Set-Content -Path "dist_win\package.json" -Value $pkgJson -Encoding UTF8
 
-          @'
+          $mainJs = @'
           const { app, BrowserWindow } = require('electron');
-          app.whenReady().then(() => {
+          const path = require('path');
+
+          function createWindow() {
             const win = new BrowserWindow({
               width: 1280,
               height: 720,
-              fullscreen: true,
+              fullscreen: false,
               autoHideMenuBar: true,
-              webPreferences: { nodeIntegration: false }
+              backgroundColor: '#000000',
+              webPreferences: {
+                nodeIntegration: false,
+                contextIsolation: true
+              }
             });
-            win.loadFile('index.html');
-          });
-          app.on('window-all-closed', () => app.quit());
-          '@ | Out-File -Encoding utf8 main.js
+            win.loadFile(path.join(__dirname, 'app', 'index.html'));
+          }
 
-      - name: Build Portable Windows EXE
-        working-directory: win_app
+          app.whenReady().then(createWindow);
+          app.on('window-all-closed', () => {
+            if (process.platform !== 'darwin') app.quit();
+          });
+          '@
+          Set-Content -Path "dist_win\main.js" -Value $mainJs -Encoding UTF8
+
+      - name: Install & Package Portable EXE
+        working-directory: dist_win
         run: |
           npm install --no-audit --no-fund
-          npx electron-builder --win portable --x64
+          npm run pack
 
       - name: Upload Windows EXE Artifact
         uses: actions/upload-artifact@v4
         with:
           name: Windows-Game-EXE
-          path: win_app/dist/*.exe
+          path: dist_win/dist/*.exe
 
   build-android-aab:
+    name: Build Android Signed AAB
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
@@ -94,13 +107,16 @@ jobs:
 
       - name: Prepare Capacitor Android Project
         run: |
-          mkdir -p android_app/www
-          cp output/upgraded_game.html android_app/www/index.html
-          if [ -d "output/assets" ]; then cp -r output/assets android_app/www/; fi
-          cd android_app
+          mkdir -p dist_android/www/assets
+          cp output/upgraded_game.html dist_android/www/index.html
+          if [ -d "output/assets" ] && [ "$(ls -A output/assets)" ]; then
+            cp -r output/assets/* dist_android/www/assets/
+          fi
+
+          cd dist_android
           cat << 'EOF' > package.json
           {
-            "name": "upgraded-3d-game",
+            "name": "upgraded-3d-game-android",
             "version": "1.0.0",
             "dependencies": {
               "@capacitor/core": "^6.0.0",
@@ -110,18 +126,68 @@ jobs:
           }
           EOF
           npm install --no-audit --no-fund
-          npx cap init "Upgraded3DGame" "com.studio.upgraded3dgame" --web-dir www
+          npx cap init "Upgraded3DGame" "com.zapstudio.upgradedgame" --web-dir=www
           npx cap add android
 
       - name: Generate Release Keystore & Build Signed AAB
-        working-directory: android_app/android
+        working-directory: dist_android/android
         run: |
+          keytool -genkey -v -keystore release.keystore -alias gamekey -keyalg RSA -keysize 2048 -validity 10000 -storepass android123 -keypass android123 -dname "CN=ZapStudio, OU=Games, O=ZapStudio, L=Bandung, S=JawaBarat, C=ID"
           chmod +x gradlew
-          keytool -genkey -v -keystore release.keystore -alias gamekey -keyalg RSA -keysize 2048 -validity 10000 -storepass studio1234 -keypass studio1234 -dname "CN=Studio, OU=GameDev, O=ZapStudio, L=Bandung, S=JawaBarat, C=ID"
-          ./gradlew bundleRelease -Pandroid.injected.signing.store.file=$(pwd)/release.keystore -Pandroid.injected.signing.store.password=studio1234 -Pandroid.injected.signing.key.alias=gamekey -Pandroid.injected.signing.key.password=studio1234
+          ./gradlew bundleRelease \
+            -Pandroid.injected.signing.store.file=$(pwd)/release.keystore \
+            -Pandroid.injected.signing.store.password=android123 \
+            -Pandroid.injected.signing.key.alias=gamekey \
+            -Pandroid.injected.signing.key.password=android123
 
       - name: Upload Android AAB Artifact
         uses: actions/upload-artifact@v4
         with:
           name: Android-Game-AAB
-          path: android_app/android/app/build/outputs/bundle/release/*.aab
+          path: dist_android/android/app/build/outputs/bundle/release/*.aab
+
+  create-github-release:
+    name: Auto Publish Release & Email Notification
+    needs: [build-windows-exe, build-android-aab]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Download Windows EXE
+        uses: actions/download-artifact@v4
+        with:
+          name: Windows-Game-EXE
+          path: release_files/win
+
+      - name: Download Android AAB
+        uses: actions/download-artifact@v4
+        with:
+          name: Android-Game-AAB
+          path: release_files/android
+
+      - name: Bundle All Release Assets (EXE + AAB + Metadata + Screenshots)
+        run: |
+          mkdir -p release_bundle
+          cp release_files/win/*.exe release_bundle/ || true
+          cp release_files/android/*.aab release_bundle/ || true
+          cp output/upgraded_game.html release_bundle/ || true
+          cp output/store_metadata.txt release_bundle/ || true
+          if [ -d "output/screenshots" ] && [ "$(ls -A output/screenshots)" ]; then
+            zip -r release_bundle/store_screenshots.zip output/screenshots/
+          fi
+          zip -r release_bundle/FULL_STORE_PACKAGE.zip release_bundle/
+
+      - name: Publish to GitHub Releases (Triggers Automatic Email Notification)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: "Game Build #${{ github.run_number }} (EXE + AAB + Metadata + Screenshots)"
+          body: |
+            Build otomatis selesai! Semua paket siap publikasi terlampir di bawah ini:
+            - **FULL_STORE_PACKAGE.zip** (Semua file digabung jadi 1 unduhan)
+            - **File .exe** (Windows Desktop Portable)
+            - **File .aab** (Android Signed Bundle untuk Google Play Store & Amazon Appstore)
+            - **store_metadata.txt** & **store_screenshots.zip**
+          files: |
+            release_bundle/*
