@@ -56,14 +56,10 @@ jobs:
             "name": "zapsclap-game",
             "version": "1.0.0",
             "main": "main.js",
-            "build": {
-              "appId": "${{ steps.cfg.outputs.pkg }}",
-              "productName": "${{ steps.cfg.outputs.title }}",
-              "win": { "target": "portable" }
-            }
+            "build": { "appId": "${{ steps.cfg.outputs.pkg }}", "productName": "${{ steps.cfg.outputs.title }}", "win": { "target": "portable" } }
           }
           EOF
-          npm install electron electron-builder --save-dev
+          npm install electron@28 electron-builder@24 --save-dev
           npx electron-builder --win portable
 
       - name: Build Signed Android AAB & APK + Keystore
@@ -77,7 +73,6 @@ jobs:
           npx cap sync android
           keytool -genkey -v -keystore upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload -storepass ZapStudio2026 -keypass ZapStudio2026 -dname "CN=ZapSclap Studio, O=ZapSclap, C=ID"
           cd android
-          chmod +x gradlew
           ./gradlew bundleRelease assembleRelease -Pandroid.injected.signing.store.file=../upload-keystore.jks -Pandroid.injected.signing.store.password=ZapStudio2026 -Pandroid.injected.signing.key.alias=upload -Pandroid.injected.signing.key.password=ZapStudio2026
 
       - name: Gabungkan Semua ke FULL_STORE_PACKAGE.zip
@@ -90,6 +85,7 @@ jobs:
           cp android_app/upload-keystore.jks bundle/ || true
           cp output/upgraded_game.html bundle/ || true
           cp output/store_metadata.txt bundle/ || true
+          cp -r output/screenshots bundle/ || true
           cat << EOF > bundle/KEYSTORE_INFO.txt
           Order ID: ${{ steps.cfg.outputs.oid }}
           Game Title: ${{ steps.cfg.outputs.title }}
