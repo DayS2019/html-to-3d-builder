@@ -19,22 +19,48 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Build Windows Desktop App
+      - name: Read Order Config
+        id: cfg
+        shell: pwsh
         run: |
-          mkdir win_app
-          mkdir win_app\www
-          copy output\upgraded_game.html win_app\www\index.html
-          cd win_app
-          echo {"name":"zapsclap-game","version":"1.0.0","main":"main.js"} > package.json
-          echo const { app, BrowserWindow } = require('electron'); app.whenReady().then(() => { const win = new BrowserWindow({ width: 1280, height: 720, autoHideMenuBar: true }); win.loadFile('www/index.html'); }); > main.js
-          npm install electron@28.3.3 @electron/packager --save-dev
-          npx electron-packager . ZapSclapGame --platform=win32 --arch=x64 --out=dist --overwrite
+          $title = node -e "try{const c=require('./output/order_config.json');console.log((c.gameTitle||'ZapSclapGame').replace(/[^a-zA-Z0-9_-]/g,'')||'ZapSclapGame')}catch(e){console.log('ZapSclapGame')}"
+          "title=$title" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+
+      - name: Build Windows Portable EXE
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path win_app/www | Out-Null
+          Copy-Item output/upgraded_game.html win_app/www/index.html
+          Set-Location win_app
+          @'
+const { app, BrowserWindow } = require('electron');
+app.whenReady().then(() => {
+  const win = new BrowserWindow({
+    width: 1280,
+    height: 720,
+    autoHideMenuBar: true,
+    webPreferences: { nodeIntegration: false, contextIsolation: true }
+  });
+  win.loadFile('www/index.html');
+});
+app.on('window-all-closed', () => app.quit());
+'@ | Set-Content -Encoding UTF8 main.js
+          @'
+{
+  "name": "zapsclap-game",
+  "version": "1.0.0",
+  "main": "main.js"
+}
+'@ | Set-Content -Encoding UTF8 package.json
+          npm install electron@28.3.3 @electron/packager@18.3.1 --no-audit --no-fund
+          npx electron-packager . "${{ steps.cfg.outputs.title }}" --platform=win32 --arch=x64 --out=dist --overwrite
+          Compress-Archive -Path "dist/*" -DestinationPath "../Windows-Game-EXE.zip" -Force
 
       - name: Upload Windows Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: win-output
-          path: win_app/dist/ZapSclapGame-win32-x64
+          name: Windows-Game-EXE
+          path: Windows-Game-EXE.zip
 
   build-android:
     runs-on: ubuntu-latest
@@ -50,33 +76,25 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Baca Konfigurasi Order
+      - uses: android-actions/setup-android@v3
+
+      - name: Read Order Config
         id: cfg
         run: |
-          TITLE="ZapSclap Game"
-          PKG="com.zapstudio.upgraded3dgame"
-          OID="STUDIO-BUILD"
-          if [ -f output/order_config.json ]; then
-            RAW_TITLE=$(jq -r '.gameTitle // empty' output/order_config.json 2>/dev/null || true)
-            RAW_PKG=$(jq -r '.packageId // empty' output/order_config.json 2>/dev/null || true)
-            RAW_OID=$(jq -r '.orderId // empty' output/order_config.json 2>/dev/null || true)
-            [ -n "$RAW_TITLE" ] && TITLE=$(echo "$RAW_TITLE" | tr -cd '[:alnum:] _-')
-            [ -n "$RAW_PKG" ] && PKG=$(echo "$RAW_PKG" | tr -cd '[:alnum:]._')
-            [ -n "$RAW_OID" ] && OID=$(echo "$RAW_OID" | tr -cd '[:alnum:]-_')
-          fi
-          [ -z "$TITLE" ] && TITLE="ZapSclap Game"
-          [ -z "$PKG" ] && PKG="com.zapstudio.upgraded3dgame"
+          TITLE=$(node -e "try{const c=require('./output/order_config.json');console.log((c.gameTitle||'ZapSclap Game').replace(/[^a-zA-Z0-9 ]/g,'').trim()||'ZapSclap Game')}catch(e){console.log('ZapSclap Game')}")
+          PKG=$(node -e "try{const c=require('./output/order_config.json');const p=(c.packageId||'').replace(/[^a-zA-Z0-9._]/g,'');console.log(p.includes('.')?p:'com.zapstudio.upgraded3dgame')}catch(e){console.log('com.zapstudio.upgraded3dgame')}")
+          OID=$(node -e "try{const c=require('./output/order_config.json');console.log(c.orderId||'STUDIO-BUILD')}catch(e){console.log('STUDIO-BUILD')}")
           echo "title=$TITLE" >> $GITHUB_OUTPUT
           echo "pkg=$PKG" >> $GITHUB_OUTPUT
           echo "oid=$OID" >> $GITHUB_OUTPUT
 
-      - name: Build Signed Android AAB & APK + Keystore
+      - name: Build Signed Android AAB, APK & Keystore
         run: |
           mkdir -p android_app/www
           cp output/upgraded_game.html android_app/www/index.html
           cd android_app
           npm init -y
-          npm install @capacitor/core@5.7.8 @capacitor/cli@5.7.8 @capacitor/android@5.7.8
+          npm install @capacitor/core@5.7.8 @capacitor/cli@5.7.8 @capacitor/android@5.7.8 --no-audit --no-fund
           npx cap init "${{ steps.cfg.outputs.title }}" "${{ steps.cfg.outputs.pkg }}" --web-dir=www
           npx cap add android
           npx cap sync android
@@ -85,13 +103,13 @@ jobs:
           chmod +x gradlew
           ./gradlew bundleRelease assembleRelease -Pandroid.injected.signing.store.file=../upload-keystore.jks -Pandroid.injected.signing.store.password=ZapStudio2026 -Pandroid.injected.signing.key.alias=upload -Pandroid.injected.signing.key.password=ZapStudio2026
 
-      - name: Siapkan Folder Output Android
+      - name: Prepare Android Bundle
         run: |
-          mkdir -p android_out
-          cp android_app/android/app/build/outputs/bundle/release/*.aab android_out/app-release.aab
-          cp android_app/android/app/build/outputs/apk/release/*.apk android_out/app-release.apk
-          cp android_app/upload-keystore.jks android_out/upload-keystore.jks
-          cat << EOF > android_out/KEYSTORE_INFO.txt
+          mkdir -p android_bundle
+          cp android_app/android/app/build/outputs/bundle/release/*.aab android_bundle/app-release.aab
+          cp android_app/android/app/build/outputs/apk/release/*.apk android_bundle/app-release.apk
+          cp android_app/upload-keystore.jks android_bundle/
+          cat << EOF > android_bundle/KEYSTORE_INFO.txt
           Order ID: ${{ steps.cfg.outputs.oid }}
           Game Title: ${{ steps.cfg.outputs.title }}
           Package ID: ${{ steps.cfg.outputs.pkg }}
@@ -103,8 +121,8 @@ jobs:
       - name: Upload Android Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: android-output
-          path: android_out
+          name: Android-Game-AAB
+          path: android_bundle/
 
   package-and-release:
     needs: [build-windows, build-android]
@@ -113,27 +131,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/download-artifact@v4
+      - name: Download All Artifacts
+        uses: actions/download-artifact@v4
         with:
-          path: downloaded_artifacts
-        continue-on-error: true
+          path: collected
 
-      - name: Kemas FULL_STORE_PACKAGE.zip
+      - name: Create FULL_STORE_PACKAGE.zip
         run: |
-          mkdir -p bundle/Windows-Game
-          cp -r downloaded_artifacts/win-output/* bundle/Windows-Game/ 2>/dev/null || true
-          cp downloaded_artifacts/android-output/* bundle/ 2>/dev/null || true
-          cp output/upgraded_game.html bundle/ 2>/dev/null || true
-          cp output/store_metadata.txt bundle/ 2>/dev/null || true
-          if [ -d output/screenshots ]; then
-            zip -r bundle/store_screenshots.zip output/screenshots/ 2>/dev/null || true
+          mkdir -p final_pkg
+          cp -r collected/* final_pkg/ 2>/dev/null || true
+          cp output/upgraded_game.html final_pkg/ 2>/dev/null || true
+          cp output/store_metadata.txt final_pkg/ 2>/dev/null || true
+          if [ -d "output/screenshots" ]; then
+            zip -r final_pkg/store_screenshots.zip output/screenshots/
           fi
-          cd bundle && zip -r ../FULL_STORE_PACKAGE.zip .
+          cd final_pkg && zip -r ../FULL_STORE_PACKAGE.zip .
 
-      - name: Terbitkan ke GitHub Releases
+      - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          name: "Build #${{ github.run_number }} (Windows + Android)"
+          name: "Game Build #${{ github.run_number }} (EXE + AAB + Keystore)"
           make_latest: true
           files: FULL_STORE_PACKAGE.zip
