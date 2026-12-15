@@ -28,64 +28,75 @@ jobs:
         id: cfg
         run: |
           if [ -f output/order_config.json ]; then
-            TITLE=$(jq -r '.gameTitle // "ZapSclap Game"' output/order_config.json)
-            PKG=$(jq -r '.packageId // "com.zapstudio.upgraded3dgame"' output/order_config.json)
-            OID=$(jq -r '.orderId // "STUDIO-BUILD"' output/order_config.json)
+            TITLE=$(jq -r '.gameTitle // "ZapSclap Game"' output/order_config.json | tr -cd '[:alnum:] _-')
+            PKG=$(jq -r '.packageId // "com.zapstudio.upgraded3dgame"' output/order_config.json | tr -cd '[:alnum:]._')
+            OID=$(jq -r '.orderId // "STUDIO-BUILD"' output/order_config.json | tr -cd '[:alnum:]-_')
           else
             TITLE="ZapSclap Game"
             PKG="com.zapstudio.upgraded3dgame"
             OID="STUDIO-BUILD"
           fi
+          [ -z "$TITLE" ] && TITLE="ZapSclap Game"
+          [ -z "$PKG" ] && PKG="com.zapstudio.upgraded3dgame"
           echo "title=$TITLE" >> $GITHUB_OUTPUT
           echo "pkg=$PKG" >> $GITHUB_OUTPUT
           echo "oid=$OID" >> $GITHUB_OUTPUT
 
       - name: Build Windows Portable EXE
         run: |
-          mkdir -p win_app/www && cd win_app
-          cp ../output/upgraded_game.html www/index.html
-          cat << 'EOF' > main.js
+          mkdir -p win_app/www
+          cp output/upgraded_game.html win_app/www/index.html
+          cat << 'EOF' > win_app/main.js
           const { app, BrowserWindow } = require('electron');
           app.whenReady().then(() => {
             const win = new BrowserWindow({ width: 1280, height: 720, autoHideMenuBar: true });
             win.loadFile('www/index.html');
           });
           EOF
-          cat << EOF > package.json
+          cat << 'EOF' > win_app/package.json
           {
             "name": "zapsclap-game",
             "version": "1.0.0",
             "main": "main.js",
-            "build": { "appId": "${{ steps.cfg.outputs.pkg }}", "productName": "${{ steps.cfg.outputs.title }}", "win": { "target": "portable" } }
+            "build": {
+              "appId": "com.zapstudio.upgraded3dgame",
+              "productName": "ZapSclap-Game",
+              "win": { "target": "portable" }
+            }
           }
           EOF
-          npm install electron@28 electron-builder@24 --save-dev
+          cd win_app
+          npm install electron@28.3.3 electron-builder@24.13.3 --save-dev
           npx electron-builder --win portable
 
       - name: Build Signed Android AAB & APK + Keystore
         run: |
-          mkdir -p android_app/www && cd android_app
-          cp ../output/upgraded_game.html www/index.html
+          mkdir -p android_app/www
+          cp output/upgraded_game.html android_app/www/index.html
+          cd android_app
           npm init -y
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npm install @capacitor/core@6.1.2 @capacitor/cli@6.1.2 @capacitor/android@6.1.2
           npx cap init "${{ steps.cfg.outputs.title }}" "${{ steps.cfg.outputs.pkg }}" --web-dir=www
           npx cap add android
           npx cap sync android
           keytool -genkey -v -keystore upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload -storepass ZapStudio2026 -keypass ZapStudio2026 -dname "CN=ZapSclap Studio, O=ZapSclap, C=ID"
           cd android
+          chmod +x gradlew
           ./gradlew bundleRelease assembleRelease -Pandroid.injected.signing.store.file=../upload-keystore.jks -Pandroid.injected.signing.store.password=ZapStudio2026 -Pandroid.injected.signing.key.alias=upload -Pandroid.injected.signing.key.password=ZapStudio2026
 
       - name: Gabungkan Semua ke FULL_STORE_PACKAGE.zip
         if: always()
         run: |
           mkdir -p bundle
-          cp win_app/dist/*.exe bundle/ || true
-          cp android_app/android/app/build/outputs/bundle/release/*.aab bundle/app-release.aab || true
-          cp android_app/android/app/build/outputs/apk/release/*.apk bundle/app-release.apk || true
-          cp android_app/upload-keystore.jks bundle/ || true
-          cp output/upgraded_game.html bundle/ || true
-          cp output/store_metadata.txt bundle/ || true
-          cp -r output/screenshots bundle/ || true
+          cp win_app/dist/*.exe bundle/ 2>/dev/null || true
+          cp android_app/android/app/build/outputs/bundle/release/*.aab bundle/app-release.aab 2>/dev/null || true
+          cp android_app/android/app/build/outputs/apk/release/*.apk bundle/app-release.apk 2>/dev/null || true
+          cp android_app/upload-keystore.jks bundle/ 2>/dev/null || true
+          cp output/upgraded_game.html bundle/ 2>/dev/null || true
+          cp output/store_metadata.txt bundle/ 2>/dev/null || true
+          if [ -d output/screenshots ]; then
+            zip -r bundle/store_screenshots.zip output/screenshots/ 2>/dev/null || true
+          fi
           cat << EOF > bundle/KEYSTORE_INFO.txt
           Order ID: ${{ steps.cfg.outputs.oid }}
           Game Title: ${{ steps.cfg.outputs.title }}
