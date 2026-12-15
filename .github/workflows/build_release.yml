@@ -17,19 +17,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Build Windows Portable EXE
+      - name: Build Windows EXE
+        shell: bash
         run: |
-          mkdir win_app\www
-          copy output\upgraded_game.html win_app\www\index.html
+          mkdir -p win_app/www
+          cp output/upgraded_game.html win_app/www/index.html
           cd win_app
-          python -c "import json; open('package.json','w').write(json.dumps({'name':'zapsclap-game','version':'1.0.0','main':'main.js'}))"
-          python -c "open('main.js','w').write('const{app,BrowserWindow}=require("electron");app.whenReady().then(()=>{const w=new BrowserWindow({width:1280,height:720,autoHideMenuBar:true});w.loadFile("www/index.html")});')"
-          npm install electron@28.3.3 @electron/packager@18.3.3 --save-dev
-          npx electron-packager . ZapSclapGame --platform=win32 --arch=x64 --out=dist --overwrite
+          printf 'const {app,BrowserWindow}=require("electron");app.whenReady().then(()=>{const w=new BrowserWindow({width:1280,height:720,autoHideMenuBar:true});w.loadFile("www/index.html");});\n' > main.js
+          printf '{"name":"zapsclap-game","version":"1.0.0","main":"main.js"}\n' > package.json
+          npm install electron@28.3.3 @electron/packager@18.3.3
+          npx electron-packager . "ZapSclap-Game" --platform=win32 --arch=x64 --out=dist --overwrite
       - uses: actions/upload-artifact@v4
         with:
-          name: win-exe
-          path: win_app/dist/ZapSclapGame-win32-x64/
+          name: windows-exe-dist
+          path: win_app/dist/
 
   build-android:
     runs-on: ubuntu-latest
@@ -42,23 +43,23 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Build Signed Android AAB & APK + Keystore
+      - name: Build Signed Android AAB & APK
         run: |
           mkdir -p android_app/www
           cp output/upgraded_game.html android_app/www/index.html
           cd android_app
-          python3 -c "import json,os; cfg=json.load(open('../output/order_config.json')) if os.path.exists('../output/order_config.json') else {}; title=''.join(c for c in cfg.get('gameTitle','ZapSclap Game') if c.isalnum() or c==' ').strip() or 'ZapSclap Game'; pkg=''.join(c for c in cfg.get('packageId','com.zapstudio.upgraded3dgame') if c.isalnum() or c=='.').strip() or 'com.zapstudio.upgraded3dgame'; open('package.json','w').write(json.dumps({'name':'zapsclap-game','version':'1.0.0'})); open('capacitor.config.json','w').write(json.dumps({'appId':pkg,'appName':title,'webDir':'www'}))"
+          printf '{"name":"zapsclap-game","version":"1.0.0"}\n' > package.json
           npm install @capacitor/core@5.7.8 @capacitor/cli@5.7.8 @capacitor/android@5.7.8
+          npx cap init "ZapSclap Game" "com.zapstudio.upgraded3dgame" --web-dir=www
           npx cap add android
           npx cap sync android
-          python3 -c "p='android/variables.gradle'; s=open(p).read().replace('compileSdkVersion = 33','compileSdkVersion = 34').replace('targetSdkVersion = 33','targetSdkVersion = 34'); open(p,'w').write(s)"
           keytool -genkey -v -keystore upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload -storepass ZapStudio2026 -keypass ZapStudio2026 -dname "CN=ZapSclap Studio, O=ZapSclap, C=ID"
           cd android
           chmod +x gradlew
           ./gradlew bundleRelease assembleRelease -Pandroid.injected.signing.store.file=../upload-keystore.jks -Pandroid.injected.signing.store.password=ZapStudio2026 -Pandroid.injected.signing.key.alias=upload -Pandroid.injected.signing.key.password=ZapStudio2026
       - uses: actions/upload-artifact@v4
         with:
-          name: android-aab
+          name: android-aab-dist
           path: |
             android_app/android/app/build/outputs/bundle/release/*.aab
             android_app/android/app/build/outputs/apk/release/*.apk
@@ -73,23 +74,16 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: all_artifacts
-        continue-on-error: true
-      - name: Gabungkan Semua ke FULL_STORE_PACKAGE.zip
+      - name: Pack FULL_STORE_PACKAGE.zip
         run: |
-          mkdir -p bundle/Windows-Game
-          cp -r all_artifacts/win-exe/* bundle/Windows-Game/ 2>/dev/null || true
-          cp all_artifacts/android-aab/*.aab bundle/app-release.aab 2>/dev/null || true
-          cp all_artifacts/android-aab/*.apk bundle/app-release.apk 2>/dev/null || true
-          cp all_artifacts/android-aab/upload-keystore.jks bundle/ 2>/dev/null || true
+          mkdir -p bundle
+          cp -r all_artifacts/windows-exe-dist/* bundle/ 2>/dev/null || true
+          cp all_artifacts/android-aab-dist/*.aab bundle/app-release.aab 2>/dev/null || true
+          cp all_artifacts/android-aab-dist/*.apk bundle/app-release.apk 2>/dev/null || true
+          cp all_artifacts/android-aab-dist/upload-keystore.jks bundle/ 2>/dev/null || true
           cp output/upgraded_game.html bundle/ 2>/dev/null || true
           cp output/store_metadata.txt bundle/ 2>/dev/null || true
-          python3 -c "import json,os; cfg=json.load(open('output/order_config.json')) if os.path.exists('output/order_config.json') else {}; open('bundle/KEYSTORE_INFO.txt','w').write('Order ID: '+cfg.get('orderId','STUDIO-BUILD')+'
-Game Title: '+cfg.get('gameTitle','ZapSclap Game')+'
-Package ID: '+cfg.get('packageId','com.zapstudio.upgraded3dgame')+'
-Keystore File: upload-keystore.jks
-Key Alias: upload
-Store & Key Password: ZapStudio2026
-')"
+          printf "Keystore File = upload-keystore.jks\nKey Alias = upload\nStore & Key Password = ZapStudio2026\nPackage Name = com.zapstudio.upgraded3dgame\n" > bundle/KEYSTORE_INFO.txt
           cd bundle && zip -r ../FULL_STORE_PACKAGE.zip .
       - uses: softprops/action-gh-release@v2
         with:
