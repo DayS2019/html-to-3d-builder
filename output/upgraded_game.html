@@ -152,19 +152,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <style>
   html, body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    min-height: 100dvh;
-    overflow-x: hidden;
-    overflow-y: auto;
-    box-sizing: border-box;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
     -webkit-tap-highlight-color: transparent;
   }
-  canvas {
-    max-width: 100% !important;
-    height: auto;
-    display: block;
+  #studio-autofit-stage {
+    transform-origin: top center;
+    width: 100%;
     margin: 0 auto;
   }
   
@@ -1808,8 +1806,10 @@
 
 <script>
 (function() {
+  const SHOULD_CLEAN = true;
+
   function removeWebsiteClutter() {
-    const exactBadTexts = ["ADVERTISEMENT", "SPONSOR", "PORTAL", "ALL RIGHTS RESERVED", "PRIVACY POLICY", "TERMS OF SERVICE"];
+    if (!SHOULD_CLEAN) return;
     document.querySelectorAll("a, span, small, p, div, button").forEach(el => {
       if (el.querySelector("canvas") || el.querySelectorAll("button").length > 1) return;
       const txt = (el.innerText || "").trim().toUpperCase();
@@ -1821,142 +1821,182 @@
       }
     });
   }
+
+  function autoFitViewport() {
+    let stage = document.getElementById("studio-autofit-stage");
+    if (!stage) {
+      stage = document.createElement("div");
+      stage.id = "studio-autofit-stage";
+      while (document.body.firstChild) {
+        stage.appendChild(document.body.firstChild);
+      }
+      document.body.appendChild(stage);
+    }
+    stage.style.transform = "scale(1)";
+    stage.style.width = "100%";
+
+    const availW = window.innerWidth;
+    const availH = window.innerHeight;
+    const contentW = Math.max(stage.scrollWidth, availW);
+    const contentH = stage.scrollHeight;
+
+    if (contentH > 0 && availH > 0) {
+      const scaleX = availW / contentW;
+      const scaleY = availH / contentH;
+      const scale = Math.min(scaleX, scaleY, 1);
+      if (scale < 0.995) {
+        stage.style.transform = "scale(" + scale.toFixed(4) + ")";
+        stage.style.width = (100 / scale).toFixed(2) + "%";
+        stage.style.marginLeft = "-" + (((100 / scale) - 100) / 2).toFixed(2) + "%";
+      } else {
+        stage.style.transform = "scale(1)";
+        stage.style.width = "100%";
+        stage.style.marginLeft = "0";
+      }
+    }
+  }
+
   window.addEventListener("DOMContentLoaded", () => {
     removeWebsiteClutter();
-    window.dispatchEvent(new Event("resize"));
+    autoFitViewport();
+    setTimeout(autoFitViewport, 250);
+    setTimeout(autoFitViewport, 800);
   });
-  setInterval(removeWebsiteClutter, 1200);
+  window.addEventListener("resize", () => {
+    autoFitViewport();
+  });
+  setInterval(() => {
+    removeWebsiteClutter();
+    autoFitViewport();
+  }, 1200);
 })();
 </script>
 
 <script type="module">
-import * as THREE from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.module.min.js';
+import * as THREE from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.module.js';
 
-export function upgradePlayer(scene) {
-    let playerObj = null;
+window.addEventListener('DOMContentLoaded', () => {
+  const checkScene = setInterval(() => {
+    if (typeof window.scene !== 'undefined' || (window.game && window.game.scene)) {
+      const scene = window.scene || window.game.scene;
+      clearInterval(checkScene);
+      
+      const hemiLight = new THREE.HemisphereLight(0xffffff, 0x444444, 1.5);
+      hemiLight.position.set(0, 20, 0);
+      scene.add(hemiLight);
 
-    scene.traverse((child) => {
+      let playerMesh = null;
+      scene.traverse((child) => {
         if (child.isMesh && (child.name.toLowerCase().includes('player') || child.name.toLowerCase().includes('character') || child.geometry instanceof THREE.BoxGeometry)) {
-            if (!playerObj) {
-                playerObj = child;
-            }
+          if (!playerMesh && child.parent === scene) {
+            playerMesh = child;
+          }
         }
-    });
+      });
 
-    if (playerObj) {
-        playerObj.visible = false;
-    }
+      if (playerMesh) {
+        playerMesh.visible = false;
+      }
 
-    const knightGroup = new THREE.Group();
-    knightGroup.scale.set(1.0, 1.0, 1.0);
-    knightGroup.position.set(0, 0.0, 0);
-    knightGroup.rotation.y = 0.0;
+      const futuristicKnight = new THREE.Group();
+      futuristicKnight.name = "FuturisticKnight3D";
 
-    const armorMaterial = new THREE.MeshStandardMaterial({
-        color: 0x1e40af,
+      const armorMaterial = new THREE.MeshStandardMaterial({
+        color: 0x0055ff,
         metalness: 0.9,
-        roughness: 0.2
-    });
+        roughness: 0.2,
+        emissive: 0x001133
+      });
 
-    const accentMaterial = new THREE.MeshStandardMaterial({
-        color: 0x38bdf8,
+      const darkMetalMaterial = new THREE.MeshStandardMaterial({
+        color: 0x111111,
         metalness: 0.8,
-        roughness: 0.3
-    });
+        roughness: 0.4
+      });
 
-    const visorMaterial = new THREE.MeshStandardMaterial({
+      const energyBladeMaterial = new THREE.MeshStandardMaterial({
         color: 0x00ffff,
         emissive: 0x00ffff,
         emissiveIntensity: 2.0,
-        metalness: 0.5,
-        roughness: 0.1
-    });
+        metalness: 0.1,
+        roughness: 0.1,
+        transparent: true,
+        opacity: 0.9
+      });
 
-    const swordMaterial = new THREE.MeshStandardMaterial({
-        color: 0xffffff,
-        emissive: 0x38bdf8,
+      const visorMaterial = new THREE.MeshStandardMaterial({
+        color: 0xff0055,
+        emissive: 0xff0055,
         emissiveIntensity: 3.0,
-        metalness: 1.0,
         roughness: 0.1
-    });
+      });
 
-    const bodyGeo = new THREE.CylinderGeometry(0.3, 0.2, 0.8, 8);
-    const bodyMesh = new THREE.Mesh(bodyGeo, armorMaterial);
-    bodyMesh.position.y = 0.6;
-    bodyMesh.castShadow = true;
-    knightGroup.add(bodyMesh);
+      const torsoGeo = new THREE.CylinderGeometry(0.4, 0.3, 0.8, 8);
+      const torso = new THREE.Mesh(torsoGeo, armorMaterial);
+      torso.position.y = 0.9;
+      futuristicKnight.add(torso);
 
-    const chestGeo = new THREE.BoxGeometry(0.4, 0.4, 0.3);
-    const chestMesh = new THREE.Mesh(chestGeo, accentMaterial);
-    chestMesh.position.set(0, 0.7, 0.05);
-    knightGroup.add(chestMesh);
+      const headGeo = new THREE.BoxGeometry(0.35, 0.35, 0.35);
+      const head = new THREE.Mesh(headGeo, darkMetalMaterial);
+      head.position.y = 1.45;
+      futuristicKnight.add(head);
 
-    const headGeo = new THREE.SphereGeometry(0.2, 16, 16);
-    const headMesh = new THREE.Mesh(headGeo, armorMaterial);
-    headMesh.position.y = 1.2;
-    knightGroup.add(headMesh);
+      const visorGeo = new THREE.BoxGeometry(0.36, 0.1, 0.2);
+      const visor = new THREE.Mesh(visorGeo, visorMaterial);
+      visor.position.set(0, 1.48, 0.1);
+      futuristicKnight.add(visor);
 
-    const visorGeo = new THREE.BoxGeometry(0.25, 0.08, 0.15);
-    const visorMesh = new THREE.Mesh(visorGeo, visorMaterial);
-    visorMesh.position.set(0, 1.2, 0.1);
-    knightGroup.add(visorMesh);
+      const shoulderGeo = new THREE.SphereGeometry(0.22, 8, 8);
+      const leftShoulder = new THREE.Mesh(shoulderGeo, armorMaterial);
+      leftShoulder.position.set(-0.45, 1.15, 0);
+      futuristicKnight.add(leftShoulder);
 
-    const armGeo = new THREE.CylinderGeometry(0.08, 0.08, 0.6, 8);
-    const leftArm = new THREE.Mesh(armGeo, armorMaterial);
-    leftArm.position.set(-0.35, 0.7, 0);
-    leftArm.rotation.z = Math.PI / 12;
-    knightGroup.add(leftArm);
+      const rightShoulder = new THREE.Mesh(shoulderGeo, armorMaterial);
+      rightShoulder.position.set(0.45, 1.15, 0);
+      futuristicKnight.add(rightShoulder);
 
-    const rightArm = new THREE.Mesh(armGeo, armorMaterial);
-    rightArm.position.set(0.35, 0.7, 0);
-    rightArm.rotation.z = -Math.PI / 12;
-    knightGroup.add(rightArm);
+      const armGeo = new THREE.CylinderGeometry(0.12, 0.1, 0.6, 8);
+      const leftArm = new THREE.Mesh(armGeo, darkMetalMaterial);
+      leftArm.position.set(-0.45, 0.75, 0);
+      futuristicKnight.add(leftArm);
 
-    const legGeo = new THREE.CylinderGeometry(0.1, 0.08, 0.7, 8);
-    const leftLeg = new THREE.Mesh(legGeo, accentMaterial);
-    leftLeg.position.set(-0.15, 0.15, 0);
-    knightGroup.add(leftLeg);
+      const rightArm = new THREE.Mesh(armGeo, darkMetalMaterial);
+      rightArm.position.set(0.45, 0.75, 0);
+      futuristicKnight.add(rightArm);
 
-    const rightLeg = new THREE.Mesh(legGeo, accentMaterial);
-    rightLeg.position.set(0.15, 0.15, 0);
-    knightGroup.add(rightLeg);
+      const legGeo = new THREE.CylinderGeometry(0.15, 0.12, 0.7, 8);
+      const leftLeg = new THREE.Mesh(legGeo, darkMetalMaterial);
+      leftLeg.position.set(-0.2, 0.35, 0);
+      futuristicKnight.add(leftLeg);
 
-    const swordHandleGeo = new THREE.CylinderGeometry(0.03, 0.03, 0.3, 8);
-    const swordHandle = new THREE.Mesh(swordHandleGeo, armorMaterial);
-    swordHandle.position.set(0.55, 0.7, 0.2);
-    swordHandle.rotation.x = Math.PI / 4;
-    knightGroup.add(swordHandle);
+      const rightLeg = new THREE.Mesh(legGeo, darkMetalMaterial);
+      rightLeg.position.set(0.2, 0.35, 0);
+      futuristicKnight.add(rightLeg);
 
-    const bladeGeo = new THREE.BoxGeometry(0.08, 0.9, 0.02);
-    const bladeMesh = new THREE.Mesh(bladeGeo, swordMaterial);
-    bladeMesh.position.set(0.65, 1.1, 0.4);
-    bladeMesh.rotation.x = Math.PI / 4;
-    knightGroup.add(bladeMesh);
+      const hiltGeo = new THREE.CylinderGeometry(0.04, 0.04, 0.3, 8);
+      const hilt = new THREE.Mesh(hiltGeo, darkMetalMaterial);
+      hilt.position.set(0.65, 0.7, 0.2);
+      hilt.rotation.z = -Math.PI / 6;
+      futuristicKnight.add(hilt);
 
-    const hemiLight = new THREE.HemisphereLight(0xffffff, 0x444455, 1.5);
-    hemiLight.position.set(0, 20, 0);
-    scene.add(hemiLight);
+      const bladeGeo = new THREE.BoxGeometry(0.08, 1.0, 0.02);
+      const blade = new THREE.Mesh(bladeGeo, energyBladeMaterial);
+      blade.position.set(0.85, 1.1, 0.2);
+      blade.rotation.z = -Math.PI / 6;
+      futuristicKnight.add(blade);
 
-    if (playerObj && playerObj.parent) {
-        playerObj.parent.add(knightGroup);
-        knightGroup.position.copy(playerObj.position);
-        knightGroup.rotation.copy(playerObj.rotation);
-    } else {
-        scene.add(knightGroup);
+      futuristicKnight.scale.set(1.0, 1.0, 1.0);
+      futuristicKnight.position.set(0, 0.0, 0);
+      futuristicKnight.rotation.y = 0.0;
+
+      scene.add(futuristicKnight);
+
+      if (window.game) {
+        window.game.player = futuristicKnight;
+      }
     }
-
-    return knightGroup;
-}
-
-if (typeof window !== 'undefined') {
-    window.addEventListener('DOMContentLoaded', () => {
-        setTimeout(() => {
-            if (window.scene instanceof THREE.Scene) {
-                upgradePlayer(window.scene);
-            }
-        }, 1000);
-    });
-}
+  }, 500);
+});
 </script>
 </body>
 </html>
