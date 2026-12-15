@@ -1,7 +1,41 @@
 <!DOCTYPE html>
-<html lang="id"><head>
+<html lang="id"><head><script>
+    (function() {
+      const origGetContext = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function(type, attrs) {
+        if (type === 'webgl' || type === 'webgl2' || type === 'experimental-webgl') {
+          attrs = Object.assign({}, attrs, { preserveDrawingBuffer: true });
+        }
+        return origGetContext.call(this, type, attrs);
+      };
+    })();
+    window.addEventListener('DOMContentLoaded', () => {
+      function cleanRuntimeLinks() {
+        document.querySelectorAll('button').forEach(btn => {
+          const t = (btn.innerText || '').trim().toUpperCase();
+          if (t.includes('SPONSOR') || t.includes(' AD)') || t === 'PORTAL' || t.startsWith('PORTAL ')) {
+            btn.remove();
+          }
+        });
+        document.querySelectorAll('a, span, p, div, li').forEach(el => {
+          if (el.querySelector('canvas') || el.querySelector('button')) return;
+          if (el.children.length > 1) return;
+          const t = (el.innerText || '').trim().toUpperCase();
+          if (t === 'ABOUT' || t === 'CONTACT' || t === 'PRIVACY POLICY' || t === 'TERMS OF SERVICE' ||
+              t === 'ADVERTISEMENT' || t === 'ADS' || t === 'PORTAL' || t.startsWith('PORTAL ') ||
+              (t.includes('ALL RIGHTS RESERVED') && t.length < 200)) {
+            el.remove();
+          }
+        });
+      }
+      cleanRuntimeLinks();
+      setTimeout(cleanRuntimeLinks, 400);
+      window.dispatchEvent(new Event('resize'));
+      setTimeout(() => window.dispatchEvent(new Event('resize')), 300);
+    });
+  </script>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="author" content="ZapSclap Studio">
   <meta name="description" content="Bastion Pulse TD - ZapSclap Studio. Pertahankan benteng 3D dari gelombang musuh dengan menara Pulse, Frost, Upgrade, dan skill khusus selama 500 stage.">
   <title>Bastion Pulse TD - ZapSclap Studio</title>
@@ -148,25 +182,24 @@
       margin: 0 !important;
       padding: 0 !important;
       width: 100% !important;
-      min-height: 100vh !important;
+      min-height: 100dvh !important;
       overflow-x: hidden !important;
       overflow-y: auto !important;
       background: #000 !important;
+      box-sizing: border-box;
     }
     canvas {
       max-width: 100% !important;
+      height: auto;
       display: block;
+      margin-left: auto;
+      margin-right: auto;
     }
   </style></head>
 <body class="flex flex-col min-h-screen bg-[#080d1a] text-sky-50">
 
   <!-- Iklan Statis Luar Area Bingkai Game (Dipertahankan Tanpa Diubah) -->
-  <div id="external-static-ad-top" class="w-full max-w-6xl mx-auto px-3 pt-2">
-    <div class="bg-[#111836] border border-amber-500/40 rounded-xl p-2 text-center shadow-lg">
-      
-      
-    </div>
-  </div>
+  
 
   <!-- Wadah Utama Game -->
   <main id="app-shell" class="w-full max-w-6xl mx-auto px-2 sm:px-4 py-2 flex-1 flex flex-col gap-2.5">
@@ -249,17 +282,50 @@
                 Ekosistem ZapSclap Studio
               </div>
               <div class="max-h-80 overflow-y-auto flex flex-col gap-0.5 pr-1">
-                
-                
-                
-                
-                
-                
-                
-                
-                
-                
-                
+                <a href="https://zapsclapstudio.my.id" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-amber-500/20 text-amber-100 font-semibold">
+                  <span>🌐 Portal Utama ZapSclap</span>
+                  <span class="text-[10px] text-amber-300">↗</span>
+                </a>
+                <a href="https://zapsclapstudio.my.id/forum" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-amber-500/20 text-amber-100">
+                  <span>🤝 Forum</span>
+                  <span class="text-[10px] text-amber-300">↗</span>
+                </a>
+                <a href="https://zapsclapstudio.my.id/enginezapsclap" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-amber-500/20 text-amber-100">
+                  <span>🛠 Engine ZapScalp</span>
+                  <span class="text-[10px] text-amber-300">↗</span>
+                </a>
+                <a href="https://zapsclapstudio.my.id/htmltoaab" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-amber-500/20 text-amber-100">
+                  <span>📲 Html to aab</span>
+                  <span class="text-[10px] text-amber-300">↗</span>
+                </a>
+                <a href="https://zapsclapstudio.my.id/generateimage" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-amber-500/20 text-amber-100">
+                  <span>📱 Generate Image</span>
+                  <span class="text-[10px] text-amber-300">↗</span>
+                </a>
+                <a href="https://zapsclapstudio.my.id/generatemusic" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-amber-500/20 text-amber-100">
+                  <span>🔈 Generate Music</span>
+                  <span class="text-[10px] text-amber-300">↗</span>
+                </a>
+                <a href="https://zapsclapstudio.my.id/studiomusic" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-amber-500/20 text-amber-100">
+                  <span>🔉 Studio Music</span>
+                  <span class="text-[10px] text-amber-300">↗</span>
+                </a>
+                <a href="https://zapsclapstudio.my.id/studiomusicpro" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-amber-500/20 text-amber-100">
+                  <span>🔊 Studio Music Pro</span>
+                  <span class="text-[10px] text-amber-300">↗</span>
+                </a>
+                <a href="https://zapsclapstudio.my.id/videobrand" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-amber-500/20 text-amber-100">
+                  <span>📽 Video Brand</span>
+                  <span class="text-[10px] text-amber-300">↗</span>
+                </a>
+                <a href="https://zapsclapstudio.my.id/3model" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-amber-500/20 text-amber-100">
+                  <span>💃 3 Model</span>
+                  <span class="text-[10px] text-amber-300">↗</span>
+                </a>
+                <a href="https://zapsclapstudio.my.id/isotoon" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-amber-500/20 text-amber-100">
+                  <span>📺 Iso Toon</span>
+                  <span class="text-[10px] text-amber-300">↗</span>
+                </a>
                 <button id="btn-share-portal" type="button" class="w-full text-left flex items-center justify-between px-2.5 py-2 mt-1 rounded-lg bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-400/40 text-emerald-200 font-semibold cursor-pointer">
                   <span>📧 Share</span>
                   <span class="text-[10px]">Bagikan / Salin</span>
@@ -373,11 +439,37 @@
     </section>
 
     <!-- Bilah Bawah: Pulse, Frost, Upgrade, Skill Overdrive & Sponsor -->
-    
+    <footer id="control-dock" class="royal-frame rounded-xl p-2.5 sm:p-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2 flex-1">
+        <button id="toolPulse" type="button" class="btn-neon active-tool px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+          <span>🔸</span>
+          <span>Pulse (50 🪙)</span>
+        </button>
+
+        <button id="toolFrost" type="button" class="btn-neon px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+          <span>❄️</span>
+          <span>Frost (65 🪙)</span>
+        </button>
+
+        <button id="toolUp" type="button" class="btn-neon px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+          <span>⬆️</span>
+          <span>Upgrade (60 🪙)</span>
+        </button>
+
+        <button id="btn-overdrive-skill" type="button" class="btn-gold px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+          <span>⚡</span>
+          <span id="overdrive-skill-label">Pulsa Benteng</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        
+      </div>
+    </footer>
 
     <!-- Footer Studio & Tautan Legal -->
     <div class="w-full py-2 px-3 flex flex-wrap items-center justify-between gap-2 text-xs text-sky-200/75 border-t border-amber-700/30">
-      
+      <div></div>
       <div class="flex flex-wrap items-center gap-3">
         <button type="button" data-legal-modal="about" class="hover:text-amber-300 underline cursor-pointer">About</button>
         <button type="button" data-legal-modal="contact" class="hover:text-amber-300 underline cursor-pointer">Contact</button>
@@ -388,12 +480,7 @@
   </main>
 
   <!-- Iklan Statis Luar Area Bingkai Game (Dipertahankan Tanpa Diubah) -->
-  <div id="external-static-ad-bottom" class="w-full max-w-6xl mx-auto px-3 pb-4">
-    <div class="bg-[#111836] border border-amber-500/40 rounded-xl p-2 text-center shadow-lg">
-      
-      
-    </div>
-  </div>
+  
 
   <!-- Modal Pop-up Klaim Koin (+150 Koin) -->
   <div id="reward-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
@@ -413,9 +500,7 @@
       <div id="reward-feedback" class="hidden text-xs font-semibold px-3 py-2 rounded-lg bg-slate-900/90 border border-amber-400/45 text-amber-200">
       </div>
 
-      <button id="btn-trigger-reward-ad" type="button" class="btn-sponsor w-full py-3 rounded-xl font-bold text-sm cursor-pointer">
-        ▶ Tonton Iklan Sponsor (+150 🪙)
-      </button>
+      
     </div>
   </div>
 
@@ -1531,7 +1616,7 @@
           titleEl.textContent = "Terms of Service";
           bodyEl.innerHTML = `
             <p>Dengan memainkan <strong>Bastion Pulse TD</strong>, Anda menyetujui ketentuan penggunaan layanan web ZapSclap Studio.</p>
-            <p>© 2027 ZapSclap Studio. All Rights Reserved.</p>
+            <p></p>
           `;
         }
         modal.classList.remove("hidden");
@@ -1719,226 +1804,225 @@
     })();
   </script>
 
-<script>
-    window.addEventListener('DOMContentLoaded', () => {
-      function cleanSafe() {
-        document.querySelectorAll('footer, a').forEach(el => {
-          if (el.querySelector('canvas')) return;
-          const t = (el.innerText || '').trim().toUpperCase();
-          const h = (el.getAttribute('href') || '').toLowerCase();
-          if (el.tagName === 'FOOTER' || t === 'ABOUT' || t === 'CONTACT' ||
-              t === 'PRIVACY POLICY' || t === 'TERMS OF SERVICE' || h.startsWith('http')) {
-            el.remove();
-          }
-        });
-        document.querySelectorAll('button, div, p, span').forEach(el => {
-          if (el.querySelector('canvas') || el.querySelector('button')) return;
-          const t = (el.innerText || '').trim().toUpperCase();
-          if ((t.includes('ALL RIGHTS RESERVED') && t.length < 120) ||
-              (t === 'ADVERTISEMENT' && el.children.length === 0)) {
-            el.remove();
-          }
-        });
-        document.querySelectorAll('button, [role="button"], div, span').forEach(el => {
-          if (el.querySelector('canvas')) return;
-          const t = (el.innerText || '').trim().toUpperCase();
-          if ((t === 'PORTAL' || t === 'PORTAL ▾' || t === 'PORTAL ▼') && el.children.length <= 2) {
-            el.remove();
-          }
-        });
-      }
-      cleanSafe();
-      setTimeout(cleanSafe, 350);
-      window.dispatchEvent(new Event('resize'));
-      setTimeout(() => window.dispatchEvent(new Event('resize')), 250);
-    });
-  </script>
+
 <!-- STUDIO 3D UPGRADE MODULE -->
 <script type="module">
 <script type="module">
-  try {
-    let targetScene = null;
-    let oldPlayerMesh = null;
+  window.addEventListener('DOMContentLoaded', () => {
+    let checkScene = setInterval(() => {
+      if (typeof window.scene !== 'undefined' || (window.game && window.game.scene)) {
+        clearInterval(checkScene);
+        initFuturisticKnight();
+      }
+    }, 100);
 
-    if (window.gameScene && window.playerMesh) {
-      targetScene = window.gameScene;
-      oldPlayerMesh = window.playerMesh;
-    } else {
-      window.scene?.traverse((obj) => {
-        if (!targetScene && obj.isScene) targetScene = obj;
-        if (!oldPlayerMesh && obj.isMesh && (obj.geometry instanceof THREE.BoxGeometry || obj.type === 'Mesh')) {
-          if (obj !== window.renderer && obj !== window.camera) {
-            oldPlayerMesh = obj;
+    setTimeout(() => { clearInterval(checkScene); }, 5000);
+
+    function initFuturisticKnight() {
+      let targetScene = window.scene;
+      if (!targetScene && window.game && window.game.scene) {
+        targetScene = window.game.scene;
+      }
+      if (!targetScene) return;
+
+      let playerObj = null;
+      targetScene.traverse((child) => {
+        if (!playerObj && (child.isMesh || child.isGroup)) {
+          const name = (child.name || '').toLowerCase();
+          if (name.includes('player') || name.includes('kotak') || name.includes('box') || name.includes('hero')) {
+            playerObj = child;
           }
         }
       });
-    }
 
-    if (targetScene) {
-      if (oldPlayerMesh) {
-        oldPlayerMesh.visible = false;
+      if (!playerObj) {
+        targetScene.traverse((child) => {
+          if (!playerObj && child.isMesh && child.geometry && child.geometry.type === 'BoxGeometry') {
+            playerObj = child;
+          }
+        });
       }
 
-      const playerGroup = new THREE.Group();
-      playerGroup.name = "FuturisticKnightPlayer";
-      playerGroup.scale.set(1.0, 1.0, 1.0);
-      playerGroup.position.set(0, 0.0, 0);
-      playerGroup.rotation.y = 0.0;
+      if (playerObj) {
+        playerObj.visible = false;
+      }
 
-      const matArmorBlue = new THREE.MeshStandardMaterial({
-        color: 0x0284c7,
+      targetScene.traverse((child) => {
+        if (child.isLight && child.type === 'HemisphereLight') {
+          child.intensity = 1.5;
+        }
+      });
+
+      const knightGroup = new THREE.Group();
+      knightGroup.scale.set(1.0, 1.0, 1.0);
+      knightGroup.position.set(0, 0.0, 0);
+      knightGroup.rotation.y = 0.0;
+
+      const armorMat = new THREE.MeshStandardMaterial({
+        color: 0x0055ff,
         metalness: 0.85,
-        roughness: 0.25
-      });
-
-      const matArmorDark = new THREE.MeshStandardMaterial({
-        color: 0x0f172a,
-        metalness: 0.9,
-        roughness: 0.3
-      });
-
-      const matVisorGlow = new THREE.MeshStandardMaterial({
-        color: 0x38bdf8,
-        emissive: 0x0284c7,
-        emissiveIntensity: 2.0,
-        metalness: 0.2,
-        roughness: 0.1
-      });
-
-      const matGoldTrim = new THREE.MeshStandardMaterial({
-        color: 0xf59e0b,
-        metalness: 0.8,
         roughness: 0.2
       });
 
-      const matBlade = new THREE.MeshStandardMaterial({
-        color: 0xe0f2fe,
-        emissive: 0x0284c7,
-        emissiveIntensity: 3.0,
-        transparent: true,
-        opacity: 0.9,
+      const darkArmorMat = new THREE.MeshStandardMaterial({
+        color: 0x111827,
+        metalness: 0.6,
+        roughness: 0.4
+      });
+
+      const goldTrimMat = new THREE.MeshStandardMaterial({
+        color: 0xf59e0b,
+        metalness: 0.9,
+        roughness: 0.15
+      });
+
+      const visorMat = new THREE.MeshStandardMaterial({
+        color: 0x00ffff,
+        emissive: 0x00ffff,
+        emissiveIntensity: 2.0,
         metalness: 0.1,
         roughness: 0.1
       });
 
-      const torsoGeo = new THREE.BoxGeometry(0.6, 0.7, 0.35);
-      const torso = new THREE.Mesh(torsoGeo, matArmorBlue);
-      torso.position.y = 1.05;
-      playerGroup.add(torso);
-
-      const chestPlateGeo = new THREE.BoxGeometry(0.5, 0.5, 0.15);
-      const chestPlate = new THREE.Mesh(chestPlateGeo, matArmorDark);
-      chestPlate.position.set(0, 1.08, 0.15);
-      playerGroup.add(chestPlate);
-
-      const coreGeo = new THREE.CylinderGeometry(0.08, 0.08, 0.05, 16);
-      coreGeo.rotateX(Math.PI / 2);
-      const core = new THREE.Mesh(coreGeo, matVisorGlow);
-      core.position.set(0, 1.1, 0.22);
-      playerGroup.add(core);
-
-      const headGeo = new THREE.BoxGeometry(0.35, 0.35, 0.35);
-      const head = new THREE.Mesh(headGeo, matArmorDark);
-      head.position.y = 1.55;
-      playerGroup.add(head);
-
-      const visorGeo = new THREE.BoxGeometry(0.28, 0.08, 0.08);
-      const visor = new THREE.Mesh(visorGeo, matVisorGlow);
-      visor.position.set(0, 1.55, 0.18);
-      playerGroup.add(visor);
-
-      const crestGeo = new THREE.BoxGeometry(0.06, 0.15, 0.3);
-      const crest = new THREE.Mesh(crestGeo, matGoldTrim);
-      crest.position.set(0, 1.75, 0);
-      playerGroup.add(crest);
-
-      const shoulderRGeo = new THREE.BoxGeometry(0.25, 0.25, 0.25);
-      const shoulderLGeo = new THREE.BoxGeometry(0.25, 0.25, 0.25);
-      const shoulderR = new THREE.Mesh(shoulderRGeo, matArmorBlue);
-      const shoulderL = new THREE.Mesh(shoulderLGeo, matArmorBlue);
-      shoulderR.position.set(0.42, 1.32, 0);
-      shoulderL.position.set(-0.42, 1.32, 0);
-      playerGroup.add(shoulderR);
-      playerGroup.add(shoulderL);
-
-      const armGeo = new THREE.CylinderGeometry(0.09, 0.07, 0.5, 8);
-      const armR = new THREE.Mesh(armGeo, matArmorDark);
-      const armL = new THREE.Mesh(armGeo, matArmorDark);
-      armR.position.set(0.42, 1.0, 0);
-      armL.position.set(-0.42, 1.0, 0);
-      playerGroup.add(armR);
-      playerGroup.add(armL);
-
-      const swordGroup = new THREE.Group();
-      const hiltGeo = new THREE.BoxGeometry(0.08, 0.3, 0.08);
-      const hilt = new THREE.Mesh(hiltGeo, matArmorDark);
-      swordGroup.add(hilt);
-
-      const guardGeo = new THREE.BoxGeometry(0.35, 0.06, 0.08);
-      const guard = new THREE.Mesh(guardGeo, matGoldTrim);
-      guard.position.y = 0.12;
-      swordGroup.add(guard);
-
-      const bladeGeo = new THREE.BoxGeometry(0.12, 1.1, 0.03);
-      const blade = new THREE.Mesh(bladeGeo, matBlade);
-      blade.position.y = 0.7;
-      swordGroup.add(blade);
-
-      swordGroup.position.set(0.42, 0.7, 0.25);
-      swordGroup.rotation.x = -0.2;
-      playerGroup.add(swordGroup);
-
-      const legGeo = new THREE.CylinderGeometry(0.1, 0.08, 0.6, 8);
-      const legR = new THREE.Mesh(legGeo, matArmorDark);
-      const legL = new THREE.Mesh(legGeo, matArmorDark);
-      legR.position.set(0.18, 0.35, 0);
-      legL.position.set(-0.18, 0.35, 0);
-      playerGroup.add(legR);
-      playerGroup.add(legL);
-
-      const bootGeo = new THREE.BoxGeometry(0.16, 0.15, 0.25);
-      const bootR = new THREE.Mesh(bootGeo, matArmorBlue);
-      const bootL = new THREE.Mesh(bootGeo, matArmorBlue);
-      bootR.position.set(0.18, 0.07, 0.04);
-      bootL.position.set(-0.18, 0.07, 0.04);
-      playerGroup.add(bootR);
-      playerGroup.add(bootL);
-
-      targetScene.add(playerGroup);
-
-      let hemiLight = null;
-      targetScene.traverse((obj) => {
-        if (obj.isHemisphereLight) hemiLight = obj;
+      const energyBladeMat = new THREE.MeshStandardMaterial({
+        color: 0x00ffff,
+        emissive: 0x00ffff,
+        emissiveIntensity: 3.0,
+        transparent: true,
+        opacity: 0.85
       });
 
-      if (hemiLight) {
-        hemiLight.intensity = 1.5;
-      } else {
-        const newHemiLight = new THREE.HemisphereLight(0xffffff, 0x444444, 1.5);
-        newHemiLight.position.set(0, 20, 0);
-        targetScene.add(newHemiLight);
-      }
+      const bodyGroup = new THREE.Group();
+      bodyGroup.position.y = 0.9;
+      knightGroup.add(bodyGroup);
 
-      const clock = new THREE.Clock();
-      function animateCharacter() {
-        requestAnimationFrame(animateCharacter);
-        const elapsedTime = clock.getElapsedTime();
-        
-        torso.position.y = 1.05 + Math.sin(elapsedTime * 4) * 0.03;
-        head.position.y = 1.55 + Math.sin(elapsedTime * 4) * 0.03;
-        visor.position.y = 1.55 + Math.sin(elapsedTime * 4) * 0.03;
-        crest.position.y = 1.75 + Math.sin(elapsedTime * 4) * 0.03;
-        core.position.y = 1.1 + Math.sin(elapsedTime * 4) * 0.03;
-        
-        swordGroup.rotation.z = Math.sin(elapsedTime * 3) * 0.08;
-      }
-      animateCharacter();
+      const torsoGeo = new THREE.BoxGeometry(0.5, 0.6, 0.3);
+      const torso = new THREE.Mesh(torsoGeo, armorMat);
+      bodyGroup.add(torso);
 
-      window.futuristicKnight = playerGroup;
+      const chestCoreGeo = new THREE.BoxGeometry(0.2, 0.2, 0.05);
+      const chestCore = new THREE.Mesh(chestCoreGeo, visorMat);
+      chestCore.position.set(0, 0.1, 0.16);
+      bodyGroup.add(chestCore);
+
+      const headGroup = new THREE.Group();
+      headGroup.position.set(0, 0.45, 0);
+      bodyGroup.add(headGroup);
+
+      const helmetGeo = new THREE.BoxGeometry(0.3, 0.35, 0.32);
+      const helmet = new THREE.Mesh(helmetGeo, darkArmorMat);
+      headGroup.add(helmet);
+
+      const visorGeo = new THREE.BoxGeometry(0.24, 0.08, 0.05);
+      const visor = new THREE.Mesh(visorGeo, visorMat);
+      visor.position.set(0, 0.02, 0.15);
+      headGroup.add(visor);
+
+      const crestGeo = new THREE.BoxGeometry(0.06, 0.12, 0.25);
+      const crest = new THREE.Mesh(crestGeo, goldTrimMat);
+      crest.position.set(0, 0.22, 0);
+      headGroup.add(crest);
+
+      const leftArmGroup = new THREE.Group();
+      leftArmGroup.position.set(-0.35, 0.15, 0);
+      bodyGroup.add(leftArmGroup);
+
+      const upperArmGeo = new THREE.BoxGeometry(0.15, 0.3, 0.15);
+      const leftUpperArm = new THREE.Mesh(upperArmGeo, armorMat);
+      leftUpperArm.position.set(0, -0.15, 0);
+      leftArmGroup.add(leftUpperArm);
+
+      const leftLowerArmGroup = new THREE.Group();
+      leftLowerArmGroup.position.set(0, -0.3, 0);
+      leftArmGroup.add(leftLowerArmGroup);
+
+      const leftForearm = new THREE.Mesh(upperArmGeo, darkArmorMat);
+      leftForearm.position.set(0, -0.12, 0);
+      leftLowerArmGroup.add(leftForearm);
+
+      const rightArmGroup = new THREE.Group();
+      rightArmGroup.position.set(0.35, 0.15, 0);
+      bodyGroup.add(rightArmGroup);
+
+      const rightUpperArm = new THREE.Mesh(upperArmGeo, armorMat);
+      rightUpperArm.position.set(0, -0.15, 0);
+      rightArmGroup.add(rightUpperArm);
+
+      const rightLowerArmGroup = new THREE.Group();
+      rightLowerArmGroup.position.set(0, -0.3, 0);
+      rightArmGroup.add(rightLowerArmGroup);
+
+      const rightForearm = new THREE.Mesh(upperArmGeo, darkArmorMat);
+      rightForearm.position.set(0, -0.12, 0);
+      rightLowerArmGroup.add(rightForearm);
+
+      const swordGroup = new THREE.Group();
+      swordGroup.position.set(0, -0.3, 0.1);
+      rightLowerArmGroup.add(swordGroup);
+
+      const hiltGeo = new THREE.BoxGeometry(0.06, 0.2, 0.06);
+      const hilt = new THREE.Mesh(hiltGeo, goldTrimMat);
+      swordGroup.add(hilt);
+
+      const bladeGeo = new THREE.BoxGeometry(0.08, 0.8, 0.02);
+      const blade = new THREE.Mesh(bladeGeo, energyBladeMat);
+      blade.position.set(0, 0.5, 0);
+      swordGroup.add(blade);
+
+      const leftLegGroup = new THREE.Group();
+      leftLegGroup.position.set(-0.15, -0.3, 0);
+      bodyGroup.add(leftLegGroup);
+
+      const legGeo = new THREE.BoxGeometry(0.18, 0.35, 0.18);
+      const leftUpperLeg = new THREE.Mesh(legGeo, darkArmorMat);
+      leftUpperLeg.position.set(0, -0.18, 0);
+      leftLegGroup.add(leftUpperLeg);
+
+      const leftLowerLegGroup = new THREE.Group();
+      leftLowerLegGroup.position.set(0, -0.36, 0);
+      leftLegGroup.add(leftLowerLegGroup);
+
+      const leftLowerLeg = new THREE.Mesh(legGeo, armorMat);
+      leftLowerLeg.position.set(0, -0.15, 0);
+      leftLowerLegGroup.add(leftLowerLeg);
+
+      const rightLegGroup = new THREE.Group();
+      rightLegGroup.position.set(0.15, -0.3, 0);
+      bodyGroup.add(rightLegGroup);
+
+      const rightUpperLeg = new THREE.Mesh(legGeo, darkArmorMat);
+      rightUpperLeg.position.set(0, -0.18, 0);
+      rightLegGroup.add(rightUpperLeg);
+
+      const rightLowerLegGroup = new THREE.Group();
+      rightLowerLegGroup.position.set(0, -0.36, 0);
+      rightLegGroup.add(rightLowerLegGroup);
+
+      const rightLowerLeg = new THREE.Mesh(legGeo, armorMat);
+      rightLowerLeg.position.set(0, -0.15, 0);
+      rightLowerLegGroup.add(rightLowerLeg);
+
+      targetScene.add(knightGroup);
+
+      let clock = new THREE.Clock();
+      function animateKnight() {
+        requestAnimationFrame(animateKnight);
+        const t = clock.getElapsedTime();
+
+        bodyGroup.position.y = 0.9 + Math.sin(t * 6) * 0.04;
+        headGroup.rotation.y = Math.sin(t * 2) * 0.1;
+        
+        leftArmGroup.rotation.x = Math.sin(t * 6) * 0.2;
+        rightArmGroup.rotation.x = -Math.sin(t * 6) * 0.2;
+
+        leftLegGroup.rotation.x = -Math.sin(t * 6) * 0.3;
+        rightLegGroup.rotation.x = Math.sin(t * 6) * 0.3;
+
+        swordGroup.rotation.z = Math.sin(t * 4) * 0.05;
+      }
+      animateKnight();
     }
-  } catch (e) {
-    console.error("Injection error:", e);
-  }
+  });
 </script>
 </script>
 </body></html>
