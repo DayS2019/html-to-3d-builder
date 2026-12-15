@@ -1,81 +1,190 @@
-Berdasarkan cuplikan kode game HTML **"Rooftop Sprint X"** (game *endless runner* bertema parkour di atap gedung dengan kontrol lompat dan meluncur), berikut adalah metadata publikasi lengkap dalam Bahasa Indonesia dan Bahasa Inggris yang dioptimalkan untuk Google Play Store, Amazon Appstore, dan Itch.io.
+Berikut adalah metadata publikasi lengkap dalam **Bahasa Indonesia** dan **Bahasa Inggris** yang dirancang khusus untuk **Google Play Store**, **Amazon Appstore**, dan **Itch.io** berdasarkan analisis kode game *Bastion Pulse TD*.
 
 ---
 
-### 1. Judul Game (Maks. 30 Karakter)
-*   **Bahasa Indonesia:** Rooftop Sprint X
-*   **Bahasa English:** Rooftop Sprint X
+# 🇮🇩 BAHASA INDONESIA
 
----
+## 1. Judul Game (Maks. 30 Karakter)
+`Bastion Pulse: Tower Defense` *(28 Karakter)*
 
-### 2. Deskripsi Singkat / Short Description (Maks. 80 Karakter)
-*   **Bahasa Indonesia:** Lari, lompat, dan meluncur di atas gedung dalam game parkour seru ini!
-*   **Bahasa English:** Run, jump, and slide across skyscrapers in this thrilling parkour runner!
+## 2. Deskripsi Singkat (Maks. 80 Karakter)
+`Pertahankan benteng 3D dari gelombang musuh dalam 500 stage seru!` *(71 Karakter)*
 
----
+## 3. Deskripsi Lengkap & Fitur Utama
 
-### 3. Deskripsi Lengkap & Fitur Utama / Full Description & Features
+### 📱 Untuk Google Play Store & Amazon Appstore
+**Pertahankan Benteng Utama dalam Pengalaman Tower Defense 3D Spektakuler!**
 
-#### **[Bahasa Indonesia]**
-Selamat datang di **Rooftop Sprint X**, game aksi parkour *endless runner* bertempo cepat yang akan menguji kecepatan reaksi dan ketangkasanmu! Berlarilah tanpa henti di atas atap gedung pencakar langit kota cyberpunk, hindari rintangan ekstrem, dan raih skor tertinggi.
+Selamat datang di **Bastion Pulse TD**, game strategi pertahanan menara 3D penuh aksi persembahan **ZapSclap Studio**! Ambil alih komando, bangun taktik pertahanan tak tertembus, dan hancurkan gelombang musuh yang siap meruntuhkan kerajaanmu.
+
+Uji strategi dan ketangkasanmu melalui 500 stage yang semakin menantang. Manfaatkan kombinasi menara elemen, tingkatkan kekuatan, dan keluarkan skill khusus di saat kritis!
 
 **Fitur Utama:**
-*   **Aksi Parkour Cepat:** Kontrol intuitif yang dirancang khusus untuk perangkat seluler—lompat melintasi jurang dan meluncur di bawah rintangan dengan mulus.
-*   **Visual Bergaya & UI Modern:** Tampilan estetis bertema *dark-mode* dengan antarmuka HUD bergaya terminal dan *neon-glow*.
-*   **Performa Mulus:** Dioptimalkan secara penuh untuk pengalaman bermain tanpa lag (60 FPS) dengan dukungan *safe-area* layar penuh.
-*   **Tantangan Tanpa Batas:** Semakin jauh kamu berlari, semakin cepat pula tempo permainannya! Seberapa jauh kamu bisa bertahan?
+* **Visual 3D Menakjubkan:** Dibuat dengan grafis 3D memukau dan antarmuka royal yang elegan.
+* **500 Stage Menantang:** Level tanpa henti dengan tingkat kesulitan yang terus meningkat.
+* **Sistem Menara Bervariasi:**
+  * **Pulse Tower:** Serangan cepat dengan kerusakan konstan.
+  * **Frost Tower:** Memperlambat laju musuh secara signifikan.
+  * **Upgrade Tower:** Meningkatkan performa menara di sekitarnya.
+* **Skill Khusus Mematikan:** Keluarkan keahlian darurat untuk membalikkan keadaan saat terkepung.
+* **Optimasi Performa Ringan:** Berjalan lancar di berbagai jenis perangkat smartphone.
 
-#### **[English]**
-Welcome to **Rooftop Sprint X**, a fast-paced parkour endless runner game that will test your reaction speed and agility! Run endlessly across cyberpunk skyscraper rooftops, dodge extreme obstacles, and achieve the highest score.
+Siapkan strategimu dan jadilah komandan tak terkalahkan! Unduh **Bastion Pulse TD** sekarang!
+
+---
+
+### 🎮 Untuk Itch.io (Markdown Format)
+# Bastion Pulse TD - 3D Tower Defense Experience
+
+**Bastion Pulse TD** adalah game strategi pertahanan menara berbasis web/3D yang dikembangkan oleh **ZapSclap Studio**. Tugas utama Anda adalah mempertahankan benteng utama dari 500 gelombang serangan musuh menggunakan kombinasi taktis menara dan kemampuan sihir khusus.
+
+### 🌟 Fitur Utama:
+* **Rendering 3D Real-time** (Powered by Three.js).
+* **500 Stage Bertahap** dengan tingkat kesulitan adaptif.
+* **3 Tipe Menara Utama:** Pulse (Damage), Frost (Slowdown), dan Support (Upgrade).
+* **Kemampuan Khusus (Ultimate Skills)** untuk situasi darurat.
+* **Desain UI Royal & Modern** yang responsif di HP maupun PC.
+
+### 🕹️ Kontrol:
+* **Mouse / Touch:** Klik/Tap untuk menempatkan menara, meng-upgrade, dan mengaktifkan skill.
+
+---
+
+## 4. Kata Kunci ASO (App Store Optimization)
+`tower defense 3d, game strategi, pertahanan menara, bastion pulse, zapsclap studio, td offline, game aksi, taktik menara, perang benteng, game 3d`
+
+---
+
+## 5. Formulir Data Safety (Keamanan Data)
+
+| Pertanyaan | Jawaban | Detail / Keterangan |
+| :--- | :--- | :--- |
+| **Apakah data dikumpulkan?** | **Ya** | Mengumpulkan ID Perangkat dan Data Penggunaan melalui layanan pihak ketiga (Google AdSense/Ads). |
+| **Apakah data dibagikan ke pihak ketiga?** | **Ya** | Data dibagikan ke Google Ads untuk keperluan penayangan iklan dan analitik. |
+| **Status Enkripsi Data?** | **Ya** | Data dienkripsi dalam perjalanan (encrypted in transit via HTTPS). |
+| **Penghapusan Data?** | **Ya** | Pengguna dapat meminta penghapusan ID Iklan melalui pengaturan perangkat Android/Google. |
+
+---
+
+## 6. Teks Kebijakan Privasi (Privacy Policy)
+
+```text
+KEBIJAKAN PRIVASI - BASTION PULSE TD
+Developer: ZapSclap Studio
+Tanggal Efektif: 2024
+
+ZapSclap Studio menghargai privasi Anda. Kebijakan Privasi ini menjelaskan bagaimana informasi Anda dikumpulkan, digunakan, dan dilindungi saat memainkan "Bastion Pulse TD".
+
+1. PENGUMPULAN DATA DAN INFORMASI
+Game ini menggunakan layanan pihak ketiga yang dapat mengumpulkan informasi yang digunakan untuk mengidentifikasi Anda:
+- Google Play Services / Google AdSense / AdMob: Mengumpulkan ID Iklan, alamat IP anonim, dan data interaksi iklan untuk menyajikan iklan yang relevan.
+
+2. PENGGUNAAN DATA
+Data yang dikumpulkan hanya digunakan untuk:
+- Menayangkan iklan yang relevan di dalam permainan.
+- Menganalisis performa game dan memperbaiki bug/masalah teknis.
+
+3. HAK DAN PENGHAPUSAN DATA
+Anda dapat menyetel ulang atau membatasi ID Iklan perangkat Anda melalui Pengaturan (Settings) > Google > Iklan pada perangkat Android Anda.
+
+4. KEAMANAN DATA
+Kami berkomitmen untuk melindungi data Anda. Seluruh komunikasi data dengan layanan pihak ketiga menggunakan enkripsi HTTPS standar industri.
+
+5. HUBUNGI KAMI
+Jika Anda memiliki pertanyaan tentang Kebijakan Privasi ini, silakan hubungi ZapSclap Studio melalui email dukungan developer kami.
+```
+
+---
+---
+
+# 🇬🇧 ENGLISH
+
+## 1. Game Title (Max 30 Chars)
+`Bastion Pulse: Tower Defense` *(28 Chars)*
+
+## 2. Short Description (Max 80 Chars)
+`Defend your 3D bastion against enemy waves across 500 epic stages!` *(72 Chars)*
+
+## 3. Full Description & Key Features
+
+### 📱 For Google Play Store & Amazon Appstore
+**Defend the Realm in an Epic 3D Tower Defense Strategy Game!**
+
+Welcome to **Bastion Pulse TD**, an action-packed 3D tower defense game crafted by **ZapSclap Studio**! Take command, build impenetrable defense lines, and crush waves of relentless enemies threatening your stronghold.
+
+Test your tactical skill across 500 challenging stages. Combine elemental towers, upgrade your defenses, and unleash devastating special skills when the pressure mounts!
 
 **Key Features:**
-*   **Fast-Paced Parkour Action:** Intuitive controls optimized for mobile devices—leap across gaps and slide under obstacles seamlessly.
-*   **Stylish Visuals & Modern UI:** Aesthetic dark-mode design with a terminal-style HUD and neon-glow accents.
-*   **Smooth Performance:** Fully optimized for a lag-free gaming experience (60 FPS) with full-screen safe-area support.
-*   **Endless Challenges:** The further you run, the faster the game gets! How far can you survive?
+* **Stunning 3D Graphics:** Built with immersive 3D visuals and a sleek royal-themed UI.
+* **500 Tactical Stages:** Endless action with progressive difficulty scaling.
+* **Strategic Tower Arsenal:**
+  * **Pulse Tower:** Delivers rapid, continuous damage.
+  * **Frost Tower:** Slows down enemy movement speed.
+  * **Upgrade Tower:** Buffs nearby defensive structures.
+* **Special Ultimate Skills:** Trigger powerful abilities during critical battle moments.
+* **Smooth Performance:** Lightweight and optimized for seamless mobile play.
+
+Rally your strategy and become the ultimate defender! Download **Bastion Pulse TD** today!
 
 ---
 
-### 4. Kata Kunci ASO (App Store Optimization)
-*   **Bahasa Indonesia:** game lari, parkour atap, endless runner, game offline, game santai, lompat dan meluncur, pelari cepat, arcade.
-*   **English:** running game, rooftop parkour, endless runner, offline game, casual arcade, jump and slide, speed runner, action runner.
+### 🎮 For Itch.io (Markdown Format)
+# Bastion Pulse TD - 3D Tower Defense Experience
+
+**Bastion Pulse TD** is a tactical 3D tower defense game developed by **ZapSclap Studio**. Hold the line and protect your core bastion against 500 waves of invading forces using strategic tower placements and spell abilities.
+
+### 🌟 Features:
+* **Real-time 3D Graphics** powered by Three.js.
+* **500 Escalating Stages** testing your strategic limits.
+* **3 Core Tower Types:** Pulse (DPS), Frost (Crowd Control), and Support (Buffs).
+* **Emergency Ultimate Skills** to turn the tide of battle.
+* **Responsive Royal UI** tailored for both Mobile and Desktop browsers.
+
+### 🕹️ Controls:
+* **Mouse / Touch:** Tap/Click to place towers, upgrade structures, and cast skills.
 
 ---
 
-### 5. Formulir Data Safety (Keamanan Data)
-*   **Apakah data dikumpulkan? (Does it collect data?):** Tidak (No). Game ini murni berjalan secara lokal di perangkat.
-*   **Apakah dibagikan ke pihak ketiga? (Is data shared with third parties?):** Tidak (No).
-*   **Status Enkripsi (Encryption Status):** Data tidak dikumpulkan, sehingga enkripsi saat transit tidak diperlukan (atau pilih: *Ya, data dienkripsi saat transit* jika mencakup analitik standar platform, namun berdasarkan kode di atas, game ini **0% pelacakan**).
+## 4. ASO Keywords
+`tower defense 3d, td game, bastion pulse, strategy defense, tower upgrade, frost tower, offline td, zapsclap studio, tactical defense, wave survival`
 
 ---
 
-### 6. Teks Kebijakan Privasi Siap Tempel (Privacy Policy)
-*Anda dapat menyalin teks ini untuk ditaruh di GitHub Pages, Google Sites, atau deskripsi Itch.io.*
+## 5. Data Safety Form
 
-#### **[Bahasa Indonesia]**
-**Kebijakan Privasi - Rooftop Sprint X**
-Terakhir diperbarui: Oktober 2023
-
-Pengembang (kami) berkomitmen untuk melindungi privasi Anda. Kebijakan Privasi ini menjelaskan bagaimana aplikasi **Rooftop Sprint X** menangani informasi Anda.
-
-1. **Pengumpulan Data:** Kami **tidak** mengumpulkan, menyimpan, atau membagikan data pribadi apa pun dari pengguna game ini. Game ini tidak memerlukan pendaftaran akun, login, atau akses ke informasi pribadi Anda (seperti lokasi, kontak, atau media).
-2. **Izin Perangkat:** Game ini tidak meminta izin khusus apa pun selain akses dasar untuk menampilkan game di layar perangkat Anda.
-3. **Pihak Ketiga:** Karena kami tidak mengumpulkan data, tidak ada data yang dibagikan kepada pihak ketiga atau jaringan iklan.
-4. **Perubahan Kebijakan:** Kami dapat memperbarui kebijakan ini dari waktu ke waktu. Setiap perubahan akan dipublikasikan di halaman ini.
-
-Jika Anda memiliki pertanyaan, silakan hubungi kami melalui halaman pengembang kami.
+| Question | Answer | Details |
+| :--- | :--- | :--- |
+| **Is data collected?** | **Yes** | Device IDs and Usage Data collected via third-party SDKs (Google AdSense/Ads). |
+| **Is data shared with 3rd parties?** | **Yes** | Shared with Google Ads network for advertising and analytics. |
+| **Encryption status?** | **Yes** | Data is encrypted in transit using standard HTTPS protocol. |
+| **Data Deletion Request?** | **Yes** | Users can reset or delete Advertising IDs via native Android Settings. |
 
 ---
 
-#### **[English]**
-**Privacy Policy - Rooftop Sprint X**
-Last updated: October 2023
+## 6. Privacy Policy Text
 
-The developer (we) is committed to protecting your privacy. This Privacy Policy explains how **Rooftop Sprint X** handles your information.
+```text
+PRIVACY POLICY - BASTION PULSE TD
+Developer: ZapSclap Studio
+Effective Date: 2024
 
-1. **Data Collection:** We do **not** collect, store, or share any personal data from users of this game. The game does not require account registration, login, or access to your personal information (such as location, contacts, or media).
-2. **Device Permissions:** This game does not request any special permissions other than basic display access to render the game on your device screen.
-3. **Third Parties:** Since we do not collect any data, no data is shared with third parties or ad networks.
-4. **Policy Changes:** We may update this policy from time to time. Any changes will be posted on this page.
+ZapSclap Studio respects your privacy. This Privacy Policy outlines how your information is collected, used, and safeguarded when playing "Bastion Pulse TD".
 
-If you have any questions, please contact us via our developer page.
+1. DATA COLLECTION & THIRD-PARTY SERVICES
+This game utilizes third-party services that may collect information used to identify your device:
+- Google Play Services / Google AdSense / AdMob: Collects Advertising IDs, anonymized IP addresses, and ad interaction data to serve personalized advertisements.
+
+2. USE OF DATA
+Collected data is used strictly to:
+- Serve relevant advertisements within the game.
+- Analyze game performance and resolve technical issues/bugs.
+
+3. USER RIGHTS & DATA OPT-OUT
+You can opt-out of personalized ads or reset your Advertising ID anytime by going to Settings > Google > Ads on your mobile device.
+
+4. DATA SECURITY
+We are committed to protecting your data. All data transmissions to third-party services are secured using industry-standard HTTPS encryption.
+
+5. CONTACT US
+If you have any questions regarding this Privacy Policy, please contact ZapSclap Studio through our developer support email.
+```
