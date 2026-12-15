@@ -17,22 +17,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Build Windows App
-        shell: bash
+      - name: Build Windows Desktop App
         run: |
-          mkdir -p win_app/www
-          cp output/upgraded_game.html win_app/www/index.html
+          mkdir win_app
+          mkdir win_app/www
+          Copy-Item output/upgraded_game.html win_app/www/index.html
           cd win_app
           python -c "import json; open('package.json','w').write(json.dumps({'name':'zapsclap-game','version':'1.0.0','main':'main.js'}))"
-          python -c "open('main.js','w').write('const {app,BrowserWindow}=require(\"electron\");app.whenReady().then(()=>{const w=new BrowserWindow({width:1280,height:720,autoHideMenuBar:true});w.loadFile(\"www/index.html\")});')"
-          npm install electron@28.3.3 @electron/packager@18.3.3
+          python -c "open('main.js','w').write('const {app,BrowserWindow}=require(\'electron\');app.whenReady().then(()=>{const w=new BrowserWindow({width:1280,height:720,autoHideMenuBar:true});w.loadFile(\'www/index.html\');});')"
+          npm install electron@28.3.3 @electron/packager@18.3.3 --save-dev
           npx electron-packager . ZapSclapGame --platform=win32 --arch=x64 --out=dist --overwrite
-          cd dist
-          7z a -tzip ../../Windows-Game-EXE.zip ZapSclapGame-win32-x64
+          Compress-Archive -Path dist/ZapSclapGame-win32-x64/* -DestinationPath Windows-Game-EXE.zip -Force
       - uses: actions/upload-artifact@v4
         with:
           name: Windows-Game-EXE
-          path: Windows-Game-EXE.zip
+          path: win_app/Windows-Game-EXE.zip
 
   build-android:
     runs-on: ubuntu-latest
@@ -45,30 +44,32 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Build Android AAB and APK
+      - uses: android-actions/setup-android@v3
+      - name: Build Signed Android AAB & APK + Keystore
         run: |
           mkdir -p android_app/www
           cp output/upgraded_game.html android_app/www/index.html
           cd android_app
-          python3 -c "import json; open('package.json','w').write(json.dumps({'name':'zapsclap-game','version':'1.0.0'}))"
+          python3 -c "import json,os; cfg=json.load(open('../output/order_config.json')) if os.path.exists('../output/order_config.json') else {}; open('package.json','w').write(json.dumps({'name':'zapsclap-game','version':'1.0.0'})); open('capacitor.config.json','w').write(json.dumps({'appId':cfg.get('packageId','com.zapstudio.upgraded3dgame'),'appName':cfg.get('gameTitle','ZapSclap Game'),'webDir':'www'}))"
           npm install @capacitor/core@5.7.8 @capacitor/cli@5.7.8 @capacitor/android@5.7.8
-          npx cap init ZapSclapGame com.zapstudio.upgraded3dgame --web-dir=www
           npx cap add android
           npx cap sync android
-          keytool -genkey -v -keystore upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload -storepass ZapStudio2026 -keypass ZapStudio2026 -dname "CN=ZapSclap,O=ZapSclap,C=ID"
+          python3 -c "import os; p='android/variables.gradle'; txt=open(p).read() if os.path.exists(p) else ''; txt=txt.replace('compileSdkVersion = 33','compileSdkVersion = 34').replace('targetSdkVersion = 33','targetSdkVersion = 34'); open(p,'w').write(txt) if txt else None"
+          keytool -genkey -v -keystore upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload -storepass ZapStudio2026 -keypass ZapStudio2026 -dname "CN=ZapSclap Studio, O=ZapSclap, C=ID"
           cd android
           chmod +x gradlew
           ./gradlew bundleRelease assembleRelease -Pandroid.injected.signing.store.file=../upload-keystore.jks -Pandroid.injected.signing.store.password=ZapStudio2026 -Pandroid.injected.signing.key.alias=upload -Pandroid.injected.signing.key.password=ZapStudio2026
-          cd ..
-          mkdir -p out_android
-          cp android/app/build/outputs/bundle/release/*.aab out_android/app-release.aab || true
-          cp android/app/build/outputs/apk/release/*.apk out_android/app-release.apk || true
-          cp upload-keystore.jks out_android/
-          python3 -c "open('out_android/KEYSTORE_INFO.txt','w').write('Keystore: upload-keystore.jks\nAlias: upload\nPassword: ZapStudio2026\nPackage: com.zapstudio.upgraded3dgame\n')"
+      - name: Siapkan Bundel Android
+        run: |
+          mkdir -p android_bundle
+          cp android_app/android/app/build/outputs/bundle/release/*.aab android_bundle/app-release.aab
+          cp android_app/android/app/build/outputs/apk/release/*.apk android_bundle/app-release.apk
+          cp android_app/upload-keystore.jks android_bundle/
+          python3 -c "import json,os; cfg=json.load(open('output/order_config.json')) if os.path.exists('output/order_config.json') else {}; open('android_bundle/KEYSTORE_INFO.txt','w').write('Game Title='+cfg.get('gameTitle','ZapSclap Game')+'\nPackage ID='+cfg.get('packageId','com.zapstudio.upgraded3dgame')+'\nKeystore=upload-keystore.jks\nAlias=upload\nPassword=ZapStudio2026\n')"
       - uses: actions/upload-artifact@v4
         with:
           name: Android-Game-AAB
-          path: android_app/out_android/
+          path: android_bundle/*
 
   package-and-release:
     needs: [build-windows, build-android]
@@ -79,18 +80,17 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: artifacts
-      - name: Bundle Full Store Package
+      - name: Gabungkan Semua ke FULL_STORE_PACKAGE.zip
         run: |
           mkdir -p final_zip
-          cp -r artifacts/Windows-Game-EXE/* final_zip/ 2>/dev/null || true
-          cp -r artifacts/Android-Game-AAB/* final_zip/ 2>/dev/null || true
+          cp -r artifacts/*/* final_zip/ 2>/dev/null || true
           cp output/upgraded_game.html final_zip/ 2>/dev/null || true
           cp output/store_metadata.txt final_zip/ 2>/dev/null || true
-          cd final_zip
-          zip -r ../FULL_STORE_PACKAGE.zip .
+          cp -r output/screenshots final_zip/ 2>/dev/null || true
+          cd final_zip && zip -r ../FULL_STORE_PACKAGE.zip .
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          name: "Game Build #${{ github.run_number }}"
+          name: "Build #${{ github.run_number }}"
           make_latest: true
           files: FULL_STORE_PACKAGE.zip
