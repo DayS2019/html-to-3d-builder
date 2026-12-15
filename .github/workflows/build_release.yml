@@ -56,7 +56,11 @@ jobs:
             "name": "zapsclap-game",
             "version": "1.0.0",
             "main": "main.js",
-            "build": { "appId": "${{ steps.cfg.outputs.pkg }}", "productName": "${{ steps.cfg.outputs.title }}", "win": { "target": "portable" } }
+            "build": {
+              "appId": "${{ steps.cfg.outputs.pkg }}",
+              "productName": "${{ steps.cfg.outputs.title }}",
+              "win": { "target": "portable" }
+            }
           }
           EOF
           npm install electron electron-builder --save-dev
@@ -67,22 +71,25 @@ jobs:
           mkdir -p android_app/www && cd android_app
           cp ../output/upgraded_game.html www/index.html
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap init "${{ steps.cfg.outputs.title }}" "${{ steps.cfg.outputs.pkg }}" --web-dir=www
           npx cap add android
           npx cap sync android
           keytool -genkey -v -keystore upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload -storepass ZapStudio2026 -keypass ZapStudio2026 -dname "CN=ZapSclap Studio, O=ZapSclap, C=ID"
           cd android
+          chmod +x gradlew
           ./gradlew bundleRelease assembleRelease -Pandroid.injected.signing.store.file=../upload-keystore.jks -Pandroid.injected.signing.store.password=ZapStudio2026 -Pandroid.injected.signing.key.alias=upload -Pandroid.injected.signing.key.password=ZapStudio2026
 
       - name: Gabungkan Semua ke FULL_STORE_PACKAGE.zip
+        if: always()
         run: |
           mkdir -p bundle
           cp win_app/dist/*.exe bundle/ || true
           cp android_app/android/app/build/outputs/bundle/release/*.aab bundle/app-release.aab || true
           cp android_app/android/app/build/outputs/apk/release/*.apk bundle/app-release.apk || true
-          cp android_app/upload-keystore.jks bundle/
-          cp output/upgraded_game.html bundle/
+          cp android_app/upload-keystore.jks bundle/ || true
+          cp output/upgraded_game.html bundle/ || true
+          cp output/store_metadata.txt bundle/ || true
           cat << EOF > bundle/KEYSTORE_INFO.txt
           Order ID: ${{ steps.cfg.outputs.oid }}
           Game Title: ${{ steps.cfg.outputs.title }}
@@ -94,6 +101,7 @@ jobs:
           cd bundle && zip -r ../FULL_STORE_PACKAGE.zip .
 
       - name: Terbitkan ke GitHub Releases
+        if: always()
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
