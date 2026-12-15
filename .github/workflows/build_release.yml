@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Build Windows Portable EXE
+      - name: Build Windows EXE
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path win_app/www | Out-Null
@@ -29,20 +29,14 @@ jobs:
             const win = new BrowserWindow({ width: 1280, height: 720, autoHideMenuBar: true });
             win.loadFile('www/index.html');
           });
-          '@ | Out-File -Encoding utf8 main.js
-          @'
-          {
-            "name": "zapsclap-game",
-            "version": "1.0.0",
-            "main": "main.js"
-          }
-          '@ | Out-File -Encoding utf8 package.json
-          npm install electron@28.3.3 @electron/packager@18.3.1 --no-audit --no-fund
-          npx @electron/packager . "ZapSclapGame" --platform=win32 --arch=x64 --out=dist --overwrite
+          '@ | Set-Content -Encoding UTF8 main.js
+          '{"name":"zapsclap-game","version":"1.0.0","main":"main.js"}' | Set-Content -Encoding UTF8 package.json
+          npm install electron@28.3.3 @electron/packager@18.3.1
+          npx electron-packager . "ZapSclapGame" --platform=win32 --arch=x64 --out=dist --overwrite
       - uses: actions/upload-artifact@v4
         with:
-          name: win-artifact
-          path: win_app/dist/ZapSclapGame-win32-x64/
+          name: Windows-Game-EXE
+          path: win_app/dist/ZapSclapGame-win32-x64
 
   build-android:
     runs-on: ubuntu-latest
@@ -55,14 +49,15 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Build Android AAB & APK + Keystore
+      - name: Build Signed Android AAB & APK
+        shell: bash
         run: |
           mkdir -p android_app/www
           cp output/upgraded_game.html android_app/www/index.html
           cd android_app
           printf '{"name":"zapsclap-game","version":"1.0.0"}
 ' > package.json
-          npm install @capacitor/core@5.7.8 @capacitor/cli@5.7.8 @capacitor/android@5.7.8 --no-audit --no-fund
+          npm install @capacitor/core@5.7.8 @capacitor/cli@5.7.8 @capacitor/android@5.7.8
           npx cap init "ZapSclap Game" "com.zapstudio.upgraded3dgame" --web-dir=www
           npx cap add android
           npx cap sync android
@@ -72,7 +67,7 @@ jobs:
           ./gradlew bundleRelease assembleRelease -Pandroid.injected.signing.store.file=../upload-keystore.jks -Pandroid.injected.signing.store.password=ZapStudio2026 -Pandroid.injected.signing.key.alias=upload -Pandroid.injected.signing.key.password=ZapStudio2026
       - uses: actions/upload-artifact@v4
         with:
-          name: android-artifact
+          name: Android-Game-Package
           path: |
             android_app/android/app/build/outputs/bundle/release/*.aab
             android_app/android/app/build/outputs/apk/release/*.apk
@@ -85,21 +80,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        continue-on-error: true
-      - name: Gabungkan Semua ke FULL_STORE_PACKAGE.zip
+        with:
+          path: artifacts
+      - name: Pack FULL_STORE_PACKAGE.zip
+        shell: bash
         run: |
-          mkdir -p bundle/Windows-Game
-          cp -r win-artifact/* bundle/Windows-Game/ 2>/dev/null || true
-          find android-artifact -name "*.aab" -exec cp {} bundle/app-release.aab \; 2>/dev/null || true
-          find android-artifact -name "*.apk" -exec cp {} bundle/app-release.apk \; 2>/dev/null || true
-          find android-artifact -name "*.jks" -exec cp {} bundle/upload-keystore.jks \; 2>/dev/null || true
+          mkdir -p bundle
+          cp -r artifacts/Windows-Game-EXE/* bundle/ 2>/dev/null || true
+          cp -r artifacts/Android-Game-Package/* bundle/ 2>/dev/null || true
           cp output/upgraded_game.html bundle/ 2>/dev/null || true
           cp output/store_metadata.txt bundle/ 2>/dev/null || true
-          printf "Keystore File: upload-keystore.jks\nKey Alias: upload\nStore & Key Password: ZapStudio2026\nPackage ID: com.zapstudio.upgraded3dgame\n" > bundle/KEYSTORE_INFO.txt
+          printf "Keystore: upload-keystore.jks
+Alias: upload
+Password: ZapStudio2026
+Package: com.zapstudio.upgraded3dgame
+" > bundle/KEYSTORE_INFO.txt
           cd bundle && zip -r ../FULL_STORE_PACKAGE.zip .
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          name: "Build #${{ github.run_number }} (EXE + AAB + Keystore)"
+          name: "Game Build #${{ github.run_number }} (EXE + AAB + Keystore)"
           make_latest: true
           files: FULL_STORE_PACKAGE.zip
