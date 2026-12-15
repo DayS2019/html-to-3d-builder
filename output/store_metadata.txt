@@ -1,93 +1,81 @@
-Berdasarkan cuplikan kode game HTML **Bastion Pulse TD** buatan *ZapSclap Studio*, berikut adalah paket metadata publikasi lengkap dalam Bahasa Indonesia dan Bahasa Inggris untuk Google Play Store, Amazon Appstore, dan Itch.io.
+Berdasarkan cuplikan kode game HTML **"Rooftop Sprint X"** (game *endless runner* bertema parkour di atap gedung dengan kontrol lompat dan meluncur), berikut adalah metadata publikasi lengkap dalam Bahasa Indonesia dan Bahasa Inggris yang dioptimalkan untuk Google Play Store, Amazon Appstore, dan Itch.io.
 
 ---
 
-### 1. Judul Game (Maks 30 Karakter)
-*   **ID / EN:** `Bastion Pulse TD` (16 Karakter)
+### 1. Judul Game (Maks. 30 Karakter)
+*   **Bahasa Indonesia:** Rooftop Sprint X
+*   **Bahasa English:** Rooftop Sprint X
 
 ---
 
-### 2. Deskripsi Singkat (Maks 80 Karakter)
-*   **Bahasa Indonesia:** Pertahankan benteng 3D dari gelombang musuh di 500 stage epik!
-*   **English:** Defend your 3D bastion from enemy waves across 500 epic stages!
+### 2. Deskripsi Singkat / Short Description (Maks. 80 Karakter)
+*   **Bahasa Indonesia:** Lari, lompat, dan meluncur di atas gedung dalam game parkour seru ini!
+*   **Bahasa English:** Run, jump, and slide across skyscrapers in this thrilling parkour runner!
 
 ---
 
-### 3. Deskripsi Lengkap & Fitur Utama
+### 3. Deskripsi Lengkap & Fitur Utama / Full Description & Features
 
 #### **[Bahasa Indonesia]**
-**Tentang Game:**
-Selamat datang di *Bastion Pulse TD*, game pertahanan menara (Tower Defense) 3D berlatar futuristik-royal persembahan ZapSclap Studio. Tugas Anda sakral: lindungi benteng utama dari gempuran gelombang musuh tanpa henti. Atur strategi penempatan menara,optimalkan sumber daya, dan lepaskan skill khusus untuk bertahan hidup hingga 500 stage yang menantang!
+Selamat datang di **Rooftop Sprint X**, game aksi parkour *endless runner* bertempo cepat yang akan menguji kecepatan reaksi dan ketangkasanmu! Berlarilah tanpa henti di atas atap gedung pencakar langit kota cyberpunk, hindari rintangan ekstrem, dan raih skor tertinggi.
 
 **Fitur Utama:**
-*   **Grafis & Medan 3D Imersif:** Rasakan pengalaman taktis dalam balutan visual 3D yang memukau menggunakan teknologi Three.js.
-*   **Sistem Menara Variatif:** Gunakan Menara Pulse untuk serangan cepat dan Menara Frost untuk memperlambat barisan musuh.
-*   **Upgrade & Kustomisasi:** Tingkatkan kekuatan menara Anda secara berkala demi menghadapi musuh yang semakin beringas.
-*   **Skill Khusus Penghancur:** Gunakan kekuatan skill khusus di saat krusial untuk membalikkan keadaan di medan pertempuran.
-*   **500 Stage Menantang:** Uji ketahanan taktik Anda dalam ratusan level progresif yang menguji batas konsentrasi.
-*   **Optimasi Mobile & Web:** Kontrol sentuh responsif yang dirancang khusus untuk kenyamanan bermain di berbagai perangkat.
-
----
+*   **Aksi Parkour Cepat:** Kontrol intuitif yang dirancang khusus untuk perangkat seluler—lompat melintasi jurang dan meluncur di bawah rintangan dengan mulus.
+*   **Visual Bergaya & UI Modern:** Tampilan estetis bertema *dark-mode* dengan antarmuka HUD bergaya terminal dan *neon-glow*.
+*   **Performa Mulus:** Dioptimalkan secara penuh untuk pengalaman bermain tanpa lag (60 FPS) dengan dukungan *safe-area* layar penuh.
+*   **Tantangan Tanpa Batas:** Semakin jauh kamu berlari, semakin cepat pula tempo permainannya! Seberapa jauh kamu bisa bertahan?
 
 #### **[English]**
-**About the Game:**
-Welcome to *Bastion Pulse TD*, a futuristic-royal 3D tower defense game brought to you by ZapSclap Studio. Your sacred mission is clear: protect the ultimate bastion from relentless waves of enemies. Plan your tower placement strategy, optimize your resources, and unleash special skills to survive through 500 challenging stages!
+Welcome to **Rooftop Sprint X**, a fast-paced parkour endless runner game that will test your reaction speed and agility! Run endlessly across cyberpunk skyscraper rooftops, dodge extreme obstacles, and achieve the highest score.
 
 **Key Features:**
-*   **Immersive 3D Graphics & Field:** Experience tactical gameplay wrapped in stunning 3D visuals powered by Three.js technology.
-*   **Diverse Tower System:** Deploy Pulse Towers for rapid-fire strikes and Frost Towers to slow down advancing enemy hordes.
-*   **Upgrades & Customization:** Continuously upgrade your defensive structures to counter increasingly fierce enemies.
-*   **Devastating Special Skills:** Turn the tide of battle in critical moments with powerful active abilities.
-*   **500 Challenging Stages:** Test your tactical endurance across hundreds of progressive levels that push your limits.
-*   **Mobile & Web Optimized:** Responsive touch controls designed specifically for smooth gameplay across devices.
+*   **Fast-Paced Parkour Action:** Intuitive controls optimized for mobile devices—leap across gaps and slide under obstacles seamlessly.
+*   **Stylish Visuals & Modern UI:** Aesthetic dark-mode design with a terminal-style HUD and neon-glow accents.
+*   **Smooth Performance:** Fully optimized for a lag-free gaming experience (60 FPS) with full-screen safe-area support.
+*   **Endless Challenges:** The further you run, the faster the game gets! How far can you survive?
 
 ---
 
 ### 4. Kata Kunci ASO (App Store Optimization)
-*   **Bahasa Indonesia:** `tower defense, game td 3d, strategi benteng, pertahanan menara, game offline seru, zapsclap studio, game strategi android, arcade td, game taktik.`
-*   **English:** `tower defense, 3d td game, strategy bastion, tower defense offline, zapsclap studio, tactical defense, action strategy, casual td, best mobile td.`
+*   **Bahasa Indonesia:** game lari, parkour atap, endless runner, game offline, game santai, lompat dan meluncur, pelari cepat, arcade.
+*   **English:** running game, rooftop parkour, endless runner, offline game, casual arcade, jump and slide, speed runner, action runner.
 
 ---
 
 ### 5. Formulir Data Safety (Keamanan Data)
-*   **Apakah data dikumpulkan?** Ya (Berdasarkan kode, game ini memuat skrip iklan Google AdSense/AdMob yang dapat mengumpulkan data pengenal perangkat/diagnostik).
-*   **Apakah data dibagikan ke pihak ketiga?** Ya (Dibagikan kepada partner periklanan seperti Google untuk penayangan iklan yang dipersonalisasi/tidak dipersonalisasi).
-*   **Status Enkripsi:** Ya (Data ditransmisikan melalui koneksi aman yang terenkripsi / HTTPS).
+*   **Apakah data dikumpulkan? (Does it collect data?):** Tidak (No). Game ini murni berjalan secara lokal di perangkat.
+*   **Apakah dibagikan ke pihak ketiga? (Is data shared with third parties?):** Tidak (No).
+*   **Status Enkripsi (Encryption Status):** Data tidak dikumpulkan, sehingga enkripsi saat transit tidak diperlukan (atau pilih: *Ya, data dienkripsi saat transit* jika mencakup analitik standar platform, namun berdasarkan kode di atas, game ini **0% pelacakan**).
 
 ---
 
-### 6. Teks Kebijakan Privasi Siap Tempel
+### 6. Teks Kebijakan Privasi Siap Tempel (Privacy Policy)
+*Anda dapat menyalin teks ini untuk ditaruh di GitHub Pages, Google Sites, atau deskripsi Itch.io.*
 
 #### **[Bahasa Indonesia]**
-**Kebijakan Privasi - Bastion Pulse TD**
-*Tanggal Efektif: [Masukkan Tanggal]*
+**Kebijakan Privasi - Rooftop Sprint X**
+Terakhir diperbarui: Oktober 2023
 
-ZapSclap Studio ("kami") membangun game *Bastion Pulse TD* sebagai game gratis. Layanan ini disediakan oleh ZapSclap Studio tanpa biaya dan dimaksudkan untuk digunakan apa adanya.
+Pengembang (kami) berkomitmen untuk melindungi privasi Anda. Kebijakan Privasi ini menjelaskan bagaimana aplikasi **Rooftop Sprint X** menangani informasi Anda.
 
-*   **Pengumpulan dan Penggunaan Informasi:**
-    Untuk pengalaman yang lebih baik, saat menggunakan Layanan kami, kami mungkin memerlukan Anda untuk memberikan informasi pengenal tertentu. Informasi yang kami minta akan disimpan oleh kami dan digunakan sesuai dengan kebijakan privasi ini.
-    Game ini menggunakan layanan pihak ketiga (seperti Google AdSense / Google Play Services) yang dapat mengumpulkan informasi yang digunakan untuk mengidentifikasi Anda guna keperluan penayangan iklan dan analitik.
-*   **Keamanan:**
-    Kami menghargai kepercayaan Anda dalam memberikan informasi Anda kepada kami, oleh karena itu kami berupaya menggunakan cara yang secara komersial dapat diterima untuk melindunginya (termasuk enkripsi HTTPS). Namun, perlu diingat bahwa tidak ada metode transmisi melalui internet atau metode penyimpanan elektronik yang 100% aman dan andal.
-*   **Perubahan Kebijakan Privasi ini:**
-    Kami dapat memperbarui Kebijakan Privasi kami dari waktu ke waktu. Oleh karena itu, Anda disarankan untuk meninjau halaman ini secara berkala untuk setiap perubahan.
-*   **Hubungi Kami:**
-    Jika Anda memiliki pertanyaan atau saran tentang Kebijakan Privasi kami, jangan ragu untuk menghubungi kami di [Email Pengembang Anda].
+1. **Pengumpulan Data:** Kami **tidak** mengumpulkan, menyimpan, atau membagikan data pribadi apa pun dari pengguna game ini. Game ini tidak memerlukan pendaftaran akun, login, atau akses ke informasi pribadi Anda (seperti lokasi, kontak, atau media).
+2. **Izin Perangkat:** Game ini tidak meminta izin khusus apa pun selain akses dasar untuk menampilkan game di layar perangkat Anda.
+3. **Pihak Ketiga:** Karena kami tidak mengumpulkan data, tidak ada data yang dibagikan kepada pihak ketiga atau jaringan iklan.
+4. **Perubahan Kebijakan:** Kami dapat memperbarui kebijakan ini dari waktu ke waktu. Setiap perubahan akan dipublikasikan di halaman ini.
+
+Jika Anda memiliki pertanyaan, silakan hubungi kami melalui halaman pengembang kami.
 
 ---
 
 #### **[English]**
-**Privacy Policy - Bastion Pulse TD**
-*Effective Date: [Insert Date]*
+**Privacy Policy - Rooftop Sprint X**
+Last updated: October 2023
 
-ZapSclap Studio built the *Bastion Pulse TD* game as a free game. This SERVICE is provided by ZapSclap Studio at no cost and is intended for use as is.
+The developer (we) is committed to protecting your privacy. This Privacy Policy explains how **Rooftop Sprint X** handles your information.
 
-*   **Information Collection and Use:**
-    For a better experience, while using our Service, we may require you to provide us with certain personally identifiable information. The information that we request will be retained by us and used as described in this privacy policy.
-    The app does use third-party services (such as Google AdSense / Google Play Services) that may collect information used to identify you for advertising and analytics purposes.
-*   **Security:**
-    我们 value your trust in providing us your Information, thus we are striving to use commercially acceptable means of protecting it (including HTTPS encryption). But remember that no method of transmission over the internet, or method of electronic storage is 100% secure and reliable.
-*   **Changes to This Privacy Policy:**
-    We may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes.
-*   **Contact Us:**
-    If you have any questions or suggestions about our Privacy Policy, do not hesitate to contact us at [Your Developer Email].
+1. **Data Collection:** We do **not** collect, store, or share any personal data from users of this game. The game does not require account registration, login, or access to your personal information (such as location, contacts, or media).
+2. **Device Permissions:** This game does not request any special permissions other than basic display access to render the game on your device screen.
+3. **Third Parties:** Since we do not collect any data, no data is shared with third parties or ad networks.
+4. **Policy Changes:** We may update this policy from time to time. Any changes will be posted on this page.
+
+If you have any questions, please contact us via our developer page.
