@@ -19,34 +19,34 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Build Windows Desktop App
-        shell: pwsh
+      - name: Build Windows Desktop App (.EXE)
+        shell: bash
         run: |
-          New-Item -ItemType Directory -Force -Path win_app/www | Out-Null
-          Copy-Item output/upgraded_game.html win_app/www/index.html
-          @'
+          mkdir -p win_app/www
+          cp output/upgraded_game.html win_app/www/index.html
+          cat << 'EOF' > win_app/main.js
           const { app, BrowserWindow } = require('electron');
           app.whenReady().then(() => {
             const win = new BrowserWindow({ width: 1280, height: 720, autoHideMenuBar: true });
             win.loadFile('www/index.html');
           });
-          '@ | Set-Content -Path win_app/main.js -Encoding UTF8
-          @'
+          EOF
+          cat << 'EOF' > win_app/package.json
           {
             "name": "zapsclap-game",
             "version": "1.0.0",
             "main": "main.js"
           }
-          '@ | Set-Content -Path win_app/package.json -Encoding UTF8
-          Set-Location win_app
+          EOF
+          cd win_app
           npm install electron@28.3.3 @electron/packager --save-dev
-          npx electron-packager . "ZapSclap-Game" --platform=win32 --arch=x64 --out=dist --overwrite
-          Compress-Archive -Path dist/ZapSclap-Game-win32-x64/* -DestinationPath ../Windows-Game-EXE.zip -Force
+          npx @electron/packager . "ZapSclapGame" --platform=win32 --arch=x64 --out=dist --overwrite
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload Windows Artifact
+        uses: actions/upload-artifact@v4
         with:
           name: Windows-Game-EXE
-          path: Windows-Game-EXE.zip
+          path: win_app/dist/ZapSclapGame-win32-x64/
 
   build-android:
     runs-on: ubuntu-latest
@@ -65,24 +65,6 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Baca Konfigurasi Order
-        id: cfg
-        run: |
-          if [ -f output/order_config.json ]; then
-            TITLE=$(jq -r '.gameTitle // "ZapSclap Game"' output/order_config.json | tr -cd '[:alnum:] _-')
-            PKG=$(jq -r '.packageId // "com.zapstudio.upgraded3dgame"' output/order_config.json | tr -cd '[:alnum:]._')
-            OID=$(jq -r '.orderId // "STUDIO-BUILD"' output/order_config.json | tr -cd '[:alnum:]-_')
-          else
-            TITLE="ZapSclap Game"
-            PKG="com.zapstudio.upgraded3dgame"
-            OID="STUDIO-BUILD"
-          fi
-          [ -z "$TITLE" ] && TITLE="ZapSclap Game"
-          [ -z "$PKG" ] && PKG="com.zapstudio.upgraded3dgame"
-          echo "title=$TITLE" >> $GITHUB_OUTPUT
-          echo "pkg=$PKG" >> $GITHUB_OUTPUT
-          echo "oid=$OID" >> $GITHUB_OUTPUT
-
       - name: Build Signed Android AAB & APK + Keystore
         run: |
           mkdir -p android_app/www
@@ -90,34 +72,22 @@ jobs:
           cd android_app
           npm init -y
           npm install @capacitor/core@5.7.8 @capacitor/cli@5.7.8 @capacitor/android@5.7.8
-          npx cap init "${{ steps.cfg.outputs.title }}" "${{ steps.cfg.outputs.pkg }}" --web-dir=www
+          npx cap init "ZapSclap Game" "com.zapstudio.upgraded3dgame" --web-dir=www
           npx cap add android
           npx cap sync android
           keytool -genkey -v -keystore upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload -storepass ZapStudio2026 -keypass ZapStudio2026 -dname "CN=ZapSclap Studio, O=ZapSclap, C=ID"
           cd android
           chmod +x gradlew
-          ./gradlew bundleRelease assembleRelease -Pandroid.injected.signing.store.file=../upload-keystore.jks -Pandroid.injected.signing.store.password=ZapStudio2026 -Pandroid.injected.signing.key.alias=upload -Pandroid.injected.signing.key.password=ZapStudio2026
+          ./gradlew bundleRelease assembleRelease             -Pandroid.injected.signing.store.file=../upload-keystore.jks             -Pandroid.injected.signing.store.password=ZapStudio2026             -Pandroid.injected.signing.key.alias=upload             -Pandroid.injected.signing.key.password=ZapStudio2026
 
-      - name: Kemas Artefak Android
-        run: |
-          mkdir -p android_out
-          cp android_app/android/app/build/outputs/bundle/release/*.aab android_out/app-release.aab
-          cp android_app/android/app/build/outputs/apk/release/*.apk android_out/app-release.apk
-          cp android_app/upload-keystore.jks android_out/
-          cat << EOF > android_out/KEYSTORE_INFO.txt
-          Order ID: ${{ steps.cfg.outputs.oid }}
-          Game Title: ${{ steps.cfg.outputs.title }}
-          Package ID: ${{ steps.cfg.outputs.pkg }}
-          Keystore File: upload-keystore.jks
-          Key Alias: upload
-          Store & Key Password: ZapStudio2026
-          EOF
-          cd android_out && zip -r ../Android-Game-AAB.zip .
-
-      - uses: actions/upload-artifact@v4
+      - name: Upload Android Artifact
+        uses: actions/upload-artifact@v4
         with:
           name: Android-Game-AAB
-          path: Android-Game-AAB.zip
+          path: |
+            android_app/android/app/build/outputs/bundle/release/*.aab
+            android_app/android/app/build/outputs/apk/release/*.apk
+            android_app/upload-keystore.jks
 
   package-and-release:
     needs: [build-windows, build-android]
@@ -126,27 +96,36 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/download-artifact@v4
+      - name: Download All Artifacts
+        uses: actions/download-artifact@v4
         with:
           path: artifacts
-        continue-on-error: true
 
       - name: Gabungkan Semua ke FULL_STORE_PACKAGE.zip
         run: |
-          mkdir -p bundle
-          cp artifacts/Windows-Game-EXE/Windows-Game-EXE.zip bundle/ 2>/dev/null || true
-          cp artifacts/Android-Game-AAB/* bundle/ 2>/dev/null || true
+          mkdir -p bundle/Windows-Game
+          cp -r artifacts/Windows-Game-EXE/* bundle/Windows-Game/ 2>/dev/null || true
+          cp artifacts/Android-Game-AAB/*.aab bundle/app-release.aab 2>/dev/null || true
+          cp artifacts/Android-Game-AAB/*.apk bundle/app-release.apk 2>/dev/null || true
+          cp artifacts/Android-Game-AAB/upload-keystore.jks bundle/ 2>/dev/null || true
           cp output/upgraded_game.html bundle/ 2>/dev/null || true
           cp output/store_metadata.txt bundle/ 2>/dev/null || true
           if [ -d output/screenshots ]; then
             zip -r bundle/store_screenshots.zip output/screenshots/ 2>/dev/null || true
           fi
+          cat << 'EOF' > bundle/KEYSTORE_INFO.txt
+          Game Title: ZapSclap Game
+          Package ID: com.zapstudio.upgraded3dgame
+          Keystore File: upload-keystore.jks
+          Key Alias: upload
+          Store & Key Password: ZapStudio2026
+          EOF
           cd bundle && zip -r ../FULL_STORE_PACKAGE.zip .
 
       - name: Terbitkan ke GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          name: "Build #${{ github.run_number }}"
+          name: "Build #${{ github.run_number }} (EXE + AAB + Keystore)"
           make_latest: true
           files: FULL_STORE_PACKAGE.zip
