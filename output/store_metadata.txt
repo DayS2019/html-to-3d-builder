@@ -1,1 +1,153 @@
-ZapSclap Game Metadata
+Berikut adalah paket metadata publikasi lengkap dalam **Bahasa Indonesia** dan **Bahasa Inggris** yang disesuaikan untuk **Google Play Store**, **Amazon Appstore**, dan **Itch.io** berdasarkan analisis kode game *Dawn Lane Duel* (ZapSclap Studio).
+
+---
+
+# 1. Judul Game (Game Title)
+> *Batas maksimum Google Play & Amazon: 30 karakter.*
+
+* **Bahasa Indonesia:** `Dawn Lane Duel 3D` *(17 Karakter)*
+* **Bahasa Inggris:** `Dawn Lane Duel 3D` *(17 Karakter)*
+
+---
+
+# 2. Deskripsi Singkat (Short Description)
+> *Batas maksimum Google Play: 80 karakter.*
+
+* **Bahasa Indonesia:**
+  `Push lane, rekrut minion, hancurkan turret musuh di 500 stage 3D seru!` *(73 Karakter)*
+* **Bahasa Inggris:**
+  `Push lanes, summon minions, destroy enemy turrets in 500 epic 3D stages!` *(72 Karakter)*
+
+---
+
+# 3. Deskripsi Lengkap & Fitur Utama (Full Description & Features)
+
+### **Bahasa Indonesia**
+
+**Deskripsi Lengkap:**
+Selamat datang di *Dawn Lane Duel 3D*, game strategi aksi 3D yang memacu adrenalin dari ZapSclap Studio! 
+
+Pimpin pasukanmu menuju medan perang, panggil minion, kalahkan hero musuh, dan hancurkan turret pertahanan lawan untuk merebut kemenangan di sepanjang Jalur Fajar (Dawn Lane). Dengan visual 3D yang menawan dan kontrol yang responsif, setiap detik pertempuran menuntut taktik dan kecepatan aksi!
+
+Sanggupkah kamu menaklukkan seluruh pertempuran dan menyelesaikan 500 stage tantangan? Buktikan kemampuan strategimu sekarang!
+
+**Fitur Utama:**
+* **Grafis 3D Interaktif:** Ditenagai oleh teknologi Three.js modern dengan visual yang halus dan atmosferik.
+* **500 Stage Menantang:** Ratusan tingkat kesulitan yang berkembang untuk menguji taktik bertarungmu.
+* **Mekanik Lane Push & Turret Destruction:** Fokus pada strategi mendorong jalur (*lane*), mengawal minion, dan menghancurkan pertahanan musuh.
+* **Pertempuran Hero vs Hero:** Duel intens melawan hero musuh dengan serangan dan kemampuan unik.
+* **Performa Ringan & Cepat:** Berjalan lancar di berbagai perangkat tanpa menguras memori.
+* **Kontrol Mudah & Intuitive:** Dirancang khusus untuk kenyamanan bermain di layar sentuh maupun peramban Web.
+
+---
+
+### **English**
+
+**Full Description:**
+Welcome to *Dawn Lane Duel 3D*, a fast-paced 3D action-strategy game presented by ZapSclap Studio!
+
+Lead your forces onto the battlefield, summon loyal minions, clash with dangerous enemy heroes, and crush enemy defense turrets to claim victory along the Dawn Lane. Featuring smooth 3D visuals and responsive controls, every second demands quick tactical thinking and decisive action!
+
+Do you have what it takes to conquer all 500 action-packed stages? Charge into the battlefield and claim your victory today!
+
+**Key Features:**
+* **Immersive 3D Visuals:** Powered by Three.js technology delivering smooth and stylish 3D combat animations.
+* **500 Epic Stages:** Battle through hundreds of progressively challenging levels that test your strategic prowess.
+* **Lane Pushing & Turret Destruction:** Command your waves of minions, execute lane pushes, and destroy enemy towers.
+* **Hero vs Hero Duels:** Engage in thrilling combat against opponent heroes with dynamic battle mechanics.
+* **Lightweight & Smooth:** Optimized for lightning-fast loading and seamless performance on all devices.
+* **Intuitive Touch Controls:** Fully responsive UI designed for mobile devices and browser play.
+
+---
+
+# 4. Kata Kunci ASO & Tags (ASO Keywords & Tags)
+
+### **Google Play & Amazon Appstore Keywords**
+* **Bahasa Indonesia:**
+  `lane pusher, game moba 3d, game strategi 3d, dawn lane duel, game action ringan, pertempuran turret, game minion, tower defense 3d, zapsclap studio, game offline 3d`
+* **Bahasa Inggris:**
+  `lane pusher 3d, moba strategy, tower defense, hero duel, 3d action game, minion rush, turret clash, html5 3d game, zapsclap studio, 500 stages battle`
+
+### **Itch.io Tags**
+`3D`, `Strategy`, `Action`, `Singleplayer`, `HTML5`, `ThreeJS`, `MOBA`, `Tower Defense`, `Browser Game`, `Casual`
+
+---
+
+# 5. Formulir Data Safety (Keamanan Data)
+
+Berdasarkan analisis kode yang memiliki integrasi **Google AdSense / Ads API** (`ca-pub-9040296564966124`), berikut adalah rincian pengisian data safety:
+
+| Pertanyaan | Jawaban | Detail |
+| :--- | :--- | :--- |
+| **Apakah aplikasi mengumpulkan data?** | **YA** | Data dikumpulkan oleh penyedia iklan pihak ketiga (Google Ads). |
+| **Apakah data dibagikan ke pihak ketiga?** | **YA** | Data dibagikan dengan mitra periklanan (Google AdSense/AdMob). |
+| **Jenis data yang dikumpulkan/dibagikan:** | **Perangkat & ID Lainnya** | ID Iklan (AAID/IDFA), Alamat IP, Informasi Perangkat. |
+| | **Data Interaksi Aplikasi** | Tayangan iklan dan interaksi pengguna dengan iklan. |
+| **Enkripsi dalam transit?** | **YA** | Semua data ditransfer melalui protokol aman HTTPS. |
+| **Dapatkah pengguna meminta penghapusan data?** | **YA** | Pengguna dapat mereset ID Iklan perangkat atau menghapus cache/cookies browser. |
+| **Apakah aplikasi ditujukan untuk anak-anak?** | **TIDAK** | Target audiens: 13+ (Mengandung iklan jaringan pihak ketiga). |
+
+---
+
+# 6. Teks Kebijakan Privasi (Privacy Policy Text)
+> *Dapat disalin langsung ke dokumen Google Docs/Notion atau disematkan di halaman web untuk tautan Privacy Policy.*
+
+### **PRIVACY POLICY / KEBIJAKAN PRIVASI**
+
+**Last Updated / Terakhir Diperbarui:** October 2023  
+**Developer / Pengembang:** ZapSclap Studio  
+**Game Title:** Dawn Lane Duel 3D  
+
+#### **[BAHASA INDONESIA]**
+
+ZapSclap Studio menghargai privasi Anda. Kebijakan Privasi ini menjelaskan bagaimana informasi Anda dikumpulkan, digunakan, dan dilindungi saat memainkan game **Dawn Lane Duel 3D**.
+
+1. **Informasi yang Kami Kumpulkan**
+   * **Data Otomatis & Jaringan Iklan:** Game ini menggunakan layanan periklanan pihak ketiga (seperti Google AdSense / Google Interactive Media Ads). Layanan ini dapat mengumpulkan data nonsensitif secara otomatis seperti Alamat IP, Pengenal Perangkat (Advertising ID), jenis peramban, dan data interaksi iklan.
+   * **Data Permainan:** Data kemajuan permainan (seperti pencapaian stage) disimpan secara lokal di perangkat Anda (Local Storage) dan tidak dikirimkan ke server pribadi kami.
+
+2. **Penggunaan Informasi**
+   Data yang dikumpulkan oleh mitra pihak ketiga digunakan untuk:
+   * Menampilkan iklan yang relevan atau tidak dipersonalisasi.
+   * Menganalisis kinerja jaringan iklan dan mencegah kecurangan (fraud).
+
+3. **Layanan Pihak Ketiga (Third-Party Services)**
+   Game ini mengintegrasikan skrip dari pihak ketiga yang memiliki kebijakan privasi tersendiri:
+   * **Google AdSense / Google Ads Policy:** [https://policies.google.com/privacy](https://policies.google.com/privacy)
+
+4. **Keamanan Data & Enkripsi**
+   Kami berkomitmen untuk menjaga keamanan data Anda. Semua komunikasi data antara game dan penyedia iklan dilakukan melalui koneksi terenkripsi HTTPS.
+
+5. **Hak Pengguna & Penghentian Pengumpulan Data (Opt-Out)**
+   Anda dapat membatasi pelacakan iklan dengan mengaktifkan fitur "Opt out of Ads Personalization" pada pengaturan perangkat Android/iOS Anda, atau menghapus cookie dan LocalStorage pada browser Anda.
+
+6. **Kontak Kami**
+   Jika Anda memiliki pertanyaan tentang Kebijakan Privasi ini, silakan hubungi ZapSclap Studio melalui email resmi pengembang.
+
+---
+
+#### **[ENGLISH]**
+
+ZapSclap Studio values your privacy. This Privacy Policy explains how your information is collected, used, and safeguarded when playing **Dawn Lane Duel 3D**.
+
+1. **Information We Collect**
+   * **Automated Data & Ad Networks:** This game integrates third-party advertising services (such as Google AdSense / Google Interactive Media Ads). These services may automatically collect non-sensitive information including your IP Address, Device Advertising ID, browser type, and ad engagement metrics.
+   * **Gameplay Data:** Game progress (such as cleared stages) is stored locally on your device (Local Storage) and is not transmitted to our external servers.
+
+2. **How Information is Used**
+   Data collected by third-party partners is used to:
+   * Deliver relevant or non-personalized advertisements.
+   * Analyze ad network performance and prevent fraudulent activity.
+
+3. **Third-Party Services**
+   This game incorporates third-party scripts that operate under their respective privacy policies:
+   * **Google AdSense / Google Ads Policy:** [https://policies.google.com/privacy](https://policies.google.com/privacy)
+
+4. **Data Security & Encryption**
+   We are committed to data security. All network transmissions between the game and advertising vendors are executed using encrypted HTTPS protocols.
+
+5. **User Rights & Opt-Out Options**
+   You can opt out of personalized advertising by enabling "Opt out of Ads Personalization" in your mobile device settings or clearing your browser's cookies and LocalStorage.
+
+6. **Contact Us**
+   If you have any questions regarding this Privacy Policy, please contact ZapSclap Studio via the official developer support email.
