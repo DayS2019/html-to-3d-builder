@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="author" content="ZapSclap Studio" />
+  <meta name="description" content="Bastion Pulse TD - ZapSclap Studio. Pertahankan benteng 3D dari gelombang musuh dengan menara Pulse, Frost, Upgrade, dan skill khusus selama 500 stage." />
+  <title>Bastion Pulse TD - ZapSclap Studio</title>
+
+  <script async
+    data-ad-client="ca-pub-9040296564966124"
+    src="https://googlesyndication.com"
+    crossorigin="anonymous">
+  </script>
+  <script>
+    window.adsbygoogle = window.adsbygoogle || [];
+    var adBreak = adConfig = function(o) { adsbygoogle.push(o); };
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background-color: #080d1a;
+      color: #f0f9ff;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-royal {
+      font-family: 'Cinzel', serif;
+    }
+
+    .royal-frame {
+      background: linear-gradient(145deg, rgba(16, 25, 56, 0.96), rgba(8, 13, 28, 0.98));
+      border: 2px solid transparent;
+      border-image: linear-gradient(135deg, #fde68a, #f59e0b, #0284c7, #fbbf24) 1;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85), inset 0 0 14px rgba(251, 191, 36, 0.2);
+    }
+
+    .royal-pill {
+      background: linear-gradient(180deg, rgba(24, 34, 72, 0.92) 0%, rgba(10, 15, 36, 0.96) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.52);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(254, 243, 199, 0.2);
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #fde68a 0%, #f59e0b 65%, #b45309 100%);
+      border: 1px solid #fef9c3;
+      box-shadow: 0 5px 0 #78350f, 0 8px 18px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+      color: #1c1005;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #78350f;
+    }
+
+    .btn-gold:disabled, .btn-gold.active-tool {
+      outline: 2px solid #fef08a;
+    }
+
+    .btn-gold:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-neon {
+      background: linear-gradient(180deg, #67e8f9 0%, #0284c7 65%, #1e1b4b 100%);
+      border: 1px solid #cffafe;
+      box-shadow: 0 5px 0 #0c4a6e, 0 8px 18px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+
+    .btn-neon:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-neon:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #0c4a6e;
+    }
+
+    .btn-neon.active-tool {
+      outline: 2px solid #fef08a;
+      filter: brightness(1.15);
+    }
+
+    .btn-neon:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-sponsor {
+      background: linear-gradient(180deg, #34d399 0%, #059669 65%, #064e3b 100%);
+      border: 1px solid #a7f3d0;
+      box-shadow: 0 5px 0 #022c22, 0 8px 18px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+
+    .btn-sponsor:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-sponsor:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #022c22;
+    }
+
+    .btn-sponsor:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    #game-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      touch-action: none;
+    }
+
+    #bastion-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen bg-[#080d1a] text-sky-50">
+
+  <!-- Iklan Statis Luar Area Bingkai Game (Dipertahankan Tanpa Diubah) -->
+  <div id="external-static-ad-top" class="w-full max-w-6xl mx-auto px-3 pt-2">
+    <div class="bg-[#111836] border border-amber-500/40 rounded-xl p-2 text-center shadow-lg">
+      <div class="text-[10px] uppercase tracking-widest text-amber-300/80 mb-1">Advertisement</div>
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-9040296564966124"
+           data-ad-slot="9000000001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+    </div>
+  </div>
+
+  <!-- Wadah Utama Game -->
+  <main id="app-shell" class="w-full max-w-6xl mx-auto px-2 sm:px-4 py-2 flex-1 flex flex-col gap-2.5">
+
+    <!-- Royal HUD Atas Berbingkai Emas -->
+    <header id="royal-hud" class="royal-frame rounded-xl p-2.5 sm:p-3 flex flex-col gap-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <!-- Judul Game & Badge Bastion Agung -->
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-gradient-to-br from-amber-400 via-sky-500 to-indigo-800 border border-amber-200/80 flex items-center justify-center text-lg sm:text-xl shadow-inner">
+            🏰
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="font-royal text-base sm:text-xl font-extrabold tracking-wider text-amber-200">
+                BASTION PULSE TD
+              </h1>
+              <span id="grand-bastion-badge" class="hidden px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-amber-500/25 border border-amber-300 text-amber-200">
+                👑 Bastion Agung
+              </span>
+            </div>
+            <p class="text-[11px] text-sky-200/75">ZapSclap Studio • Pertahanan Menara Isometrik 3D</p>
+          </div>
+        </div>
+
+        <!-- Metrik Utama: Stage, Cuaca/Atmosfer, Koin Emas, Skor -->
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <div class="royal-pill rounded-lg px-2.5 py-1.5 flex items-center gap-1.5">
+            <span class="text-[10px] uppercase tracking-wider text-amber-300/80">Stage</span>
+            <span id="hud-stage" class="font-bold text-xs sm:text-sm text-amber-100">1/500</span>
+          </div>
+
+          <div class="royal-pill rounded-lg px-2.5 py-1.5 flex items-center gap-1.5" title="Atmosfer Benteng">
+            <span id="hud-weather-icon">🛡️</span>
+            <span id="hud-weather-text" class="text-[11px] sm:text-xs font-medium text-sky-100">Fajar Benteng</span>
+          </div>
+
+          <div class="royal-pill rounded-lg px-2.5 py-1.5 flex items-center gap-1.5">
+            <span>🪙</span>
+            <span id="hud-coins" class="font-bold text-xs sm:text-sm text-amber-300">120</span>
+          </div>
+
+          <div class="royal-pill rounded-lg px-2.5 py-1.5 flex items-center gap-1.5">
+            <span class="text-[10px] uppercase tracking-wider text-amber-300/80">Skor</span>
+            <span id="hud-score" class="font-bold text-xs sm:text-sm text-cyan-200">0</span>
+          </div>
+        </div>
+
+        <!-- Tombol Utilitas Royal HUD -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="btn-audio-toggle" type="button" class="royal-pill hover:border-amber-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-amber-100 flex items-center gap-1 cursor-pointer" title="Toggle Audio 8-Bit">
+            <span id="audio-icon">🔊</span>
+            <span class="hidden sm:inline">Audio</span>
+          </button>
+
+          <button id="btn-pause" type="button" class="royal-pill hover:border-amber-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-amber-100 flex items-center gap-1 cursor-pointer" title="Jeda Permainan">
+            <span>⏸️</span>
+            <span class="hidden md:inline">Pause</span>
+          </button>
+
+          <button id="btn-manual-save" type="button" class="royal-pill hover:border-amber-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-emerald-200 flex items-center gap-1 cursor-pointer" title="Simpan Progres Manual">
+            <span>💾</span>
+            <span>SAVE</span>
+          </button>
+
+          <button id="btn-fullscreen" type="button" class="royal-pill hover:border-amber-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-amber-100 flex items-center gap-1 cursor-pointer" title="Layar Penuh">
+            <span>⛶</span>
+          </button>
+
+          <!-- Portal & Tautan Ekosistem ZapSclap Studio -->
+          <div class="relative">
+            <button id="btn-portal-menu" type="button" class="btn-gold rounded-lg px-2.5 py-1.5 text-xs font-bold flex items-center gap-1 cursor-pointer">
+              <span>🌐</span>
+              <span>PORTAL</span>
+              <span>▾</span>
+            </button>
+
+            <div id="portal-dropdown" class="hidden absolute right-0 mt-2 w-72 max-w-[92vw] rounded-xl royal-frame p-2 z-50 text-xs">
+              <div class="px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-amber-300/80 border-b border-amber-700/40 mb-1">
+                Ekosistem ZapSclap Studio
+              </div>
+              <div class="max-h-80 overflow-y-auto flex flex-col gap-0.5 pr-1">
+                <a href="https://zapsclapstudio.my.id" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-amber-500/20 text-amber-100 font-semibold">
+                  <span>🌐 Portal Utama ZapSclap</span>
+                  <span class="text-[10px] text-amber-300">↗</span>
+                </a>
+                <a href="https://zapsclapstudio.my.id/forum" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-amber-500/20 text-amber-100">
+                  <span>🤝 Forum</span>
+                  <span class="text-[10px] text-amber-300">↗</span>
+                </a>
+                <a href="https://zapsclapstudio.my.id/enginezapsclap" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-amber-500/20 text-amber-100">
+                  <span>🛠 Engine ZapScalp</span>
+                  <span class="text-[10px] text-amber-300">↗</span>
+                </a>
+                <a href="https://zapsclapstudio.my.id/htmltoaab" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-amber-500/20 text-amber-100">
+                  <span>📲 Html to aab</span>
+                  <span class="text-[10px] text-amber-300">↗</span>
+                </a>
+                <a href="https://zapsclapstudio.my.id/generateimage" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-amber-500/20 text-amber-100">
+                  <span>📱 Generate Image</span>
+                  <span class="text-[10px] text-amber-300">↗</span>
+                </a>
+                <a href="https://zapsclapstudio.my.id/generatemusic" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-amber-500/20 text-amber-100">
+                  <span>🔈 Generate Music</span>
+                  <span class="text-[10px] text-amber-300">↗</span>
+                </a>
+                <a href="https://zapsclapstudio.my.id/studiomusic" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-amber-500/20 text-amber-100">
+                  <span>🔉 Studio Music</span>
+                  <span class="text-[10px] text-amber-300">↗</span>
+                </a>
+                <a href="https://zapsclapstudio.my.id/studiomusicpro" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-amber-500/20 text-amber-100">
+                  <span>🔊 Studio Music Pro</span>
+                  <span class="text-[10px] text-amber-300">↗</span>
+                </a>
+                <a href="https://zapsclapstudio.my.id/videobrand" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-amber-500/20 text-amber-100">
+                  <span>📽 Video Brand</span>
+                  <span class="text-[10px] text-amber-300">↗</span>
+                </a>
+                <a href="https://zapsclapstudio.my.id/3model" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-amber-500/20 text-amber-100">
+                  <span>💃 3 Model</span>
+                  <span class="text-[10px] text-amber-300">↗</span>
+                </a>
+                <a href="https://zapsclapstudio.my.id/isotoon" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-amber-500/20 text-amber-100">
+                  <span>📺 Iso Toon</span>
+                  <span class="text-[10px] text-amber-300">↗</span>
+                </a>
+                <button id="btn-share-portal" type="button" class="w-full text-left flex items-center justify-between px-2.5 py-2 mt-1 rounded-lg bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-400/40 text-emerald-200 font-semibold cursor-pointer">
+                  <span>📧 Share</span>
+                  <span class="text-[10px]">Bagikan / Salin</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar Gelombang & Pertahanan Stage -->
+      <div class="flex flex-col gap-1">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <span id="bastion-status-text" class="text-sky-100/95 font-medium">
+            🏰 Wave 1/8 • Base ♥♥♥♥♥ • Menara: 0
+          </span>
+          <span id="progress-text" class="font-bold text-amber-300">0%</span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-black/65 border border-amber-700/60 overflow-hidden p-0.5">
+          <div id="progress-bar-fill" class="h-full rounded-full bg-gradient-to-r from-amber-400 via-sky-400 to-emerald-400 transition-all duration-150" style="width: 0%;"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Area Viewport Benteng Isometrik 3D -->
+    <section class="relative royal-frame rounded-2xl overflow-hidden flex-1 min-h-[380px] sm:min-h-[450px]">
+      <div id="game-canvas-wrap">
+        <canvas id="bastion-canvas"></canvas>
+      </div>
+
+      <!-- Toast Notifikasi -->
+      <div id="status-toast" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-20 px-4 py-2 rounded-full bg-slate-950/90 border border-amber-400/75 text-amber-100 text-xs font-semibold shadow-xl pointer-events-none">
+        Pesan Bastion Pulse TD
+      </div>
+
+      <!-- Info Tool Aktif di Pojok Kiri Atas -->
+      <div id="active-tool-hud" class="bg-slate-950/75 border border-amber-400/40 rounded-xl px-3 py-1.5 text-[11px] text-amber-100 absolute top-3 left-3 z-10 pointer-events-none">
+        🎯 Tool Aktif: PULSE (50 🪙) • Ketuk pad bercahaya untuk memasang
+      </div>
+
+      <!-- Menu Utama Overlay -->
+      <div id="main-menu-overlay" class="absolute inset-0 z-30 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="royal-frame rounded-2xl max-w-md w-full p-5 sm:p-6 text-center flex flex-col gap-4">
+          <div class="text-4xl">🏰⚡🛡️</div>
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.25em] text-amber-300/80 font-semibold">ZapSclap Studio Presents</p>
+            <h2 class="font-royal text-2xl sm:text-3xl font-extrabold text-amber-200 mt-1">BASTION PULSE TD</h2>
+            <p class="text-xs sm:text-sm text-sky-100/85 mt-2 leading-relaxed">
+              Pasang menara Pulse & Frost di pad benteng isometrik 3D, tingkatkan level menara, dan tahan gelombang musuh sepanjang 500 stage!
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-2.5 mt-1">
+            <button id="btn-start-new" type="button" class="btn-gold w-full py-3 rounded-xl font-royal font-bold text-sm sm:text-base tracking-wide cursor-pointer">
+              ✦ MULAI PERTAHANAN BARU
+            </button>
+
+            <button id="btn-continue-game" type="button" class="btn-neon w-full py-3 rounded-xl font-royal font-bold text-sm sm:text-base tracking-wide cursor-pointer">
+              ⟳ LANJUTKAN STAGE
+            </button>
+
+            <button id="btn-how-to-play-menu" type="button" class="royal-pill hover:border-amber-300 w-full py-2.5 rounded-xl font-semibold text-xs sm:text-sm text-amber-100 cursor-pointer">
+              📖 CARA MAIN
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="pause-overlay" class="hidden absolute inset-0 z-30 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="royal-frame rounded-2xl max-w-sm w-full p-5 text-center flex flex-col gap-3.5">
+          <h3 class="font-royal text-xl font-bold text-amber-200">PERTAHANAN DIJEDA</h3>
+          <p class="text-xs text-sky-100/80">Menara dan pasukan musuh ditahan sementara.</p>
+          <button id="btn-resume-game" type="button" class="btn-gold w-full py-2.5 rounded-xl font-bold text-sm cursor-pointer">
+            ▶ LANJUTKAN
+          </button>
+          <button id="btn-back-menu" type="button" class="royal-pill hover:border-amber-300 w-full py-2.5 rounded-xl font-semibold text-xs text-amber-100 cursor-pointer">
+            ☰ MENU UTAMA
+          </button>
+        </div>
+      </div>
+
+      <!-- Stage Clear / Defeat Overlay -->
+      <div id="stage-clear-overlay" class="hidden absolute inset-0 z-30 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="royal-frame rounded-2xl max-w-md w-full p-5 sm:p-6 text-center flex flex-col gap-3.5">
+          <div id="stage-result-emoji" class="text-3xl">🏰⚡🏆</div>
+          <h3 id="stage-clear-title" class="font-royal text-xl sm:text-2xl font-extrabold text-amber-200">
+            BASTION TERPERTAHANKAN!
+          </h3>
+          <p id="stage-clear-desc" class="text-xs sm:text-sm text-sky-100/85">
+            Seluruh gelombang musuh berhasil ditumpas di benteng 3D!
+          </p>
+          <div id="clear-bonus-box" class="royal-pill rounded-xl p-3 flex justify-around text-xs">
+            <div>
+              <div class="text-amber-300/75">Bonus Skor</div>
+              <div id="clear-bonus-score" class="font-bold text-sm text-amber-200">+0</div>
+            </div>
+            <div>
+              <div class="text-amber-300/75">Hadiah Koin</div>
+              <div id="clear-bonus-coins" class="font-bold text-sm text-amber-300">+0 🪙</div>
+            </div>
+          </div>
+          <button id="btn-next-stage" type="button" class="btn-gold w-full py-3 rounded-xl font-royal font-bold text-sm sm:text-base cursor-pointer">
+            LANJUT KE STAGE BERIKUTNYA →
+          </button>
+          <button id="btn-retry-stage" type="button" class="hidden btn-neon w-full py-3 rounded-xl font-royal font-bold text-sm sm:text-base cursor-pointer">
+            ⟳ ULANGI STAGE INI
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bilah Bawah: Pulse, Frost, Upgrade, Skill Overdrive & Sponsor -->
+    <footer id="control-dock" class="royal-frame rounded-xl p-2.5 sm:p-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2 flex-1">
+        <button id="toolPulse" type="button" class="btn-neon active-tool px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+          <span>🔸</span>
+          <span>Pulse (50 🪙)</span>
+        </button>
+
+        <button id="toolFrost" type="button" class="btn-neon px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+          <span>❄️</span>
+          <span>Frost (65 🪙)</span>
+        </button>
+
+        <button id="toolUp" type="button" class="btn-neon px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+          <span>⬆️</span>
+          <span>Upgrade (60 🪙)</span>
+        </button>
+
+        <button id="btn-overdrive-skill" type="button" class="btn-gold px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+          <span>⚡</span>
+          <span id="overdrive-skill-label">Pulsa Benteng</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-sponsor-reward" type="button" class="btn-sponsor px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 cursor-pointer">
+          <span>🪙</span>
+          <span>Sponsor (+150 🪙 AD)</span>
+        </button>
+      </div>
+    </footer>
+
+    <!-- Footer Studio & Tautan Legal -->
+    <div class="w-full py-2 px-3 flex flex-wrap items-center justify-between gap-2 text-xs text-sky-200/75 border-t border-amber-700/30">
+      <div>© 2027 ZapSclap Studio. All Rights Reserved.</div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button type="button" data-legal-modal="about" class="hover:text-amber-300 underline cursor-pointer">About</button>
+        <button type="button" data-legal-modal="contact" class="hover:text-amber-300 underline cursor-pointer">Contact</button>
+        <button type="button" data-legal-modal="privacy" class="hover:text-amber-300 underline cursor-pointer">Privacy Policy</button>
+        <button type="button" data-legal-modal="terms" class="hover:text-amber-300 underline cursor-pointer">Terms of Service</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Iklan Statis Luar Area Bingkai Game (Dipertahankan Tanpa Diubah) -->
+  <div id="external-static-ad-bottom" class="w-full max-w-6xl mx-auto px-3 pb-4">
+    <div class="bg-[#111836] border border-amber-500/40 rounded-xl p-2 text-center shadow-lg">
+      <div class="text-[10px] uppercase tracking-widest text-amber-300/80 mb-1">Advertisement</div>
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-9040296564966124"
+           data-ad-slot="9000000002"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+    </div>
+  </div>
+
+  <!-- Modal Pop-up Klaim Koin (+150 Koin) -->
+  <div id="reward-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="royal-frame rounded-2xl max-w-md w-full p-5 sm:p-6 text-center flex flex-col gap-4 relative">
+      <button id="btn-close-reward-modal" type="button" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center cursor-pointer" aria-label="Tutup">
+        ✕
+      </button>
+
+      <div class="text-4xl">🎬</div>
+      <div>
+        <h3 class="font-royal text-xl font-extrabold text-amber-200">Klaim +150 Koin Emas</h3>
+        <p class="text-xs sm:text-sm text-sky-100/85 mt-2 leading-relaxed">
+          Tonton video iklan sponsor hingga selesai untuk memperoleh <span class="text-amber-300 font-bold">+150 koin</span>. Jika iklan ditutup lebih awal atau belum tersedia, koin tidak bertambah.
+        </p>
+      </div>
+
+      <div id="reward-feedback" class="hidden text-xs font-semibold px-3 py-2 rounded-lg bg-slate-900/90 border border-amber-400/45 text-amber-200">
+      </div>
+
+      <button id="btn-trigger-reward-ad" type="button" class="btn-sponsor w-full py-3 rounded-xl font-bold text-sm cursor-pointer">
+        ▶ Tonton Iklan Sponsor (+150 🪙)
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal Cara Main -->
+  <div id="howto-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="royal-frame rounded-2xl max-w-lg w-full p-5 sm:p-6 flex flex-col gap-3.5 relative">
+      <button id="btn-close-howto" type="button" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center cursor-pointer">
+        ✕
+      </button>
+      <h3 class="font-royal text-xl font-bold text-amber-200">Cara Bermain Bastion Pulse TD</h3>
+      <ul class="text-xs sm:text-sm text-sky-100/90 space-y-2 list-disc pl-5">
+        <li>Pilih tool <strong>Pulse (50 🪙)</strong> atau <strong>Frost (65 🪙)</strong> di bilah bawah, lalu ketuk pad bercahaya di benteng 3D untuk memasang menara.</li>
+        <li>Pilih <strong>Upgrade (60 🪙)</strong> dan ketuk menara yang sudah terpasang untuk menaikkan level hingga Lv.3.</li>
+        <li>Gunakan <strong>Pulsa Benteng</strong> saat cooldown siap untuk memberi damage kejut & memperlambat seluruh musuh di jalur.</li>
+      </ul>
+      <button id="btn-ok-howto" type="button" class="btn-gold w-full py-2.5 rounded-xl font-bold text-sm cursor-pointer mt-1">
+        Mengerti
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal Legal / Informasi Studio -->
+  <div id="legal-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="royal-frame rounded-2xl max-w-lg w-full p-5 sm:p-6 flex flex-col gap-3 relative">
+      <button id="btn-close-legal" type="button" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center cursor-pointer">
+        ✕
+      </button>
+      <h3 id="legal-modal-title" class="font-royal text-xl font-bold text-amber-200">Informasi</h3>
+      <div id="legal-modal-body" class="text-xs sm:text-sm text-sky-100/85 space-y-2.5 leading-relaxed max-h-[65vh] overflow-y-auto pr-1">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Konfigurasi awal Google AdSense H5 Games Ads
+      try {
+        adConfig({ preloadAdBreaks: "on" });
+      } catch (e) {}
+
+      function initStaticAds() {
+        try {
+          document.querySelectorAll("ins.adsbygoogle").forEach(() => {
+            (window.adsbygoogle = window.adsbygoogle || []).push({});
+          });
+        } catch (e) {}
+      }
+
+      const STORAGE_KEY = "bastionpulsetd_zapsclap";
+      const TOTAL_STAGES = 500;
+      const MAX_WAVES = 8;
+      const ANTI_CLICK_MS = 1500;
+      const OVERDRIVE_COOLDOWN_MS = 10000;
+
+      // Jalur musuh dan pad menara dalam koordinat dunia 3D (X, Z)
+      const PATH_3D = [
+        { x: -11.5, z: -5.5 },
+        { x: -5.2, z: -5.5 },
+        { x: -5.2, z: 4.8 },
+        { x: 2.2, z: 4.8 },
+        { x: 2.2, z: -4.2 },
+        { x: 11.2, z: -4.2 }
+      ];
+
+      const PADS_3D = [
+        { x: -8.2, z: -2.2 },
+        { x: -2.2, z: -2.4 },
+        { x: -2.2, z: 1.6 },
+        { x: 0.4, z: 1.6 },
+        { x: 5.2, z: -0.8 },
+        { x: 5.2, z: 3.2 },
+        { x: 8.6, z: -0.8 }
+      ];
+
+      const BASTION_ATMOSPHERES = [
+        { name: "Fajar Benteng", icon: "🌅", sky: 0x162447, fog: 0x1f4068, ground: 0x1b3342, path: 0x3b4d63 },
+        { name: "Malam Kristal", icon: "💎", sky: 0x0b132b, fog: 0x1c2541, ground: 0x162b38, path: 0x334e68 },
+        { name: "Bara Senja", icon: "🔥", sky: 0x2a1428, fog: 0x4a1c36, ground: 0x292438, path: 0x5c374c },
+        { name: "Kabut Zamrud", icon: "🌿", sky: 0x0d2624, fog: 0x18423e, ground: 0x153632, path: 0x2c5e56 },
+        { name: "Badai Astral", icon: "⚡", sky: 0x151033, fog: 0x281e5c, ground: 0x1c1938, path: 0x3f376e },
+        { name: "Emas Kerajaan", icon: "👑", sky: 0x261c12, fog: 0x47331d, ground: 0x2e261b, path: 0x665133 }
+      ];
+
+      const state = {
+        stage: 1,
+        coins: 120,
+        score: 0,
+        tool: "pulse",
+        wave: 1,
+        lives: 5,
+        toSpawn: 0,
+        spawnT: 0,
+        waveGap: 0,
+        inMenu: true,
+        isPaused: false,
+        stageEnded: false,
+        isWinEnd: false,
+        isAdPaused: false,
+        muted: false,
+        themeIndex: 0,
+        overdriveCooldownEnd: 0,
+        towers: [],
+        creeps: [],
+        shots: []
+      };
+
+      // Audio 8-bit mandiri (Web Audio API)
+      const Sound8Bit = {
+        ctx: null,
+        ensureCtx() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === "suspended" && !state.muted && !state.isAdPaused) {
+            this.ctx.resume().catch(() => {});
+          }
+        },
+        playTone(freq, duration = 0.06, type = "triangle", gainVal = 0.045, delay = 0) {
+          if (state.muted || state.isAdPaused) return;
+          this.ensureCtx();
+          if (!this.ctx) return;
+          try {
+            const now = this.ctx.currentTime + delay;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(gainVal, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + duration + 0.01);
+          } catch (e) {}
+        },
+        buildTower(isFrost) {
+          this.playTone(isFrost ? 640 : 520, 0.07, "triangle", 0.05, 0);
+          this.playTone(isFrost ? 880 : 720, 0.08, "square", 0.035, 0.05);
+        },
+        upgradeTower() {
+          [587.33, 783.99, 1046.5].forEach((f, i) => {
+            this.playTone(f, 0.07, "triangle", 0.05, i * 0.045);
+          });
+        },
+        shoot(isFrost) {
+          this.playTone(isFrost ? 740 : 480, 0.035, isFrost ? "sine" : "square", 0.025, 0);
+        },
+        overdrive() {
+          [440, 659.25, 880, 1174.66].forEach((f, i) => {
+            this.playTone(f, 0.09, "sawtooth", 0.045, i * 0.05);
+          });
+        },
+        leakLife() {
+          this.playTone(175, 0.14, "sawtooth", 0.06, 0);
+        },
+        stageClear() {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            this.playTone(f, 0.11, "triangle", 0.065, i * 0.07);
+          });
+        },
+        defeat() {
+          [220, 174.61, 130.81].forEach((f, i) => {
+            this.playTone(f, 0.14, "sawtooth", 0.065, i * 0.07);
+          });
+        },
+        reward() {
+          [659.25, 880, 1174.66].forEach((f, i) => {
+            this.playTone(f, 0.11, "triangle", 0.065, i * 0.08);
+          });
+        },
+        setSuspended(suspend) {
+          if (!this.ctx) return;
+          try {
+            if (suspend) this.ctx.suspend().catch(() => {});
+            else if (!state.muted) this.ctx.resume().catch(() => {});
+          } catch (e) {}
+        }
+      };
+
+      let toastTimer = null;
+      function showToast(msg, duration = 2200) {
+        const el = document.getElementById("status-toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add("hidden");
+        }, duration);
+      }
+
+      function saveProgress(showFeedback = false) {
+        try {
+          const payload = {
+            stage: state.stage,
+            coins: state.coins,
+            score: state.score,
+            muted: state.muted,
+            themeIndex: state.themeIndex,
+            overdriveCooldownEnd: state.overdriveCooldownEnd,
+            updatedAt: Date.now()
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+          if (showFeedback) {
+            showToast("💾 Progres benteng disimpan!");
+          }
+        } catch (e) {
+          if (showFeedback) {
+            showToast("Gagal menyimpan progres.");
+          }
+        }
+      }
+
+      function loadSavedData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return null;
+          return JSON.parse(raw);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function isGrandBastionStage(stageNum) {
+        return stageNum % 10 === 0;
+      }
+
+      function selectTool(newTool) {
+        state.tool = newTool;
+        document.getElementById("toolPulse")?.classList.toggle("active-tool", newTool === "pulse");
+        document.getElementById("toolFrost")?.classList.toggle("active-tool", newTool === "frost");
+        document.getElementById("toolUp")?.classList.toggle("active-tool", newTool === "up");
+
+        const infoEl = document.getElementById("active-tool-hud");
+        if (infoEl) {
+          if (newTool === "pulse") {
+            infoEl.textContent = "🎯 Tool Aktif: PULSE (50 🪙) • Tembakan cepat • Ketuk pad bercahaya";
+          } else if (newTool === "frost") {
+            infoEl.textContent = "❄️ Tool Aktif: FROST (65 🪙) • Perlambat musuh • Ketuk pad bercahaya";
+          } else {
+            infoEl.textContent = "⬆️ Tool Aktif: UPGRADE (60 🪙) • Ketuk menara terpasang untuk naik level";
+          }
+        }
+      }
+
+      function clear3DEntities() {
+        state.towers.forEach((t) => {
+          if (t.mesh && scene) {
+            scene.remove(t.mesh);
+            t.mesh.traverse((child) => {
+              if (child.geometry) child.geometry.dispose();
+              if (child.material) {
+                if (Array.isArray(child.material)) child.material.forEach((m) => m.dispose());
+                else child.material.dispose();
+              }
+            });
+          }
+        });
+        state.creeps.forEach((c) => {
+          if (c.mesh && scene) {
+            scene.remove(c.mesh);
+            c.mesh.traverse((child) => {
+              if (child.geometry) child.geometry.dispose();
+              if (child.material) {
+                if (Array.isArray(child.material)) child.material.forEach((m) => m.dispose());
+                else child.material.dispose();
+              }
+            });
+          }
+        });
+        state.shots.forEach((s) => {
+          if (s.mesh && scene) {
+            scene.remove(s.mesh);
+            if (s.mesh.geometry) s.mesh.geometry.dispose();
+            if (s.mesh.material) s.mesh.material.dispose();
+          }
+        });
+        state.towers = [];
+        state.creeps = [];
+        state.shots = [];
+        syncPadVisuals();
+      }
+
+      function startWave(waveNum) {
+        state.wave = waveNum;
+        const gpBonus = isGrandBastionStage(state.stage) ? 3 : 0;
+        state.toSpawn = 5 + waveNum * 2 + gpBonus;
+        state.spawnT = 0.35;
+        state.waveGap = 0;
+        updateHUD();
+      }
+
+      function setupStage(stageNum, startingCoins = null) {
+        const clamped = Math.max(1, Math.min(TOTAL_STAGES, stageNum));
+        state.stage = clamped;
+        if (typeof startingCoins === "number") {
+          state.coins = Math.max(120, startingCoins);
+        } else if (state.coins < 50) {
+          state.coins += 65;
+        }
+        state.lives = 5;
+        state.stageEnded = false;
+        state.isWinEnd = false;
+        state.themeIndex = (clamped + Math.floor(Math.random() * BASTION_ATMOSPHERES.length)) % BASTION_ATMOSPHERES.length;
+
+        clear3DEntities();
+        applyBastionAtmosphere();
+        document.getElementById("stage-clear-overlay")?.classList.add("hidden");
+        startWave(1);
+        updateHUD();
+        saveProgress(false);
+      }
+
+      function getStageProgressPercent() {
+        const waveFraction = ((state.wave - 1) + (state.creeps.length === 0 && state.toSpawn === 0 ? 1 : 0.45)) / MAX_WAVES;
+        return Math.max(0, Math.min(100, Math.round(waveFraction * 100)));
+      }
+
+      function updateHUD() {
+        const stageEl = document.getElementById("hud-stage");
+        const coinsEl = document.getElementById("hud-coins");
+        const scoreEl = document.getElementById("hud-score");
+        const weatherIcon = document.getElementById("hud-weather-icon");
+        const weatherText = document.getElementById("hud-weather-text");
+        const statusText = document.getElementById("bastion-status-text");
+        const pctEl = document.getElementById("progress-text");
+        const fillEl = document.getElementById("progress-bar-fill");
+        const badgeEl = document.getElementById("grand-bastion-badge");
+
+        if (stageEl) stageEl.textContent = `${state.stage}/${TOTAL_STAGES}`;
+        if (coinsEl) coinsEl.textContent = String(state.coins);
+        if (scoreEl) scoreEl.textContent = String(Math.floor(state.score));
+
+        const atm = BASTION_ATMOSPHERES[state.themeIndex % BASTION_ATMOSPHERES.length];
+        if (weatherIcon) weatherIcon.textContent = atm.icon;
+        if (weatherText) weatherText.textContent = atm.name;
+
+        const hearts = "♥".repeat(Math.max(0, state.lives)) + "·".repeat(Math.max(0, 5 - state.lives));
+        if (statusText) {
+          statusText.textContent = `🏰 Wave ${state.wave}/${MAX_WAVES} • Base ${hearts} • Menara: ${state.towers.length}`;
+        }
+
+        const pct = getStageProgressPercent();
+        if (pctEl) pctEl.textContent = `${pct}%`;
+        if (fillEl) fillEl.style.width = `${pct}%`;
+
+        if (badgeEl) {
+          if (isGrandBastionStage(state.stage)) badgeEl.classList.remove("hidden");
+          else badgeEl.classList.add("hidden");
+        }
+      }
+
+      function createTowerMesh3D(kind, lv) {
+        const group = new THREE.Group();
+        const isFrost = kind === "frost";
+
+        // Bayangan menara di atas benteng
+        const shadow = new THREE.Mesh(
+          new THREE.CircleGeometry(0.95, 16),
+          new THREE.MeshBasicMaterial({ color: 0x050811, transparent: true, opacity: 0.45 })
+        );
+        shadow.rotation.x = -Math.PI / 2;
+        shadow.position.y = 0.03;
+        group.add(shadow);
+
+        // Alas batu emas / kuningan
+        const base = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.62, 0.76, 0.35, 8),
+          new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.5, roughness: 0.35 })
+        );
+        base.position.y = 0.2;
+        base.castShadow = true;
+        group.add(base);
+
+        // Menara utama
+        const towerHeight = 0.9 + lv * 0.28;
+        const body = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.42, 0.54, towerHeight, 10),
+          new THREE.MeshStandardMaterial({
+            color: isFrost ? 0x38bdf8 : 0xf59e0b,
+            metalness: 0.35,
+            roughness: 0.28
+          })
+        );
+        body.position.y = 0.35 + towerHeight * 0.5;
+        body.castShadow = true;
+        group.add(body);
+
+        // Kristal inti di puncak menara
+        const core = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.28 + lv * 0.05, 0),
+          new THREE.MeshBasicMaterial({ color: isFrost ? 0xe0f2fe : 0xfef08a })
+        );
+        core.position.y = 0.65 + towerHeight;
+        group.add(core);
+        group.userData.core = core;
+
+        return group;
+      }
+
+      function createCreepMesh3D() {
+        const group = new THREE.Group();
+
+        const shadow = new THREE.Mesh(
+          new THREE.CircleGeometry(0.62, 14),
+          new THREE.MeshBasicMaterial({ color: 0x050811, transparent: true, opacity: 0.42 })
+        );
+        shadow.rotation.x = -Math.PI / 2;
+        shadow.position.y = 0.03;
+        group.add(shadow);
+
+        const body = new THREE.Mesh(
+          new THREE.SphereGeometry(0.52, 12, 10),
+          new THREE.MeshStandardMaterial({ color: 0xf43f5e, roughness: 0.35, metalness: 0.2 })
+        );
+        body.position.y = 0.55;
+        body.castShadow = true;
+        group.add(body);
+        group.userData.bodyMat = body.material;
+
+        // Indikator HP bar di atas musuh
+        const hpBg = new THREE.Mesh(
+          new THREE.PlaneGeometry(1.05, 0.14),
+          new THREE.MeshBasicMaterial({ color: 0x0f172a, side: THREE.DoubleSide })
+        );
+        hpBg.position.set(0, 1.35, 0);
+        hpBg.rotation.x = -0.45;
+        group.add(hpBg);
+
+        const hpFill = new THREE.Mesh(
+          new THREE.PlaneGeometry(0.98, 0.09),
+          new THREE.MeshBasicMaterial({ color: 0x22c55e, side: THREE.DoubleSide })
+        );
+        hpFill.position.set(0, 1.37, 0.01);
+        hpFill.rotation.x = -0.45;
+        group.add(hpFill);
+        group.userData.hpFill = hpFill;
+
+        return group;
+      }
+
+      function interactPadAtWorld(wx, wz) {
+        if (state.inMenu || state.isPaused || state.stageEnded || state.isAdPaused) return;
+
+        let bestIdx = -1;
+        let bestDist = 2.15;
+        PADS_3D.forEach((pad, idx) => {
+          const d = Math.hypot(pad.x - wx, pad.z - wz);
+          if (d < bestDist) {
+            bestDist = d;
+            bestIdx = idx;
+          }
+        });
+
+        if (bestIdx === -1) return;
+        const pad = PADS_3D[bestIdx];
+        const existing = state.towers.find((t) => t.padIdx === bestIdx);
+
+        if (state.tool === "up") {
+          if (!existing) {
+            showToast("Pilih pad yang sudah memiliki menara untuk upgrade.");
+            return;
+          }
+          if (existing.lv >= 3) {
+            showToast("Menara sudah mencapai level maksimal (Lv.3).");
+            return;
+          }
+          if (state.coins < 60) {
+            showToast("Koin tidak cukup untuk Upgrade (butuh 60 🪙).");
+            return;
+          }
+          state.coins -= 60;
+          existing.lv += 1;
+          if (existing.mesh && scene) scene.remove(existing.mesh);
+          existing.mesh = createTowerMesh3D(existing.kind, existing.lv);
+          existing.mesh.position.set(pad.x, 0.25, pad.z);
+          if (scene) scene.add(existing.mesh);
+          state.score += 75 * state.stage;
+          Sound8Bit.upgradeTower();
+          saveProgress(false);
+          updateHUD();
+          showToast(`⬆️ Menara naik ke Lv.${existing.lv}!`);
+          return;
+        }
+
+        if (existing) {
+          showToast("Pad sudah terisi menara. Pilih Upgrade untuk meningkatkannya.");
+          return;
+        }
+
+        const cost = state.tool === "frost" ? 65 : 50;
+        if (state.coins < cost) {
+          showToast(`Koin tidak cukup (butuh ${cost} 🪙).`);
+          return;
+        }
+
+        state.coins -= cost;
+        const mesh = createTowerMesh3D(state.tool, 1);
+        mesh.position.set(pad.x, 0.25, pad.z);
+        if (scene) scene.add(mesh);
+
+        state.towers.push({
+          padIdx: bestIdx,
+          x: pad.x,
+          z: pad.z,
+          kind: state.tool,
+          lv: 1,
+          cd: 0,
+          mesh
+        });
+        state.score += 50 * state.stage;
+        Sound8Bit.buildTower(state.tool === "frost");
+        syncPadVisuals();
+        saveProgress(false);
+        updateHUD();
+      }
+
+      function handleOverdriveSkill() {
+        if (state.inMenu || state.isPaused || state.stageEnded || state.isAdPaused) return;
+        const now = Date.now();
+        if (now < state.overdriveCooldownEnd) {
+          const sisa = Math.ceil((state.overdriveCooldownEnd - now) / 1000);
+          showToast(`⏳ Pulsa Benteng cooldown: ${sisa}s`);
+          return;
+        }
+
+        state.overdriveCooldownEnd = now + OVERDRIVE_COOLDOWN_MS;
+        Sound8Bit.overdrive();
+        let hitCount = 0;
+        state.creeps.forEach((c) => {
+          c.hp -= 24 + state.stage * 3;
+          c.slowT = 2.6;
+          hitCount += 1;
+        });
+        state.score += 120 * state.stage;
+        showToast(hitCount > 0 ? `⚡ Pulsa Benteng menghantam ${hitCount} musuh!` : "⚡ Pulsa Benteng siap melindungi jalur!");
+        updateHUD();
+      }
+
+      function updateOverdriveSkillButton() {
+        const btn = document.getElementById("btn-overdrive-skill");
+        const label = document.getElementById("overdrive-skill-label");
+        if (!btn || !label) return;
+        const rem = state.overdriveCooldownEnd - Date.now();
+        if (rem > 0) {
+          btn.disabled = true;
+          label.textContent = `Pulsa Benteng (${Math.ceil(rem / 1000)}s)`;
+        } else {
+          btn.disabled = false;
+          label.textContent = "Pulsa Benteng";
+        }
+      }
+
+      function finishStage(won) {
+        if (state.stageEnded) return;
+        state.stageEnded = true;
+        state.isWinEnd = won;
+        updateHUD();
+
+        const bonusScore = won ? state.stage * 250 + state.lives * 80 : 0;
+        const bonusCoins = won ? (isGrandBastionStage(state.stage) ? 150 : 60) : 0;
+
+        if (won) {
+          state.score += bonusScore;
+          state.coins += bonusCoins;
+          Sound8Bit.stageClear();
+        } else {
+          Sound8Bit.defeat();
+        }
+        saveProgress(false);
+        updateHUD();
+
+        const emojiEl = document.getElementById("stage-result-emoji");
+        const titleEl = document.getElementById("stage-clear-title");
+        const descEl = document.getElementById("stage-clear-desc");
+        const bonusBox = document.getElementById("clear-bonus-box");
+        const scoreEl = document.getElementById("clear-bonus-score");
+        const coinsEl = document.getElementById("clear-bonus-coins");
+        const nextBtn = document.getElementById("btn-next-stage");
+        const retryBtn = document.getElementById("btn-retry-stage");
+        const overlay = document.getElementById("stage-clear-overlay");
+
+        if (won) {
+          if (emojiEl) emojiEl.textContent = isGrandBastionStage(state.stage) ? "👑🏰⚡🏆" : "🏰⚡🏆";
+          if (titleEl) {
+            titleEl.textContent = isGrandBastionStage(state.stage)
+              ? `BASTION AGUNG STAGE ${state.stage} AMAN!`
+              : `STAGE ${state.stage} TERPERTAHANKAN!`;
+          }
+          if (descEl) descEl.textContent = "Seluruh gelombang musuh berhasil dipukul mundur!";
+          if (bonusBox) bonusBox.classList.remove("hidden");
+          if (scoreEl) scoreEl.textContent = `+${bonusScore}`;
+          if (coinsEl) coinsEl.textContent = `+${bonusCoins} 🪙`;
+          if (nextBtn) nextBtn.classList.remove("hidden");
+          if (retryBtn) retryBtn.classList.add("hidden");
+        } else {
+          if (emojiEl) emojiEl.textContent = "💥🏰🛑";
+          if (titleEl) titleEl.textContent = "BASTION JEBOL!";
+          if (descEl) descEl.textContent = "Musuh menembus pertahanan base. Ulangi stage untuk bertahan kembali!";
+          if (bonusBox) bonusBox.classList.add("hidden");
+          if (nextBtn) nextBtn.classList.add("hidden");
+          if (retryBtn) retryBtn.classList.remove("hidden");
+        }
+        if (overlay) overlay.classList.remove("hidden");
+      }
+
+      function stepSimulation(dt) {
+        if (state.toSpawn > 0) {
+          state.spawnT -= dt;
+          if (state.spawnT <= 0) {
+            state.toSpawn -= 1;
+            state.spawnT = Math.max(0.42, 1.05 - state.wave * 0.06);
+            const maxHp = 34 + state.wave * 18 + (state.stage - 1) * 4;
+            const mesh = createCreepMesh3D();
+            mesh.position.set(PATH_3D[0].x, 0.25, PATH_3D[0].z);
+            if (scene) scene.add(mesh);
+
+            state.creeps.push({
+              x: PATH_3D[0].x,
+              z: PATH_3D[0].z,
+              seg: 1,
+              hp: maxHp,
+              maxHp,
+              speed: 3.1 + Math.min(2.6, state.wave * 0.22 + (state.stage - 1) * 0.02),
+              slowT: 0,
+              mesh
+            });
+          }
+        } else if (state.creeps.length === 0) {
+          if (state.wave >= MAX_WAVES) {
+            finishStage(true);
+            return;
+          }
+          state.waveGap += dt;
+          if (state.waveGap >= 1.35) {
+            state.waveGap = 0;
+            state.coins += 30;
+            startWave(state.wave + 1);
+          }
+        }
+
+        // Gerak musuh sepanjang jalur 3D
+        state.creeps.forEach((c) => {
+          c.slowT = Math.max(0, c.slowT - dt);
+          const spd = c.slowT > 0 ? c.speed * 0.52 : c.speed;
+          const target = PATH_3D[c.seg];
+          if (!target) return;
+          const dx = target.x - c.x;
+          const dz = target.z - c.z;
+          const dist = Math.hypot(dx, dz);
+          if (dist <= spd * dt) {
+            c.x = target.x;
+            c.z = target.z;
+            c.seg += 1;
+          } else {
+            c.x += (dx / dist) * spd * dt;
+            c.z += (dz / dist) * spd * dt;
+          }
+
+          if (c.mesh) {
+            c.mesh.position.x = c.x;
+            c.mesh.position.z = c.z;
+            if (c.mesh.userData.bodyMat) {
+              c.mesh.userData.bodyMat.color.setHex(c.slowT > 0 ? 0x38bdf8 : 0xf43f5e);
+            }
+            if (c.mesh.userData.hpFill) {
+              const ratio = Math.max(0.01, c.hp / c.maxHp);
+              c.mesh.userData.hpFill.scale.x = ratio;
+            }
+          }
+        });
+
+        // Filter musuh mati atau lolos ke base
+        const remainingCreeps = [];
+        state.creeps.forEach((c) => {
+          if (c.hp <= 0) {
+            state.coins += 14;
+            state.score += 45 + state.wave * 10;
+            if (c.mesh && scene) scene.remove(c.mesh);
+          } else if (c.seg >= PATH_3D.length) {
+            state.lives -= 1;
+            Sound8Bit.leakLife();
+            if (c.mesh && scene) scene.remove(c.mesh);
+          } else {
+            remainingCreeps.push(c);
+          }
+        });
+        state.creeps = remainingCreeps;
+
+        if (state.lives <= 0) {
+          finishStage(false);
+          return;
+        }
+
+        // Menara menembak target terdekat di jangkauan
+        state.towers.forEach((t) => {
+          if (t.mesh && t.mesh.userData.core) {
+            t.mesh.userData.core.rotation.y += dt * (2.5 + t.lv);
+          }
+          t.cd = Math.max(0, t.cd - dt);
+          if (t.cd > 0) return;
+
+          const range = (t.kind === "frost" ? 6.5 : 7.4) + (t.lv - 1) * 0.85;
+          let chosen = null;
+          let bestProgress = -1;
+          state.creeps.forEach((c) => {
+            const d = Math.hypot(c.x - t.x, c.z - t.z);
+            const prog = c.seg + 0.01;
+            if (d <= range && prog > bestProgress) {
+              bestProgress = prog;
+              chosen = c;
+            }
+          });
+
+          if (!chosen) return;
+          t.cd = t.kind === "frost" ? 0.85 : Math.max(0.24, 0.48 - (t.lv - 1) * 0.08);
+          const shotMesh = new THREE.Mesh(
+            new THREE.SphereGeometry(0.18, 8, 8),
+            new THREE.MeshBasicMaterial({ color: t.kind === "frost" ? 0x7dd3fc : 0xfde047 })
+          );
+          shotMesh.position.set(t.x, 1.15, t.z);
+          if (scene) scene.add(shotMesh);
+
+          state.shots.push({
+            x: t.x,
+            z: t.z,
+            target: chosen,
+            kind: t.kind,
+            dmg: (t.kind === "frost" ? 12 : 18) + (t.lv - 1) * 11,
+            mesh: shotMesh
+          });
+          Sound8Bit.shoot(t.kind === "frost");
+        });
+
+        // Update proyektil
+        const activeShots = [];
+        state.shots.forEach((s) => {
+          if (!state.creeps.includes(s.target)) {
+            if (s.mesh && scene) scene.remove(s.mesh);
+            return;
+          }
+          const dx = s.target.x - s.x;
+          const dz = s.target.z - s.z;
+          const dist = Math.hypot(dx, dz);
+          const spd = 19.5;
+          if (dist <= spd * dt) {
+            s.target.hp -= s.dmg;
+            if (s.kind === "frost") s.target.slowT = 2.1;
+            if (s.mesh && scene) scene.remove(s.mesh);
+          } else {
+            s.x += (dx / dist) * spd * dt;
+            s.z += (dz / dist) * spd * dt;
+            if (s.mesh) {
+              s.mesh.position.x = s.x;
+              s.mesh.position.z = s.z;
+            }
+            activeShots.push(s);
+          }
+        });
+        state.shots = activeShots;
+
+        updateHUD();
+      }
+
+      // Visualisasi Grafis 3D Penuh (Three.js)
+      let scene, camera, renderer, groundMesh, pathMeshes = [], padMeshes = [], raycaster, pointerNDC;
+
+      function syncPadVisuals() {
+        padMeshes.forEach((padObj, idx) => {
+          const occupied = state.towers.some((t) => t.padIdx === idx);
+          if (padObj.mat) {
+            padObj.mat.color.setHex(occupied ? 0x334155 : 0xfde047);
+            padObj.mat.opacity = occupied ? 0.45 : 0.72;
+          }
+        });
+      }
+
+      function applyBastionAtmosphere() {
+        if (!scene) return;
+        const atm = BASTION_ATMOSPHERES[state.themeIndex % BASTION_ATMOSPHERES.length];
+        scene.background = new THREE.Color(atm.sky);
+        scene.fog = new THREE.FogExp2(atm.fog, 0.018);
+        if (groundMesh && groundMesh.material) groundMesh.material.color.setHex(atm.ground);
+        pathMeshes.forEach((pm) => {
+          if (pm && pm.material) pm.material.color.setHex(atm.path);
+        });
+      }
+
+      function initThreeJS() {
+        const wrap = document.getElementById("game-canvas-wrap");
+        const canvas = document.getElementById("bastion-canvas");
+        if (!wrap || !canvas || !window.THREE) return;
+
+        const atm = BASTION_ATMOSPHERES[0];
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(atm.sky);
+        scene.fog = new THREE.FogExp2(atm.fog, 0.018);
+
+        const w = Math.max(300, wrap.clientWidth);
+        const h = Math.max(320, wrap.clientHeight);
+
+        camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 160);
+        camera.position.set(0, 15.5, 13.5);
+        camera.lookAt(0, 0.2, -0.4);
+
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+        renderer.setSize(w, h, false);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+        const ambient = new THREE.AmbientLight(0xdbeafe, 0.85);
+        scene.add(ambient);
+
+        const dirLight = new THREE.DirectionalLight(0xfef08a, 1.3);
+        dirLight.position.set(10, 18, 12);
+        dirLight.castShadow = true;
+        scene.add(dirLight);
+
+        // Alas benteng isometrik 3D
+        groundMesh = new THREE.Mesh(
+          new THREE.BoxGeometry(28, 0.5, 16),
+          new THREE.MeshStandardMaterial({ color: atm.ground, roughness: 0.85 })
+        );
+        groundMesh.position.set(0, -0.25, 0);
+        groundMesh.receiveShadow = true;
+        scene.add(groundMesh);
+
+        // Segmen jalur musuh 3D
+        for (let i = 0; i < PATH_3D.length - 1; i++) {
+          const a = PATH_3D[i];
+          const b = PATH_3D[i + 1];
+          const dx = b.x - a.x;
+          const dz = b.z - a.z;
+          const len = Math.hypot(dx, dz) + 1.4;
+          const seg = new THREE.Mesh(
+            new THREE.BoxGeometry(len, 0.12, 1.65),
+            new THREE.MeshStandardMaterial({ color: atm.path, roughness: 0.7 })
+          );
+          seg.position.set((a.x + b.x) * 0.5, 0.06, (a.z + b.z) * 0.5);
+          seg.rotation.y = -Math.atan2(dz, dx);
+          seg.receiveShadow = true;
+          scene.add(seg);
+          pathMeshes.push(seg);
+        }
+
+        // Menara Base kristal biru di ujung jalur
+        const endPt = PATH_3D[PATH_3D.length - 1];
+        const basePillar = new THREE.Mesh(
+          new THREE.CylinderGeometry(1.15, 1.35, 1.6, 8),
+          new THREE.MeshStandardMaterial({ color: 0x0284c7, metalness: 0.5, roughness: 0.3 })
+        );
+        basePillar.position.set(endPt.x, 0.8, endPt.z);
+        scene.add(basePillar);
+
+        // Pad pemasangan menara
+        PADS_3D.forEach((pad) => {
+          const mat = new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.72 });
+          const mesh = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.14, 1.8), mat);
+          mesh.position.set(pad.x, 0.07, pad.z);
+          scene.add(mesh);
+          padMeshes.push({ mesh, mat });
+        });
+
+        raycaster = new THREE.Raycaster();
+        pointerNDC = new THREE.Vector2();
+
+        canvas.addEventListener("pointerdown", (ev) => {
+          if (state.inMenu || state.isPaused || state.stageEnded || state.isAdPaused) return;
+          const rect = canvas.getBoundingClientRect();
+          pointerNDC.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+          pointerNDC.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(pointerNDC, camera);
+          const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+          const hitPt = new THREE.Vector3();
+          if (raycaster.ray.intersectPlane(plane, hitPt)) {
+            interactPadAtWorld(hitPt.x, hitPt.z);
+          }
+        });
+
+        window.addEventListener("resize", handleBastionResize);
+      }
+
+      function handleBastionResize() {
+        const wrap = document.getElementById("game-canvas-wrap");
+        if (!wrap || !renderer || !camera) return;
+        const w = Math.max(300, wrap.clientWidth);
+        const h = Math.max(320, wrap.clientHeight);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+      }
+
+      let lastTime = performance.now();
+      function animateBastionLoop(now) {
+        requestAnimationFrame(animateBastionLoop);
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        updateOverdriveSkillButton();
+
+        if (!state.inMenu && !state.isPaused && !state.stageEnded && !state.isAdPaused) {
+          stepSimulation(dt);
+        }
+
+        if (renderer && scene && camera) {
+          renderer.render(scene, camera);
+        }
+      }
+
+      // AdSense Reward +150 Koin & Interstitial Level Next
+      let rewardBtnCountdownTimer = null;
+      let isRewardAdActive = false;
+
+      function setRewardFeedback(msg, isError = false) {
+        const el = document.getElementById("reward-feedback");
+        if (!el) return;
+        el.textContent = msg;
+        el.className = isError
+          ? "text-xs font-semibold px-3 py-2 rounded-lg bg-rose-950/85 border border-rose-400/50 text-rose-200"
+          : "text-xs font-semibold px-3 py-2 rounded-lg bg-emerald-950/85 border border-emerald-400/50 text-emerald-200";
+        el.classList.remove("hidden");
+      }
+
+      function startRewardAntiClickCountdown() {
+        const btn = document.getElementById("btn-trigger-reward-ad");
+        if (!btn) return;
+        if (rewardBtnCountdownTimer) {
+          clearInterval(rewardBtnCountdownTimer);
+          rewardBtnCountdownTimer = null;
+        }
+        const endAt = Date.now() + ANTI_CLICK_MS;
+        btn.disabled = true;
+        btn.textContent = "⏳ Menunggu 1.5s...";
+
+        rewardBtnCountdownTimer = setInterval(() => {
+          const rem = endAt - Date.now();
+          if (rem <= 0) {
+            clearInterval(rewardBtnCountdownTimer);
+            rewardBtnCountdownTimer = null;
+            if (!isRewardAdActive) {
+              btn.disabled = false;
+              btn.textContent = "▶ Tonton Iklan Sponsor (+150 🪙)";
+            }
+          } else {
+            btn.textContent = `⏳ Menunggu ${(rem / 1000).toFixed(1)}s...`;
+          }
+        }, 100);
+      }
+
+      function openRewardModal() {
+        const modal = document.getElementById("reward-modal");
+        const fb = document.getElementById("reward-feedback");
+        if (fb) fb.classList.add("hidden");
+        if (modal) modal.classList.remove("hidden");
+        startRewardAntiClickCountdown();
+      }
+
+      function closeRewardModal() {
+        if (rewardBtnCountdownTimer) {
+          clearInterval(rewardBtnCountdownTimer);
+          rewardBtnCountdownTimer = null;
+        }
+        document.getElementById("reward-modal")?.classList.add("hidden");
+      }
+
+      function pauseForAd() {
+        state.isAdPaused = true;
+        Sound8Bit.setSuspended(true);
+      }
+
+      function resumeAfterAd() {
+        state.isAdPaused = false;
+        if (!state.muted) {
+          Sound8Bit.setSuspended(false);
+        }
+      }
+
+      function triggerReward150Coins() {
+        if (isRewardAdActive) return;
+        const btn = document.getElementById("btn-trigger-reward-ad");
+        if (btn && btn.disabled) return;
+
+        isRewardAdActive = true;
+        if (btn) btn.disabled = true;
+
+        let rewardGranted = false;
+        let breakFinished = false;
+
+        const finishAttempt = (statusMsg, isErr) => {
+          if (breakFinished) return;
+          breakFinished = true;
+          isRewardAdActive = false;
+          resumeAfterAd();
+          setRewardFeedback(statusMsg, isErr);
+          startRewardAntiClickCountdown();
+        };
+
+        const safetyTimeout = setTimeout(() => {
+          if (!breakFinished) {
+            finishAttempt("Iklan sedang tidak tersedia saat ini. Silakan coba lagi.", true);
+          }
+        }, 8000);
+
+        try {
+          adBreak({
+            type: "reward",
+            name: "reward-150-koin",
+            beforeAd: () => {
+              pauseForAd();
+            },
+            afterAd: () => {
+              resumeAfterAd();
+            },
+            adViewed: () => {
+              rewardGranted = true;
+              state.coins += 150;
+              state.score += 150;
+              Sound8Bit.reward();
+              saveProgress(false);
+              updateHUD();
+            },
+            adDismissed: () => {
+              clearTimeout(safetyTimeout);
+              finishAttempt("Iklan ditutup lebih awal. Koin belum ditambahkan.", true);
+            },
+            adBreakDone: (placementInfo) => {
+              clearTimeout(safetyTimeout);
+              const status = placementInfo && placementInfo.breakStatus ? placementInfo.breakStatus : "";
+              if (rewardGranted || status === "viewed") {
+                finishAttempt("🎉 Selamat! +150 koin emas telah ditambahkan.", false);
+              } else {
+                finishAttempt("Iklan sedang tidak tersedia saat ini. Coba lagi nanti.", true);
+              }
+            }
+          });
+        } catch (err) {
+          clearTimeout(safetyTimeout);
+          finishAttempt("Iklan sedang tidak tersedia saat ini.", true);
+        }
+      }
+
+      let isAdvancingStage = false;
+      function handleNextStageWithAd() {
+        if (isAdvancingStage) return;
+        isAdvancingStage = true;
+
+        const targetStage = Math.min(TOTAL_STAGES, state.stage + 1);
+        let moved = false;
+
+        const goNext = () => {
+          if (moved) return;
+          moved = true;
+          clearTimeout(fallbackTimer);
+          resumeAfterAd();
+          isAdvancingStage = false;
+          setupStage(targetStage);
+          showToast(`🏁 Memulai Stage ${state.stage}/${TOTAL_STAGES}`);
+        };
+
+        const fallbackTimer = setTimeout(() => {
+          goNext();
+        }, 2500);
+
+        try {
+          adBreak({
+            type: "next",
+            name: "level-selesai",
+            beforeAd: () => {
+              pauseForAd();
+            },
+            afterAd: () => {
+              goNext();
+            },
+            adBreakDone: () => {
+              goNext();
+            }
+          });
+        } catch (e) {
+          goNext();
+        }
+      }
+
+      // Modal Legal & Share
+      function openLegalModal(type) {
+        const modal = document.getElementById("legal-modal");
+        const titleEl = document.getElementById("legal-modal-title");
+        const bodyEl = document.getElementById("legal-modal-body");
+        if (!modal || !titleEl || !bodyEl) return;
+
+        if (type === "about") {
+          titleEl.textContent = "Tentang Bastion Pulse TD";
+          bodyEl.innerHTML = `
+            <p><strong>Bastion Pulse TD</strong> adalah game pertahanan menara isometrik 3D karya <strong>ZapSclap Studio</strong>.</p>
+            <p>Bangun menara Pulse & Frost, lakukan upgrade, dan pertahankan benteng hingga Stage 500.</p>
+          `;
+        } else if (type === "contact") {
+          titleEl.textContent = "Kontak ZapSclap Studio";
+          bodyEl.innerHTML = `
+            <p>Kunjungi portal resmi ZapSclap Studio untuk informasi dan pembaruan:</p>
+            <p><a href="https://zapsclapstudio.my.id" target="_blank" rel="noopener noreferrer" class="text-amber-300 underline">https://zapsclapstudio.my.id</a></p>
+          `;
+        } else if (type === "privacy") {
+          titleEl.textContent = "Privacy Policy";
+          bodyEl.innerHTML = `
+            <p><strong>ZapSclap Studio</strong> menyimpan progres permainan secara lokal di browser melalui <code>localStorage</code>.</p>
+            <p>Halaman ini mengintegrasikan <strong>Google AdSense</strong> (termasuk H5 Games Ads) yang dapat menggunakan cookie atau penyimpanan lokal untuk menayangkan iklan dan mengukur performa tayangan sesuai kebijakan Google.</p>
+          `;
+        } else {
+          titleEl.textContent = "Terms of Service";
+          bodyEl.innerHTML = `
+            <p>Dengan memainkan <strong>Bastion Pulse TD</strong>, Anda menyetujui ketentuan penggunaan layanan web ZapSclap Studio.</p>
+            <p>© 2027 ZapSclap Studio. All Rights Reserved.</p>
+          `;
+        }
+        modal.classList.remove("hidden");
+      }
+
+      function closeLegalModal() {
+        document.getElementById("legal-modal")?.classList.add("hidden");
+      }
+
+      function handleSharePortal() {
+        const portalUrl = "https://zapsclapstudio.my.id";
+        if (navigator.share) {
+          navigator.share({
+            title: "Bastion Pulse TD - ZapSclap Studio",
+            text: "Mainkan Bastion Pulse TD di Portal ZapSclap Studio: " + portalUrl,
+            url: portalUrl
+          }).catch(() => {});
+        }
+        try {
+          const inp = document.createElement("input");
+          inp.value = portalUrl;
+          document.body.appendChild(inp);
+          inp.select();
+          document.execCommand("copy");
+          document.body.removeChild(inp);
+          showToast("📧 Link Portal disalin: " + portalUrl);
+        } catch (e) {
+          showToast("📧 Portal: " + portalUrl);
+        }
+      }
+
+      function syncAudioIcon() {
+        const icon = document.getElementById("audio-icon");
+        if (icon) icon.textContent = state.muted ? "🔇" : "🔊";
+      }
+
+      function bindUIEvents() {
+        document.getElementById("btn-start-new")?.addEventListener("click", () => {
+          Sound8Bit.buildTower(false);
+          state.score = 0;
+          state.inMenu = false;
+          state.isPaused = false;
+          document.getElementById("main-menu-overlay")?.classList.add("hidden");
+          setupStage(1, 120);
+          showToast("✦ Pertahanan dimulai - Stage 1/500!");
+        });
+
+        document.getElementById("btn-continue-game")?.addEventListener("click", () => {
+          Sound8Bit.upgradeTower();
+          const saved = loadSavedData();
+          state.inMenu = false;
+          state.isPaused = false;
+          document.getElementById("main-menu-overlay")?.classList.add("hidden");
+
+          if (saved && typeof saved.stage === "number") {
+            state.coins = Math.max(120, Number(saved.coins) || 120);
+            state.score = Number(saved.score) || 0;
+            state.muted = Boolean(saved.muted);
+            state.overdriveCooldownEnd = Number(saved.overdriveCooldownEnd) || 0;
+            syncAudioIcon();
+            setupStage(saved.stage, state.coins);
+            showToast(`⟳ Melanjutkan Stage ${state.stage}/${TOTAL_STAGES}`);
+          } else {
+            setupStage(1, 120);
+          }
+        });
+
+        document.getElementById("btn-how-to-play-menu")?.addEventListener("click", () => {
+          document.getElementById("howto-modal")?.classList.remove("hidden");
+        });
+        document.getElementById("btn-close-howto")?.addEventListener("click", () => {
+          document.getElementById("howto-modal")?.classList.add("hidden");
+        });
+        document.getElementById("btn-ok-howto")?.addEventListener("click", () => {
+          document.getElementById("howto-modal")?.classList.add("hidden");
+        });
+
+        document.getElementById("toolPulse")?.addEventListener("click", () => selectTool("pulse"));
+        document.getElementById("toolFrost")?.addEventListener("click", () => selectTool("frost"));
+        document.getElementById("toolUp")?.addEventListener("click", () => selectTool("up"));
+        document.getElementById("btn-overdrive-skill")?.addEventListener("click", handleOverdriveSkill);
+
+        document.getElementById("btn-sponsor-reward")?.addEventListener("click", openRewardModal);
+        document.getElementById("btn-close-reward-modal")?.addEventListener("click", closeRewardModal);
+        document.getElementById("btn-trigger-reward-ad")?.addEventListener("click", triggerReward150Coins);
+
+        document.getElementById("btn-next-stage")?.addEventListener("click", handleNextStageWithAd);
+        document.getElementById("btn-retry-stage")?.addEventListener("click", () => {
+          Sound8Bit.buildTower(false);
+          setupStage(state.stage, Math.max(120, state.coins));
+          showToast(`⟳ Mengulangi Stage ${state.stage}/${TOTAL_STAGES}`);
+        });
+
+        document.getElementById("btn-audio-toggle")?.addEventListener("click", () => {
+          state.muted = !state.muted;
+          Sound8Bit.setSuspended(state.muted);
+          syncAudioIcon();
+          saveProgress(false);
+          showToast(state.muted ? "🔇 Audio 8-bit dimatikan" : "🔊 Audio 8-bit aktif");
+        });
+
+        document.getElementById("btn-pause")?.addEventListener("click", () => {
+          if (state.inMenu || state.stageEnded) return;
+          state.isPaused = true;
+          document.getElementById("pause-overlay")?.classList.remove("hidden");
+        });
+        document.getElementById("btn-resume-game")?.addEventListener("click", () => {
+          state.isPaused = false;
+          document.getElementById("pause-overlay")?.classList.add("hidden");
+        });
+        document.getElementById("btn-back-menu")?.addEventListener("click", () => {
+          state.isPaused = false;
+          state.inMenu = true;
+          document.getElementById("pause-overlay")?.classList.add("hidden");
+          document.getElementById("main-menu-overlay")?.classList.remove("hidden");
+        });
+
+        document.getElementById("btn-manual-save")?.addEventListener("click", () => {
+          saveProgress(true);
+        });
+
+        document.getElementById("btn-fullscreen")?.addEventListener("click", () => {
+          try {
+            if (!document.fullscreenElement) {
+              document.documentElement.requestFullscreen().catch(() => {});
+            } else {
+              document.exitFullscreen().catch(() => {});
+            }
+          } catch (e) {}
+        });
+
+        const portalBtn = document.getElementById("btn-portal-menu");
+        const portalDrop = document.getElementById("portal-dropdown");
+        portalBtn?.addEventListener("click", (e) => {
+          e.stopPropagation();
+          portalDrop?.classList.toggle("hidden");
+        });
+        document.addEventListener("click", (e) => {
+          if (portalDrop && !portalDrop.contains(e.target) && e.target !== portalBtn) {
+            portalDrop.classList.add("hidden");
+          }
+        });
+        document.getElementById("btn-share-portal")?.addEventListener("click", handleSharePortal);
+
+        document.querySelectorAll("[data-legal-modal]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            openLegalModal(btn.getAttribute("data-legal-modal"));
+          });
+        });
+        document.getElementById("btn-close-legal")?.addEventListener("click", closeLegalModal);
+
+        window.addEventListener("keydown", (e) => {
+          if (e.code === "KeyP") {
+            if (state.inMenu || state.stageEnded) return;
+            state.isPaused = !state.isPaused;
+            document.getElementById("pause-overlay")?.classList.toggle("hidden", !state.isPaused);
+          } else if (e.key === "1") {
+            selectTool("pulse");
+          } else if (e.key === "2") {
+            selectTool("frost");
+          } else if (e.key === "3") {
+            selectTool("up");
+          }
+        });
+      }
+
+      window.addEventListener("load", () => {
+        initStaticAds();
+
+        const saved = loadSavedData();
+        if (saved) {
+          state.stage = Math.max(1, Math.min(TOTAL_STAGES, Number(saved.stage) || 1));
+          state.coins = Math.max(120, Number(saved.coins) || 120);
+          state.score = Number(saved.score) || 0;
+          state.muted = Boolean(saved.muted);
+          state.overdriveCooldownEnd = Number(saved.overdriveCooldownEnd) || 0;
+        }
+
+        syncAudioIcon();
+        initThreeJS();
+        setupStage(state.stage, state.coins);
+        bindUIEvents();
+        requestAnimationFrame(animateBastionLoop);
+      });
+    })();
+  </script>
+
+<!-- STUDIO 3D UPGRADE MODULE -->
+<script type="module">
+import * as THREE from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+
+let targetScene = null;
+let playerOldMesh = null;
+
+window.scene.traverse((child) => {
+  if (child.isScene) {
+    targetScene = child;
+  }
+  if (!playerOldMesh && child.isMesh && (child.geometry instanceof THREE.BoxGeometry || child.geometry.type === 'BoxGeometry')) {
+    playerOldMesh = child;
+  }
+});
+
+if (!targetScene) {
+  targetScene = window.scene;
+}
+
+if (playerOldMesh) {
+  playerOldMesh.visible = false;
+}
+
+const knightGroup = new THREE.Group();
+knightGroup.name = "FuturisticKnightPlayer";
+knightGroup.scale.set(1.0, 1.0, 1.0);
+knightGroup.position.set(0, 0.0, 0);
+knightGroup.rotation.y = 0.0;
+
+const matArmor = new THREE.MeshStandardMaterial({
+  color: 0x0284c7,
+  metalness: 0.85,
+  roughness: 0.2
+});
+
+const matArmorAccent = new THREE.MeshStandardMaterial({
+  color: 0x0f172a,
+  metalness: 0.9,
+  roughness: 0.3
+});
+
+const matVisor = new THREE.MeshStandardMaterial({
+  color: 0x38bdf8,
+  emissive: 0x0284c7,
+  emissiveIntensity: 2.0,
+  metalness: 0.5,
+  roughness: 0.1
+});
+
+const matGoldTrim = new THREE.MeshStandardMaterial({
+  color: 0xf59e0b,
+  metalness: 0.9,
+  roughness: 0.2
+});
+
+const matEnergyBlade = new THREE.MeshStandardMaterial({
+  color: 0x38bdf8,
+  emissive: 0x0284c7,
+  emissiveIntensity: 3.0,
+  transparent: true,
+  opacity: 0.9
+});
+
+const torsoGeo = new THREE.BoxGeometry(0.6, 0.7, 0.35);
+const torso = new THREE.Mesh(torsoGeo, matArmor);
+torso.position.y = 1.05;
+torso.castShadow = true;
+knightGroup.add(torso);
+
+const chestGeo = new THREE.BoxGeometry(0.45, 0.45, 0.4);
+const chestPlate = new THREE.Mesh(chestGeo, matArmorAccent);
+chestPlate.position.set(0, 1.1, 0.05);
+knightGroup.add(chestPlate);
+
+const coreGeo = new THREE.CylinderGeometry(0.08, 0.08, 0.05, 16);
+const core = new THREE.Mesh(coreGeo, matVisor);
+core.rotation.x = Math.PI / 2;
+core.position.set(0, 1.1, 0.23);
+knightGroup.add(core);
+
+const headGeo = new THREE.BoxGeometry(0.35, 0.35, 0.35);
+const head = new THREE.Mesh(headGeo, matArmor);
+head.position.y = 1.55;
+head.castShadow = true;
+knightGroup.add(head);
+
+const visorGeo = new THREE.BoxGeometry(0.3, 0.1, 0.08);
+const visor = new THREE.Mesh(visorGeo, matVisor);
+visor.position.set(0, 1.55, 0.18);
+knightGroup.add(visor);
+
+const crestGeo = new THREE.BoxGeometry(0.06, 0.18, 0.25);
+const crest = new THREE.Mesh(crestGeo, matGoldTrim);
+crest.position.set(0, 1.78, 0);
+knightGroup.add(crest);
+
+const shoulderGeo = new THREE.SphereGeometry(0.18, 16, 16);
+const lShoulder = new THREE.Mesh(shoulderGeo, matGoldTrim);
+lShoulder.position.set(-0.4, 1.35, 0);
+const rShoulder = new THREE.Mesh(shoulderGeo, matGoldTrim);
+rShoulder.position.set(0.4, 1.35, 0);
+knightGroup.add(lShoulder);
+knightGroup.add(rShoulder);
+
+const upperArmGeo = new THREE.CylinderGeometry(0.1, 0.08, 0.4, 8);
+const lArm = new THREE.Group();
+const lUpper = new THREE.Mesh(upperArmGeo, matArmor);
+lUpper.position.y = -0.2;
+lArm.add(lUpper);
+lArm.position.set(-0.45, 1.25, 0);
+knightGroup.add(lArm);
+
+const rArm = new THREE.Group();
+const rUpper = new THREE.Mesh(upperArmGeo, matArmor);
+rUpper.position.y = -0.2;
+rArm.add(rUpper);
+rArm.position.set(0.45, 1.25, 0);
+knightGroup.add(rArm);
+
+const swordGroup = new THREE.Group();
+const hiltGeo = new THREE.BoxGeometry(0.08, 0.3, 0.08);
+const hilt = new THREE.Mesh(hiltGeo, matArmorAccent);
+hilt.position.y = -0.15;
+swordGroup.add(hilt);
+
+const bladeGeo = new THREE.BoxGeometry(0.12, 1.1, 0.03);
+const blade = new THREE.Mesh(bladeGeo, matEnergyBlade);
+blade.position.y = 0.45;
+swordGroup.add(blade);
+
+swordGroup.position.set(0.15, -0.4, 0.1);
+swordGroup.rotation.z = -0.1;
+rArm.add(swordGroup);
+
+const legGeo = new THREE.CylinderGeometry(0.12, 0.1, 0.55, 8);
+const lLeg = new THREE.Group();
+const lThigh = new THREE.Mesh(legGeo, matArmor);
+lThigh.position.y = -0.275;
+lLeg.add(lThigh);
+lLeg.position.set(-0.18, 0.65,
+</script>
+</body>
+</html>
