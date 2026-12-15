@@ -14,48 +14,57 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Build Windows EXE
+
+      - name: Build Windows Desktop App
         shell: pwsh
         run: |
-          mkdir win_app/www -Force
+          New-Item -ItemType Directory -Force -Path win_app/www | Out-Null
           Copy-Item output/upgraded_game.html win_app/www/index.html
-          @"
+          @'
           const { app, BrowserWindow } = require('electron');
           app.whenReady().then(() => {
             const win = new BrowserWindow({ width: 1280, height: 720, autoHideMenuBar: true });
             win.loadFile('www/index.html');
           });
-          "@ | Set-Content win_app/main.js
-          @"
+          '@ | Set-Content -Path win_app/main.js -Encoding UTF8
+          @'
           {
             "name": "zapsclap-game",
             "version": "1.0.0",
             "main": "main.js"
           }
-          "@ | Set-Content win_app/package.json
-          cd win_app
-          npm install electron@28 @electron/packager --save-dev
+          '@ | Set-Content -Path win_app/package.json -Encoding UTF8
+          Set-Location win_app
+          npm install electron@28.3.3 @electron/packager --save-dev
           npx electron-packager . "ZapSclap-Game" --platform=win32 --arch=x64 --out=dist --overwrite
-          Compress-Archive -Path "dist/ZapSclap-Game-win32-x64/*" -DestinationPath "../windows-game-exe.zip" -Force
+          Compress-Archive -Path dist/ZapSclap-Game-win32-x64/* -DestinationPath ../Windows-Game-EXE.zip -Force
+
       - uses: actions/upload-artifact@v4
         with:
-          name: windows-exe
-          path: windows-game-exe.zip
+          name: Windows-Game-EXE
+          path: Windows-Game-EXE.zip
 
   build-android:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Baca Konfigurasi Order
         id: cfg
         run: |
@@ -73,13 +82,14 @@ jobs:
           echo "title=$TITLE" >> $GITHUB_OUTPUT
           echo "pkg=$PKG" >> $GITHUB_OUTPUT
           echo "oid=$OID" >> $GITHUB_OUTPUT
-      - name: Build Android AAB, APK & Keystore
+
+      - name: Build Signed Android AAB & APK + Keystore
         run: |
           mkdir -p android_app/www
           cp output/upgraded_game.html android_app/www/index.html
           cd android_app
           npm init -y
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npm install @capacitor/core@5.7.8 @capacitor/cli@5.7.8 @capacitor/android@5.7.8
           npx cap init "${{ steps.cfg.outputs.title }}" "${{ steps.cfg.outputs.pkg }}" --web-dir=www
           npx cap add android
           npx cap sync android
@@ -87,11 +97,14 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew bundleRelease assembleRelease -Pandroid.injected.signing.store.file=../upload-keystore.jks -Pandroid.injected.signing.store.password=ZapStudio2026 -Pandroid.injected.signing.key.alias=upload -Pandroid.injected.signing.key.password=ZapStudio2026
-          mkdir -p ../../android_out
-          cp app/build/outputs/bundle/release/*.aab ../../android_out/app-release.aab
-          cp app/build/outputs/apk/release/*.apk ../../android_out/app-release.apk
-          cp ../upload-keystore.jks ../../android_out/
-          cat << EOF > ../../android_out/KEYSTORE_INFO.txt
+
+      - name: Kemas Artefak Android
+        run: |
+          mkdir -p android_out
+          cp android_app/android/app/build/outputs/bundle/release/*.aab android_out/app-release.aab
+          cp android_app/android/app/build/outputs/apk/release/*.apk android_out/app-release.apk
+          cp android_app/upload-keystore.jks android_out/
+          cat << EOF > android_out/KEYSTORE_INFO.txt
           Order ID: ${{ steps.cfg.outputs.oid }}
           Game Title: ${{ steps.cfg.outputs.title }}
           Package ID: ${{ steps.cfg.outputs.pkg }}
@@ -99,10 +112,12 @@ jobs:
           Key Alias: upload
           Store & Key Password: ZapStudio2026
           EOF
+          cd android_out && zip -r ../Android-Game-AAB.zip .
+
       - uses: actions/upload-artifact@v4
         with:
-          name: android-bundle
-          path: android_out/
+          name: Android-Game-AAB
+          path: Android-Game-AAB.zip
 
   package-and-release:
     needs: [build-windows, build-android]
@@ -110,21 +125,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/download-artifact@v4
         with:
           path: artifacts
+        continue-on-error: true
+
       - name: Gabungkan Semua ke FULL_STORE_PACKAGE.zip
         run: |
           mkdir -p bundle
-          cp -r artifacts/windows-exe/* bundle/ 2>/dev/null || true
-          cp -r artifacts/android-bundle/* bundle/ 2>/dev/null || true
+          cp artifacts/Windows-Game-EXE/Windows-Game-EXE.zip bundle/ 2>/dev/null || true
+          cp artifacts/Android-Game-AAB/* bundle/ 2>/dev/null || true
           cp output/upgraded_game.html bundle/ 2>/dev/null || true
           cp output/store_metadata.txt bundle/ 2>/dev/null || true
+          if [ -d output/screenshots ]; then
+            zip -r bundle/store_screenshots.zip output/screenshots/ 2>/dev/null || true
+          fi
           cd bundle && zip -r ../FULL_STORE_PACKAGE.zip .
+
       - name: Terbitkan ke GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          name: "Build #${{ github.run_number }} (EXE + AAB + APK + Keystore)"
+          name: "Build #${{ github.run_number }}"
           make_latest: true
           files: FULL_STORE_PACKAGE.zip
