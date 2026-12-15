@@ -1,153 +1,93 @@
-Berikut adalah paket metadata publikasi lengkap dalam **Bahasa Indonesia** dan **Bahasa Inggris** yang disesuaikan untuk **Google Play Store**, **Amazon Appstore**, dan **Itch.io** berdasarkan analisis kode game *Dawn Lane Duel* (ZapSclap Studio).
+Berdasarkan cuplikan kode game HTML **Bastion Pulse TD** buatan *ZapSclap Studio*, berikut adalah paket metadata publikasi lengkap dalam Bahasa Indonesia dan Bahasa Inggris untuk Google Play Store, Amazon Appstore, dan Itch.io.
 
 ---
 
-# 1. Judul Game (Game Title)
-> *Batas maksimum Google Play & Amazon: 30 karakter.*
-
-* **Bahasa Indonesia:** `Dawn Lane Duel 3D` *(17 Karakter)*
-* **Bahasa Inggris:** `Dawn Lane Duel 3D` *(17 Karakter)*
+### 1. Judul Game (Maks 30 Karakter)
+*   **ID / EN:** `Bastion Pulse TD` (16 Karakter)
 
 ---
 
-# 2. Deskripsi Singkat (Short Description)
-> *Batas maksimum Google Play: 80 karakter.*
-
-* **Bahasa Indonesia:**
-  `Push lane, rekrut minion, hancurkan turret musuh di 500 stage 3D seru!` *(73 Karakter)*
-* **Bahasa Inggris:**
-  `Push lanes, summon minions, destroy enemy turrets in 500 epic 3D stages!` *(72 Karakter)*
+### 2. Deskripsi Singkat (Maks 80 Karakter)
+*   **Bahasa Indonesia:** Pertahankan benteng 3D dari gelombang musuh di 500 stage epik!
+*   **English:** Defend your 3D bastion from enemy waves across 500 epic stages!
 
 ---
 
-# 3. Deskripsi Lengkap & Fitur Utama (Full Description & Features)
+### 3. Deskripsi Lengkap & Fitur Utama
 
-### **Bahasa Indonesia**
-
-**Deskripsi Lengkap:**
-Selamat datang di *Dawn Lane Duel 3D*, game strategi aksi 3D yang memacu adrenalin dari ZapSclap Studio! 
-
-Pimpin pasukanmu menuju medan perang, panggil minion, kalahkan hero musuh, dan hancurkan turret pertahanan lawan untuk merebut kemenangan di sepanjang Jalur Fajar (Dawn Lane). Dengan visual 3D yang menawan dan kontrol yang responsif, setiap detik pertempuran menuntut taktik dan kecepatan aksi!
-
-Sanggupkah kamu menaklukkan seluruh pertempuran dan menyelesaikan 500 stage tantangan? Buktikan kemampuan strategimu sekarang!
+#### **[Bahasa Indonesia]**
+**Tentang Game:**
+Selamat datang di *Bastion Pulse TD*, game pertahanan menara (Tower Defense) 3D berlatar futuristik-royal persembahan ZapSclap Studio. Tugas Anda sakral: lindungi benteng utama dari gempuran gelombang musuh tanpa henti. Atur strategi penempatan menara,optimalkan sumber daya, dan lepaskan skill khusus untuk bertahan hidup hingga 500 stage yang menantang!
 
 **Fitur Utama:**
-* **Grafis 3D Interaktif:** Ditenagai oleh teknologi Three.js modern dengan visual yang halus dan atmosferik.
-* **500 Stage Menantang:** Ratusan tingkat kesulitan yang berkembang untuk menguji taktik bertarungmu.
-* **Mekanik Lane Push & Turret Destruction:** Fokus pada strategi mendorong jalur (*lane*), mengawal minion, dan menghancurkan pertahanan musuh.
-* **Pertempuran Hero vs Hero:** Duel intens melawan hero musuh dengan serangan dan kemampuan unik.
-* **Performa Ringan & Cepat:** Berjalan lancar di berbagai perangkat tanpa menguras memori.
-* **Kontrol Mudah & Intuitive:** Dirancang khusus untuk kenyamanan bermain di layar sentuh maupun peramban Web.
+*   **Grafis & Medan 3D Imersif:** Rasakan pengalaman taktis dalam balutan visual 3D yang memukau menggunakan teknologi Three.js.
+*   **Sistem Menara Variatif:** Gunakan Menara Pulse untuk serangan cepat dan Menara Frost untuk memperlambat barisan musuh.
+*   **Upgrade & Kustomisasi:** Tingkatkan kekuatan menara Anda secara berkala demi menghadapi musuh yang semakin beringas.
+*   **Skill Khusus Penghancur:** Gunakan kekuatan skill khusus di saat krusial untuk membalikkan keadaan di medan pertempuran.
+*   **500 Stage Menantang:** Uji ketahanan taktik Anda dalam ratusan level progresif yang menguji batas konsentrasi.
+*   **Optimasi Mobile & Web:** Kontrol sentuh responsif yang dirancang khusus untuk kenyamanan bermain di berbagai perangkat.
 
 ---
 
-### **English**
-
-**Full Description:**
-Welcome to *Dawn Lane Duel 3D*, a fast-paced 3D action-strategy game presented by ZapSclap Studio!
-
-Lead your forces onto the battlefield, summon loyal minions, clash with dangerous enemy heroes, and crush enemy defense turrets to claim victory along the Dawn Lane. Featuring smooth 3D visuals and responsive controls, every second demands quick tactical thinking and decisive action!
-
-Do you have what it takes to conquer all 500 action-packed stages? Charge into the battlefield and claim your victory today!
+#### **[English]**
+**About the Game:**
+Welcome to *Bastion Pulse TD*, a futuristic-royal 3D tower defense game brought to you by ZapSclap Studio. Your sacred mission is clear: protect the ultimate bastion from relentless waves of enemies. Plan your tower placement strategy, optimize your resources, and unleash special skills to survive through 500 challenging stages!
 
 **Key Features:**
-* **Immersive 3D Visuals:** Powered by Three.js technology delivering smooth and stylish 3D combat animations.
-* **500 Epic Stages:** Battle through hundreds of progressively challenging levels that test your strategic prowess.
-* **Lane Pushing & Turret Destruction:** Command your waves of minions, execute lane pushes, and destroy enemy towers.
-* **Hero vs Hero Duels:** Engage in thrilling combat against opponent heroes with dynamic battle mechanics.
-* **Lightweight & Smooth:** Optimized for lightning-fast loading and seamless performance on all devices.
-* **Intuitive Touch Controls:** Fully responsive UI designed for mobile devices and browser play.
+*   **Immersive 3D Graphics & Field:** Experience tactical gameplay wrapped in stunning 3D visuals powered by Three.js technology.
+*   **Diverse Tower System:** Deploy Pulse Towers for rapid-fire strikes and Frost Towers to slow down advancing enemy hordes.
+*   **Upgrades & Customization:** Continuously upgrade your defensive structures to counter increasingly fierce enemies.
+*   **Devastating Special Skills:** Turn the tide of battle in critical moments with powerful active abilities.
+*   **500 Challenging Stages:** Test your tactical endurance across hundreds of progressive levels that push your limits.
+*   **Mobile & Web Optimized:** Responsive touch controls designed specifically for smooth gameplay across devices.
 
 ---
 
-# 4. Kata Kunci ASO & Tags (ASO Keywords & Tags)
-
-### **Google Play & Amazon Appstore Keywords**
-* **Bahasa Indonesia:**
-  `lane pusher, game moba 3d, game strategi 3d, dawn lane duel, game action ringan, pertempuran turret, game minion, tower defense 3d, zapsclap studio, game offline 3d`
-* **Bahasa Inggris:**
-  `lane pusher 3d, moba strategy, tower defense, hero duel, 3d action game, minion rush, turret clash, html5 3d game, zapsclap studio, 500 stages battle`
-
-### **Itch.io Tags**
-`3D`, `Strategy`, `Action`, `Singleplayer`, `HTML5`, `ThreeJS`, `MOBA`, `Tower Defense`, `Browser Game`, `Casual`
+### 4. Kata Kunci ASO (App Store Optimization)
+*   **Bahasa Indonesia:** `tower defense, game td 3d, strategi benteng, pertahanan menara, game offline seru, zapsclap studio, game strategi android, arcade td, game taktik.`
+*   **English:** `tower defense, 3d td game, strategy bastion, tower defense offline, zapsclap studio, tactical defense, action strategy, casual td, best mobile td.`
 
 ---
 
-# 5. Formulir Data Safety (Keamanan Data)
-
-Berdasarkan analisis kode yang memiliki integrasi **Google AdSense / Ads API** (`ca-pub-9040296564966124`), berikut adalah rincian pengisian data safety:
-
-| Pertanyaan | Jawaban | Detail |
-| :--- | :--- | :--- |
-| **Apakah aplikasi mengumpulkan data?** | **YA** | Data dikumpulkan oleh penyedia iklan pihak ketiga (Google Ads). |
-| **Apakah data dibagikan ke pihak ketiga?** | **YA** | Data dibagikan dengan mitra periklanan (Google AdSense/AdMob). |
-| **Jenis data yang dikumpulkan/dibagikan:** | **Perangkat & ID Lainnya** | ID Iklan (AAID/IDFA), Alamat IP, Informasi Perangkat. |
-| | **Data Interaksi Aplikasi** | Tayangan iklan dan interaksi pengguna dengan iklan. |
-| **Enkripsi dalam transit?** | **YA** | Semua data ditransfer melalui protokol aman HTTPS. |
-| **Dapatkah pengguna meminta penghapusan data?** | **YA** | Pengguna dapat mereset ID Iklan perangkat atau menghapus cache/cookies browser. |
-| **Apakah aplikasi ditujukan untuk anak-anak?** | **TIDAK** | Target audiens: 13+ (Mengandung iklan jaringan pihak ketiga). |
+### 5. Formulir Data Safety (Keamanan Data)
+*   **Apakah data dikumpulkan?** Ya (Berdasarkan kode, game ini memuat skrip iklan Google AdSense/AdMob yang dapat mengumpulkan data pengenal perangkat/diagnostik).
+*   **Apakah data dibagikan ke pihak ketiga?** Ya (Dibagikan kepada partner periklanan seperti Google untuk penayangan iklan yang dipersonalisasi/tidak dipersonalisasi).
+*   **Status Enkripsi:** Ya (Data ditransmisikan melalui koneksi aman yang terenkripsi / HTTPS).
 
 ---
 
-# 6. Teks Kebijakan Privasi (Privacy Policy Text)
-> *Dapat disalin langsung ke dokumen Google Docs/Notion atau disematkan di halaman web untuk tautan Privacy Policy.*
+### 6. Teks Kebijakan Privasi Siap Tempel
 
-### **PRIVACY POLICY / KEBIJAKAN PRIVASI**
+#### **[Bahasa Indonesia]**
+**Kebijakan Privasi - Bastion Pulse TD**
+*Tanggal Efektif: [Masukkan Tanggal]*
 
-**Last Updated / Terakhir Diperbarui:** October 2023  
-**Developer / Pengembang:** ZapSclap Studio  
-**Game Title:** Dawn Lane Duel 3D  
+ZapSclap Studio ("kami") membangun game *Bastion Pulse TD* sebagai game gratis. Layanan ini disediakan oleh ZapSclap Studio tanpa biaya dan dimaksudkan untuk digunakan apa adanya.
 
-#### **[BAHASA INDONESIA]**
-
-ZapSclap Studio menghargai privasi Anda. Kebijakan Privasi ini menjelaskan bagaimana informasi Anda dikumpulkan, digunakan, dan dilindungi saat memainkan game **Dawn Lane Duel 3D**.
-
-1. **Informasi yang Kami Kumpulkan**
-   * **Data Otomatis & Jaringan Iklan:** Game ini menggunakan layanan periklanan pihak ketiga (seperti Google AdSense / Google Interactive Media Ads). Layanan ini dapat mengumpulkan data nonsensitif secara otomatis seperti Alamat IP, Pengenal Perangkat (Advertising ID), jenis peramban, dan data interaksi iklan.
-   * **Data Permainan:** Data kemajuan permainan (seperti pencapaian stage) disimpan secara lokal di perangkat Anda (Local Storage) dan tidak dikirimkan ke server pribadi kami.
-
-2. **Penggunaan Informasi**
-   Data yang dikumpulkan oleh mitra pihak ketiga digunakan untuk:
-   * Menampilkan iklan yang relevan atau tidak dipersonalisasi.
-   * Menganalisis kinerja jaringan iklan dan mencegah kecurangan (fraud).
-
-3. **Layanan Pihak Ketiga (Third-Party Services)**
-   Game ini mengintegrasikan skrip dari pihak ketiga yang memiliki kebijakan privasi tersendiri:
-   * **Google AdSense / Google Ads Policy:** [https://policies.google.com/privacy](https://policies.google.com/privacy)
-
-4. **Keamanan Data & Enkripsi**
-   Kami berkomitmen untuk menjaga keamanan data Anda. Semua komunikasi data antara game dan penyedia iklan dilakukan melalui koneksi terenkripsi HTTPS.
-
-5. **Hak Pengguna & Penghentian Pengumpulan Data (Opt-Out)**
-   Anda dapat membatasi pelacakan iklan dengan mengaktifkan fitur "Opt out of Ads Personalization" pada pengaturan perangkat Android/iOS Anda, atau menghapus cookie dan LocalStorage pada browser Anda.
-
-6. **Kontak Kami**
-   Jika Anda memiliki pertanyaan tentang Kebijakan Privasi ini, silakan hubungi ZapSclap Studio melalui email resmi pengembang.
+*   **Pengumpulan dan Penggunaan Informasi:**
+    Untuk pengalaman yang lebih baik, saat menggunakan Layanan kami, kami mungkin memerlukan Anda untuk memberikan informasi pengenal tertentu. Informasi yang kami minta akan disimpan oleh kami dan digunakan sesuai dengan kebijakan privasi ini.
+    Game ini menggunakan layanan pihak ketiga (seperti Google AdSense / Google Play Services) yang dapat mengumpulkan informasi yang digunakan untuk mengidentifikasi Anda guna keperluan penayangan iklan dan analitik.
+*   **Keamanan:**
+    Kami menghargai kepercayaan Anda dalam memberikan informasi Anda kepada kami, oleh karena itu kami berupaya menggunakan cara yang secara komersial dapat diterima untuk melindunginya (termasuk enkripsi HTTPS). Namun, perlu diingat bahwa tidak ada metode transmisi melalui internet atau metode penyimpanan elektronik yang 100% aman dan andal.
+*   **Perubahan Kebijakan Privasi ini:**
+    Kami dapat memperbarui Kebijakan Privasi kami dari waktu ke waktu. Oleh karena itu, Anda disarankan untuk meninjau halaman ini secara berkala untuk setiap perubahan.
+*   **Hubungi Kami:**
+    Jika Anda memiliki pertanyaan atau saran tentang Kebijakan Privasi kami, jangan ragu untuk menghubungi kami di [Email Pengembang Anda].
 
 ---
 
-#### **[ENGLISH]**
+#### **[English]**
+**Privacy Policy - Bastion Pulse TD**
+*Effective Date: [Insert Date]*
 
-ZapSclap Studio values your privacy. This Privacy Policy explains how your information is collected, used, and safeguarded when playing **Dawn Lane Duel 3D**.
+ZapSclap Studio built the *Bastion Pulse TD* game as a free game. This SERVICE is provided by ZapSclap Studio at no cost and is intended for use as is.
 
-1. **Information We Collect**
-   * **Automated Data & Ad Networks:** This game integrates third-party advertising services (such as Google AdSense / Google Interactive Media Ads). These services may automatically collect non-sensitive information including your IP Address, Device Advertising ID, browser type, and ad engagement metrics.
-   * **Gameplay Data:** Game progress (such as cleared stages) is stored locally on your device (Local Storage) and is not transmitted to our external servers.
-
-2. **How Information is Used**
-   Data collected by third-party partners is used to:
-   * Deliver relevant or non-personalized advertisements.
-   * Analyze ad network performance and prevent fraudulent activity.
-
-3. **Third-Party Services**
-   This game incorporates third-party scripts that operate under their respective privacy policies:
-   * **Google AdSense / Google Ads Policy:** [https://policies.google.com/privacy](https://policies.google.com/privacy)
-
-4. **Data Security & Encryption**
-   We are committed to data security. All network transmissions between the game and advertising vendors are executed using encrypted HTTPS protocols.
-
-5. **User Rights & Opt-Out Options**
-   You can opt out of personalized advertising by enabling "Opt out of Ads Personalization" in your mobile device settings or clearing your browser's cookies and LocalStorage.
-
-6. **Contact Us**
-   If you have any questions regarding this Privacy Policy, please contact ZapSclap Studio via the official developer support email.
+*   **Information Collection and Use:**
+    For a better experience, while using our Service, we may require you to provide us with certain personally identifiable information. The information that we request will be retained by us and used as described in this privacy policy.
+    The app does use third-party services (such as Google AdSense / Google Play Services) that may collect information used to identify you for advertising and analytics purposes.
+*   **Security:**
+    我们 value your trust in providing us your Information, thus we are striving to use commercially acceptable means of protecting it (including HTTPS encryption). But remember that no method of transmission over the internet, or method of electronic storage is 100% secure and reliable.
+*   **Changes to This Privacy Policy:**
+    We may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes.
+*   **Contact Us:**
+    If you have any questions or suggestions about our Privacy Policy, do not hesitate to contact us at [Your Developer Email].
