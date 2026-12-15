@@ -1,0 +1,81 @@
+Berikut adalah hasil analisis kode game HTML **"Bastion Pulse TD"** buatan ZapSclap Studio, lengkap dengan genre, cara bermain, dan metadata siap publikasi dalam Bahasa Indonesia dan Inggris.
+
+---
+
+### **Analisis Genre & Cara Bermain (Gameplay)**
+*   **Genre:** *3D Isometric Tower Defense (TD) / Strategy.*
+*   **Cara Bermain (Gameplay):**
+    1. Pemain berperan sebagai komandan benteng yang harus bertahan dari gelombang serangan musuh (total hingga 500 stage).
+    2. Pemain dapat membangun dan menempatkan berbagai jenis menara pertahanan strategis di grid yang tersedia, seperti **Menara Pulse** (serangan energi standar) dan **Menara Frost** (memperlambat musuh).
+    3. Menggunakan koin emas yang didapat dari mengalahkan musuh untuk melakukan *upgrade* menara atau menggunakan **skill khusus/magic** darurat.
+    4. Mengelola sumber daya dengan baik, memperhatikan perubahan atmosfer/cuaca benteng, dan memastikan inti benteng tidak hancur hingga gelombang musuh habis.
+
+---
+
+### **Metadata Siap Publikasi**
+
+#### **1. Judul Game (Maks 30 karakter)**
+*   **ID:** Bastion Pulse TD (15 Karakter)
+*   **EN:** Bastion Pulse TD (15 Karakter)
+
+#### **2. Deskripsi Singkat (Maks 80 karakter)**
+*   **ID:** Pertahankan benteng 3D dari gelombang musuh di 500 stage menara pertahanan epik! (76 karakter)
+*   **EN:** Defend your 3D bastion from enemy waves across 500 epic tower defense stages! (75 karakter)
+
+---
+
+#### **3. Deskripsi Lengkap (Long Description)**
+
+**Google Play Store & Amazon Appstore (Bahasa Indonesia):**
+> 🏰 **Bersiaplah untuk Pertempuran Pertahanan Benteng Terhebat di Bastion Pulse TD!**
+> 
+> Masuki dunia strategis 3D isometrik buatan ZapSclap Studio. Tugasmu sangat jelas: lindungi benteng suci dari gempuran gelombang musuh yang semakin kuat di sepanjang **500 Stage** yang menantang!
+> 
+> **Fitur Unggulan:**
+> *   🛡️ **Gameplay Tower Defense Klasik & Modern:** Tempatkan menara strategis, atur formasi, dan hancurkan musuh sebelum mereka meruntuhkan bentengmu.
+> *   ⚡ **Menara Unik:** Manfaatkan *Pulse Tower* untuk serangan cepat bertenaga dan *Frost Tower* untuk membekukan laju musuh.
+> *   ⬆️ **Sistem Upgrade Mendalam:** Tingkatkan kekuatan menara dan gunakan skill khusus penghancur musuh di saat kritis.
+> *   🌤️ **Atmosfer Dinamis:** Rasakan perubahan cuaca dan suasana benteng dari fajar hingga malam yang mencekam.
+> *   💾 **Simpan Progres Otomatis & Manual:** Jangan takut kehilangan progres berkat sistem save game yang handal.
+> 
+> Unduh sekarang dan buktikan keahlian strategismu sebagai komandan benteng sejati!
+
+**Google Play Store & Amazon Appstore (English):**
+> 🏰 **Prepare for the Ultimate Tower Defense Battle in Bastion Pulse TD!**
+> 
+> Step into an immersive 3D isometric strategy world crafted by ZapSclap Studio. Your mission is simple: protect the sacred bastion from relentless waves of enemies across **500 Challenging Stages**!
+> 
+> **Key Features:**
+> *   🛡️ **Classic & Modern TD Gameplay:** Place strategic towers, plan your layout, and annihilate enemies before they breach your gates.
+> *   ⚡ **Unique Towers:** Utilize *Pulse Towers* for high-energy rapid strikes and *Frost Towers* to slow down advancing hordes.
+> *   ⬆️ **Deep Upgrade System:** Power up your defenses and unleash special active skills during critical moments.
+> *   🌤️ **Dynamic Atmosphere:** Experience immersive lighting and atmospheric shifts as you hold the line.
+> *   💾 **Flexible Save System:** Keep your progress safe with manual and automatic save features.
+> 
+> Download now and prove your tactical mastery as the ultimate bastion commander!
+
+**Itch.io (Format Markdown):**
+> ### **🏰 Bastion Pulse TD – ZapSclap Studio**
+> 
+> **Bastion Pulse TD** is an isometric 3D tower defense game where strategy meets relentless action. Defend your citadel across 500 intense stages against various hostile entities threatening the realm.
+> 
+> #### **🕹️ How to Play:**
+> 1. **Build:** Place *Pulse* and *Frost* towers strategically along the defense grid.
+> 2. **Upgrade:** Spend earned gold coins to boost your tower firepower and range.
+> 3. **Survive:** Manage your economy, trigger special abilities, and endure wave after wave of attacks!
+> 
+> Built with Three.js and TailwindCSS. Check out more web tools and indie games from the developer via the in-game **Portal** ecosystem!
+
+---
+
+#### **4. Kata Kunci / Tags ASO (App Store Optimization)**
+*   **ID:** `tower defense`, `strategi 3d`, `game offline`, `pertahanan benteng`, `td game`, `game casual`, `zapsclap studio`, `taktik`
+*   **EN:** `tower defense`, `3d td`, `strategy game`, `offline game`, `castle defense`, `tactical game`, `indie game`, `zapsclap studio`
+
+---
+
+#### **5. 4 Saran Momen Screenshot Terbaik**
+1.  **Screenshot 1 (Aksi Utama / *Action Shot*):** Tangkap layar saat area permainan (canvas 3D isometrik) dipenuhi oleh efek serangan menara (*Pulse/Frost*) yang sedang menembak gelombang musuh dengan latar belakang HUD skor dan koin yang tinggi.
+2.  **Screenshot 2 (Menu Pemilihan / Penempatan Menara):** Tampilkan momen ketika pemain sedang memilih atau menempatkan menara baru dengan tombol kontrol upgrade yang aktif, memperlihatkan antarmuka (UI) bernuansa *Royal Gold* yang elegan.
+3.  **Screenshot 3 (Pertempuran Boss / Gelombang Tinggi):** Ambil gambar pada stage tingkat lanjut (misal: Stage 50+) dengan kerumunan musuh yang padat guna menunjukkan tingkat tantangan game yang intens.
+4.  **Screenshot 4 (Fitur Portal / Ekosistem Studio):** Tampilkan menu dropdown *Portal* yang terbuka, memperlihatkan integrasi ekosistem *ZapSclap Studio* untuk menunjukkan konektivitas web-game yang profesional.
