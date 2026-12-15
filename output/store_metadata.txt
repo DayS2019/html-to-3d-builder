@@ -1,117 +1,97 @@
-Berikut adalah analisis mendalam dan dokumen publikasi lengkap untuk game **Bastion Pulse TD** buatan **ZapSclap Studio**, yang disusun dalam format dwibahasa (Bahasa Indonesia dan Bahasa Inggris) agar siap digunakan untuk Google Play Store, Amazon Appstore, dan Itch.io.
+Berikut adalah metadata toko yang lengkap, profesional, dan dioptimalkan untuk **Google Play Store**, **Amazon Appstore**, dan **Itch.io** berdasarkan cuplikan kode game HTML5 *Bastion Pulse TD* buatan *ZapSclap Studio*.
 
 ---
 
-# 1. JUDUL GAME (Maks 30 karakter)
-* **ID:** Bastion Pulse TD (15 Karakter)
-* **EN:** Bastion Pulse TD (15 Karakter)
+# 🇮🇩 INDONESIA
 
-# 2. DESKRIPSI SINGKAT (Maks 80 karakter)
-* **ID:** Pertahankan benteng 3D dari gelombang musuh dalam 500 stage aksi TD! (67 karakter)
-* **EN:** Defend your 3D bastion against enemy waves across 500 TD stages! (63 karakter)
+### 1. Judul Toko (Maks. 30 Karakter)
+* **Bastion Pulse TD** (16 Karakter)
 
----
+### 2. Deskripsi Singkat (Maks. 80 Karakter)
+* **Pertahankan benteng 3D dari musuh! Gunakan menara Pulse, Frost, dan skill khusus.** (78 Karakter)
 
-# 3. DESKRIPSI LENGKAP (Untuk Google Play Store, Amazon Appstore, dan Itch.io)
+### 3. Deskripsi Lengkap
+Selamat datang di **Bastion Pulse TD**, game *Tower Defense* (TD) 3D strategis berlatar futuristik-fantasi persembahan **ZapSclap Studio**. Tugasmu adalah mempertahankan benteng dari gelombang serangan musuh yang tiada henti di sepanjang **500 stage** menantang!
 
-### **Versi Bahasa Indonesia**
-**Deskripsi Lengkap:**
-Masuki dunia pertahanan benteng isometrik 3D yang megah di **Bastion Pulse TD**, mahakarya menawan persembahan ZapSclap Studio! Misi Anda sangat jelas: lindungi benteng suci dari gempuran gelombang musuh yang tiada henti di sepanjang 500 stage yang menantang. 
-
-Gunakan strategi taktis terbaik dengan membangun menara energi **Pulse** yang destruktif, menara es **Frost** untuk memperlambat musuh, serta manfaatkan fitur **Upgrade** mendalam dan **Skill Khusus** pembalik keadaan. Hadapi perubahan cuaca dinamis, nikmati estetika visual 3D berbasis Three.js, dan raih gelar tertinggi sebagai penguasa benteng sejati!
+Rencanakan strategi terbaikmu, tempatkan pertahanan dengan presisi, dan hancurkan setiap ancaman sebelum mereka menghancurkan bentengmu.
 
 **Fitur Utama:**
-* 🏰 **500 Stage Epik:** Pertempuran strategis tanpa akhir dengan tingkat kesulitan yang semakin meningkat.
-* ⚡ **Menara Taktis:** Pilih antara menara Pulse penembak cepat atau menara Frost pengendali area.
-* 🛡️ **Skill Khusus & Upgrade:** Lepaskan kekuatan pamungkas saat situasi genting dan tingkatkan pertahanan benteng Anda.
-* 🌐 **Ekosistem ZapSclap Studio:** Terhubung langsung dengan portal dan inovasi studio kreatif lainnya.
-* 💾 **Penyimpanan Lokal Otomatis:** Progres permainan Anda aman tersimpan di perangkat.
+* **Aksi Tower Defense 3D:** Rasakan visual 3D yang memukau dan imersif menggunakan teknologi Three.js.
+* **Beragam Jenis Menara:** Manfaatkan menara **Pulse** untuk serangan cepat dan **Frost** untuk memperlambat laju musuh.
+* **Sistem Upgrade Mendalam:** Tingkatkan kekuatan, jangkauan, dan kecepatan tembak menaramu untuk menghadapi musuh yang semakin kuat.
+* **Skill Khusus Spektakuler:** Lepaskan kekuatan pamungkas saat situasi terdesak untuk membalikkan keadaan.
+* **500 Stage Epik:** Uji ketahanan strategismu melalui ratusan level dengan tingkat kesulitan yang semakin meningkat.
+
+Apakah kamu siap menjadi komandan benteng terhebat? Unduh dan mainkan **Bastion Pulse TD** sekarang!
+
+### 4. Kata Kunci ASO (App Store Optimization)
+`Tower Defense, TD, Strategy Game, Game Strategi, Pertahanan Benteng, 3D Tower Defense, ZapSclap Studio, Game Offline, Tactical, Strategi Perang`
 
 ---
 
-### **English Version**
-**Full Description:**
-Enter the magnificent world of 3D isometric tower defense in **Bastion Pulse TD**, a captivating masterpiece brought to you by ZapSclap Studio! Your mission is clear: protect the sacred bastion from relentless enemy waves across 500 challenging stages.
+# 🇬🇧 ENGLISH
 
-Deploy brilliant tactical strategies by building destructive **Pulse** energy towers, slowing **Frost** towers, and utilizing deep **Upgrade** paths and game-changing **Special Skills**. Experience dynamic atmospheric weather shifts, immerse yourself in Three.js powered 3D visuals, and claim your rightful title as the ultimate fortress commander!
+### 1. Store Title (Max. 30 Characters)
+* **Bastion Pulse TD** (16 Characters)
+
+### 2. Short Description (Max. 80 Characters)
+* **Defend the 3D bastion from enemies! Use Pulse, Frost towers, and special skills.** (78 Characters)
+
+### 3. Full Description
+Welcome to **Bastion Pulse TD**, an immersive 3D strategic *Tower Defense* game brought to you by **ZapSclap Studio**. Your mission is to defend your stronghold against relentless waves of enemies across **500 challenging stages**!
+
+Plan your ultimate strategy, deploy defenses with precision, and crush every threat before they breach your bastion.
 
 **Key Features:**
-* 🏰 **500 Epic Stages:** Endless strategic combat with escalating difficulty curves.
-* ⚡ **Tactical Towers:** Strategize using rapid-fire Pulse towers or area-of-effect Frost towers.
-* 🛡️ **Special Skills & Upgrades:** Unleash ultimate abilities during critical moments and fortify your defenses.
-* 🌐 **ZapSclap Studio Ecosystem:** Direct integration with the studio's official portal and creative tools.
-* 💾 **Local Auto-Save:** Your game progress is securely saved directly on your device.
+* **3D Tower Defense Action:** Enjoy stunning and immersive 3D visuals powered by Three.js technology.
+* **Diverse Tower Types:** Utilize **Pulse** towers for rapid-fire attacks and **Frost** towers to slow down enemy advances.
+* **Deep Upgrade System:** Enhance your towers' power, range, and attack speed to handle tougher enemies.
+* **Spectacular Special Skills:** Unleash ultimate abilities in critical moments to turn the tide of battle.
+* **500 Epic Stages:** Test your tactical endurance through hundreds of increasingly difficult levels.
+
+Are you ready to become the ultimate bastion commander? Download and play **Bastion Pulse TD** now!
+
+### 4. ASO Keywords
+`Tower Defense, TD, Strategy Game, 3D Defense, Base Defense, ZapSclap Studio, Casual Strategy, Tactical Game, Tower Upgrade, Offline TD`
 
 ---
 
-# 4. KATA KUNCI / TAGS PENCARIAN
-* **ID:** `Tower Defense`, `Strategi`, `3D Isometrik`, `Aksi`, `Casual`, `Offline`, `ZapSclap Studio`, `Pertahanan Benteng`
-* **EN:** `Tower Defense`, `Strategy`, `3D Isometric`, `Action`, `Casual`, `Offline Games`, `ZapSclap Studio`, `Base Defense`
+# 📋 DATA SAFETY & PIHAK KETIGA (Third-Party Disclosure)
+
+Berdasarkan kode yang disediakan (terdapat skrip iklan Google AdSense / Google Syndication), berikut adalah rincian kepatuhan data untuk Google Play Console / Amazon:
+
+* **Pihak Ketiga yang Mengumpulkan Data:** 
+  * **Google AdSense / Google Mobile Ads / Google Syndication**
+* **Jenis Data yang Dikumpulkan oleh Pihak Ketiga:**
+  * **Identifikasi Perangkat (Device Identifiers):** Digunakan untuk penayangan iklan dan analitik.
+  * **Data Penggunaan (Usage Data / App Interactions):** Interaksi dengan iklan.
+  * **Diagnostik (Diagnostics):** Data laporan تح충 (crash) dan kinerja.
+* **Apakah Data Dibagikan?** Ya, dibagikan kepada jaringan periklanan pihak ketiga (Google) untuk personalisasi/penayangan iklan.
+* **Keamanan Data:** Aplikasi menggunakan enkripsi (HTTPS) untuk transmisi data.
 
 ---
 
-# 5. FORMULIR KEAMANAN DATA (DATA SAFETY)
+# 📜 KEBIJAKAN PRIVASI (PRIVACY POLICY)
 
-* **Apakah aplikasi mengumpulkan atau membagikan data pengguna ke pihak ketiga?**
-  * **Tidak secara aktif dikumpulkan oleh pengembang game (No active data collection by developer).** Game ini berjalan secara lokal di browser/perangkat pengguna. Namun, terdapat pemuatan skrip eksternal (Google AdSense/Syndication) yang mungkin menggunakan kuki (cookies) untuk keperluan penayangan iklan pihak ketiga.
-* **Jenis data yang dikumpulkan/dibagikan & tujuan penggunaan:**
-  * **Data Perangkat / Pengenal (Device Identifiers):** Ditangani secara otomatis oleh jaringan iklan pihak ketiga (Google AdSense) untuk analitik dasar/penayangan iklan yang dipersonalisasi/tidak dipersonalisasi.
-  * **Data Lokal (LocalStorage):** Skor game, progres stage, dan koin disimpan *hanya* di memori lokal peramban pengguna (`localStorage`) untuk keperluan memuat ulang permainan dan tidak pernah dikirim ke server pusat manapun.
-* **Status Enkripsi Data saat Transit:**
-  * Data yang dimuat dari jaringan luar (seperti Three.js, Tailwind CSS, Google Fonts, dan script iklan) ditransmisikan menggunakan protokol HTTPS yang aman.
-* **Permintaan Penghapusan Data (Data Deletion Request):**
-  * Pengguna dapat menghapus seluruh data game lokal kapan saja dengan menghapus data/kuki peramban (Clear Browser Cache & LocalStorage) atau menggunakan tombol hapus data pada pengaturan perangkat.
+*(Template siap pakai untuk halaman web / deskripsi Itch.io / Google Play)*
 
----
+**Kebijakan Privasi / Privacy Policy**
 
-# 6. REKOMENDASI RATING USIA (IARC / ESRB / PEGI)
-* **ESRB:** **E (Everyone)** - Cocok untuk semua umur.
-* **PEGI:** **PEGI 3** - Konten sangat ringan, tidak mengandung unsur kekerasan grafis, darah, atau bahasa kasar.
-* **IARC:** **3+**
+**ZapSclap Studio** membangun game *Bastion Pulse TD* sebagai game Gratis (Free-to-Play/Ad-supported). Layanan ini disediakan oleh ZapSclap Studio tanpa biaya dan dimaksudkan untuk digunakan apa adanya.
 
----
+Halaman ini digunakan untuk menginformasikan pengunjung mengenai kebijakan kami terkait pengumpulan, penggunaan, dan pengungkapan Informasi Pribadi jika ada yang memutuskan untuk menggunakan Layanan kami.
 
-# 7. TEKS KEBIJAKAN PRIVASI (PRIVACY POLICY) SIAP TEMPEL
+**1. Pengumpulan dan Penggunaan Informasi**
+Untuk pengalaman yang lebih baik saat menggunakan Layanan kami, game ini dapat meminta Anda untuk memberikan informasi pengidentifikasi tertentu, termasuk namun tidak terbatas pada interaksi dalam game. Informasi yang kami minta akan disimpan di perangkat Anda dan tidak dikumpulkan oleh kami secara langsung.
 
-### **Kebijakan Privasi (Privacy Policy)**
-*Terakhir diperbarui: Oktober 2023*
+Aplikasi ini menggunakan layanan pihak ketiga yang dapat mengumpulkan informasi yang digunakan untuk mengidentifikasi Anda:
+* **Google AdSense / Google Play Services:** Digunakan untuk menampilkan iklan yang relevan kepada pengguna. Kebijakan privasi Google dapat dilihat di [Kebijakan Privasi Google](https://policies.google.com/privacy).
 
-ZapSclap Studio ("kami") mengoperasikan game **Bastion Pulse TD**. Halaman ini menginformasikan Anda mengenai kebijakan kami terkait pengumpulan, penggunaan, dan pengungkapan data pribadi saat Anda menggunakan game kami.
+**2. Keamanan**
+Kami menghargai kepercayaan Anda dalam memberikan Informasi Pribadi Anda, oleh karena itu kami berusaha menggunakan cara yang secara komersial dapat diterima untuk melindunginya. Namun ingat bahwa tidak ada metode transmisi melalui internet, atau metode penyimpanan elektronik yang 100% aman dan andal, dan kami tidak dapat menjamin keamanan mutlaknya.
 
-1. **Pengumpulan dan Penggunaan Informasi**
-   Kami tidak mengumpulkan informasi identitas pribadi (PII) apa pun secara langsung dari Anda saat memainkan **Bastion Pulse TD**. Game ini menggunakan fitur `localStorage` pada peramban Anda untuk menyimpan progres permainan (seperti skor, stage, dan koin) secara lokal di perangkat Anda. Data ini tidak pernah dikirimkan ke server kami.
+**3. Perubahan Kebijakan Privasi ini**
+Kami dapat memperbarui Kebijakan Privasi kami dari waktu ke waktu. Oleh karena itu, Anda disarankan untuk meninjau halaman ini secara berkala untuk setiap perubahan.
 
-2. **Layanan Pihak Ketiga (Iklan)**
-   Game ini dapat memuat skrip pihak ketiga, seperti jaringan iklan (Google AdSense), yang mungkin menggunakan *cookies* atau teknologi pelacakan untuk menayangkan iklan yang relevan kepada Anda berdasarkan riwayat penelusuran umum Anda. Kebijakan privasi pihak ketiga tersebut berada di luar kendali kami.
-
-3. **Keamanan Data**
-   Kami berkomitmen untuk memastikan bahwa informasi Anda aman. Untuk mencegah akses atau pengungkapan yang tidak sah, kami menggunakan protokol keamanan standar web (HTTPS).
-
-4. **Perubahan Kebijakan Privasi**
-   Kami dapat memperbarui Kebijakan Privasi kami dari waktu ke waktu. Anda disarankan untuk meninjau halaman ini secara berkala untuk setiap perubahan.
-
-5. **Hubungi Kami**
-   Jika Anda memiliki pertanyaan tentang Kebijakan Privasi ini, silakan kunjungi portal resmi kami di **https://zapsclapstudio.my.id**.
-
----
-*(English Translation for Itch.io / Amazon / Google Play)*
-
-### **Privacy Policy**
-*Last updated: October 2023*
-
-ZapSclap Studio ("we") operates the **Bastion Pulse TD** game. This page informs you of our policies regarding the collection, use, and disclosure of personal data when you play our game.
-
-1. **Information Collection and Use**
-   We do not directly collect any Personally Identifiable Information (PII) from you while you play **Bastion Pulse TD**. The game utilizes your browser's `localStorage` to save your game progress (such as scores, stages, and coins) locally on your device. This data is never transmitted to our servers.
-
-2. **Third-Party Services (Ads)**
-   This game may load third-party scripts, such as ad networks (Google AdSense), which may use cookies or tracking technologies to serve relevant ads based on your general browsing history. The privacy practices of these third parties are outside our control.
-
-3. **Data Security**
-   We are committed to ensuring that your information is secure. To prevent unauthorized access or disclosure, we utilize standard web security protocols (HTTPS).
-
-4. **Changes to This Privacy Policy**
-   We may update our Privacy Policy from time to time. You are advised to review this page periodically for any changes.
-
-5. **Contact Us**
-   If you have any questions about this Privacy Policy, please visit our official portal at **https://zapsclapstudio.my.id**.
+**4. Hubungi Kami**
+Jika Anda memiliki pertanyaan atau saran tentang Kebijakan Privasi kami, jangan ragu untuk menghubungi kami di pengembang **ZapSclap Studio**.
