@@ -2,7 +2,6 @@ name: Auto Build Windows EXE & Android AAB
 
 on:
   push:
-    branches: [ main ]
     paths:
       - 'output/upgraded_game.html'
   workflow_dispatch:
@@ -11,80 +10,12 @@ permissions:
   contents: write
 
 jobs:
-  build-windows-exe:
-    runs-on: windows-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Prepare Electron Project
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force -Path win_build/www | Out-Null
-          Copy-Item output/upgraded_game.html win_build/www/index.html -Force
-          if (Test-Path output/assets) {
-            Copy-Item output/assets win_build/www/assets -Recurse -Force
-          }
-
-          @'
-          {
-            "name": "upgraded-3d-game",
-            "version": "1.0.0",
-            "main": "main.js",
-            "build": {
-              "appId": "com.zapstudio.upgraded3dgame",
-              "productName": "Upgraded 3D Game",
-              "files": ["main.js", "www/**/*"],
-              "win": {
-                "target": "portable"
-              }
-            }
-          }
-          '@ | Set-Content -Path win_build/package.json -Encoding UTF8
-
-          @'
-          const { app, BrowserWindow } = require('electron');
-          const path = require('path');
-          function createWindow() {
-            const win = new BrowserWindow({
-              width: 1280,
-              height: 720,
-              autoHideMenuBar: true,
-              webPreferences: {
-                contextIsolation: true
-              }
-            });
-            win.loadFile(path.join(__dirname, 'www', 'index.html'));
-          }
-          app.whenReady().then(createWindow);
-          app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
-          '@ | Set-Content -Path win_build/main.js -Encoding UTF8
-
-      - name: Build Portable Windows EXE
-        working-directory: win_build
-        run: |
-          npm install --save-dev electron@28 electron-builder@24
-          npx electron-builder --win portable
-
-      - name: Upload Windows EXE Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: windows-exe-part
-          path: win_build/dist/*.exe
-
-  build-android-aab:
+  build-all:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Node.js & Java 17
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '20'
 
@@ -93,127 +24,79 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Prepare Capacitor Android Project & Persistent Keystore
+      - name: Baca Konfigurasi Order
+        id: cfg
         run: |
-          mkdir -p android_build/www
-          cp output/upgraded_game.html android_build/www/index.html
-          if [ -d "output/assets" ]; then
-            cp -r output/assets android_build/www/assets
-          fi
-
-          cd android_build
-          cat << 'EOF' > package.json
-          {
-            "name": "upgraded-3d-game-android",
-            "version": "1.0.0",
-            "dependencies": {
-              "@capacitor/core": "^6.0.0",
-              "@capacitor/cli": "^6.0.0",
-              "@capacitor/android": "^6.0.0"
-            }
-          }
-          EOF
-
-          npm install
-          npx cap init "Upgraded 3D Game" "com.zapstudio.upgraded3dgame" --web-dir www
-          npx cap add android
-
-          # Gunakan keystore tetap jika sudah ada di repo agar signature konsisten saat update aplikasi
-          if [ -f "../keystore/upload-keystore.jks" ]; then
-            echo "Menggunakan upload-keystore.jks yang sudah tersimpan..."
-            cp ../keystore/upload-keystore.jks android/app/upload-keystore.jks
+          if [ -f output/order_config.json ]; then
+            TITLE=$(jq -r '.gameTitle // "ZapSclap Game"' output/order_config.json)
+            PKG=$(jq -r '.packageId // "com.zapstudio.upgraded3dgame"' output/order_config.json)
+            OID=$(jq -r '.orderId // "STUDIO-BUILD"' output/order_config.json)
           else
-            echo "Membuat upload-keystore.jks baru..."
-            keytool -genkey -v -keystore android/app/upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload -storepass ZapStudio2026 -keypass ZapStudio2026 -dname "CN=ZapStudio, OU=GameDev, O=ZapStudio, L=Bandung, ST=WestJava, C=ID"
+            TITLE="ZapSclap Game"
+            PKG="com.zapstudio.upgraded3dgame"
+            OID="STUDIO-BUILD"
           fi
+          echo "title=$TITLE" >> $GITHUB_OUTPUT
+          echo "pkg=$PKG" >> $GITHUB_OUTPUT
+          echo "oid=$OID" >> $GITHUB_OUTPUT
 
-          cat << 'EOF' > android/app/signing.gradle
-          android {
-              signingConfigs {
-                  release {
-                      storeFile file("upload-keystore.jks")
-                      storePassword "ZapStudio2026"
-                      keyAlias "upload"
-                      keyPassword "ZapStudio2026"
-                  }
-              }
-              buildTypes {
-                  release {
-                      signingConfig signingConfigs.release
-                      minifyEnabled false
-                  }
-              }
+      - name: Build Windows Portable EXE
+        run: |
+          mkdir -p win_app/www && cd win_app
+          cp ../output/upgraded_game.html www/index.html
+          cat << 'EOF' > main.js
+          const { app, BrowserWindow } = require('electron');
+          app.whenReady().then(() => {
+            const win = new BrowserWindow({ width: 1280, height: 720, autoHideMenuBar: true });
+            win.loadFile('www/index.html');
+          });
+          EOF
+          cat << EOF > package.json
+          {
+            "name": "zapsclap-game",
+            "version": "1.0.0",
+            "main": "main.js",
+            "build": { "appId": "${{ steps.cfg.outputs.pkg }}", "productName": "${{ steps.cfg.outputs.title }}", "win": { "target": "portable" } }
           }
           EOF
-          echo "apply from: 'signing.gradle'" >> android/app/build.gradle
+          npm install electron electron-builder --save-dev
+          npx electron-builder --win portable
 
-      - name: Build Signed Release AAB & APK
-        working-directory: android_build/android
+      - name: Build Signed Android AAB & APK + Keystore
         run: |
-          chmod +x gradlew
-          ./gradlew bundleRelease assembleRelease
+          mkdir -p android_app/www && cd android_app
+          cp ../output/upgraded_game.html www/index.html
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init "${{ steps.cfg.outputs.title }}" "${{ steps.cfg.outputs.pkg }}" --web-dir=www
+          npx cap add android
+          npx cap sync android
+          keytool -genkey -v -keystore upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload -storepass ZapStudio2026 -keypass ZapStudio2026 -dname "CN=ZapSclap Studio, O=ZapSclap, C=ID"
+          cd android
+          ./gradlew bundleRelease assembleRelease -Pandroid.injected.signing.store.file=../upload-keystore.jks -Pandroid.injected.signing.store.password=ZapStudio2026 -Pandroid.injected.signing.key.alias=upload -Pandroid.injected.signing.key.password=ZapStudio2026
 
-      - name: Upload Android AAB, APK & Keystore Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: android-aab-part
-          path: |
-            android_build/android/app/build/outputs/bundle/release/app-release.aab
-            android_build/android/app/build/outputs/apk/release/app-release.apk
-            android_build/android/app/upload-keystore.jks
-
-  package-and-release:
-    needs: [build-windows-exe, build-android-aab]
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Download Built Artifacts
-        uses: actions/download-artifact@v4
-        with:
-          path: artifacts_temp
-
-      - name: Assemble Full Store Package
+      - name: Gabungkan Semua ke FULL_STORE_PACKAGE.zip
         run: |
-          mkdir -p release_bundle
-          cp output/upgraded_game.html release_bundle/
-          if [ -f "output/store_metadata.txt" ]; then
-            cp output/store_metadata.txt release_bundle/
-          fi
-          if [ -d "output/screenshots" ]; then
-            zip -r release_bundle/store_screenshots.zip output/screenshots
-          fi
-          find artifacts_temp -type f \( -name "*.exe" -o -name "*.aab" -o -name "*.apk" -o -name "*.jks" \) -exec cp {} release_bundle/ \;
-
-          cat << 'EOF' > release_bundle/KEYSTORE_INFO.txt
-          ========================================================
-          INFORMASI KEYSTORE & SIGNING ANDROID (SIMPAN BAIK-BAIK!)
-          ========================================================
-          File Keystore : upload-keystore.jks
-          Key Alias     : upload
-          Store Password: ZapStudio2026
-          Key Password  : ZapStudio2026
-          Package Name  : com.zapstudio.upgraded3dgame
-
-          PENTING UNTUK GOOGLE PLAY & AMAZON APPSTORE:
-          1. Simpan file 'upload-keystore.jks' ini di tempat aman (Google Drive/Flashdisk).
-          2. Jika kamu ingin merilis versi update (v1.0.1, dst.) untuk aplikasi yang sama di Google Play, unggah file 'upload-keystore.jks' ke folder 'keystore/upload-keystore.jks' di repositori GitHub-mu (pastikan repo Private jika menyimpan keystore di repo) agar signature selalu sama!
+          mkdir -p bundle
+          cp win_app/dist/*.exe bundle/ || true
+          cp android_app/android/app/build/outputs/bundle/release/*.aab bundle/app-release.aab || true
+          cp android_app/android/app/build/outputs/apk/release/*.apk bundle/app-release.apk || true
+          cp android_app/upload-keystore.jks bundle/
+          cp output/upgraded_game.html bundle/
+          cat << EOF > bundle/KEYSTORE_INFO.txt
+          Order ID: ${{ steps.cfg.outputs.oid }}
+          Game Title: ${{ steps.cfg.outputs.title }}
+          Package ID: ${{ steps.cfg.outputs.pkg }}
+          Keystore File: upload-keystore.jks
+          Key Alias: upload
+          Store & Key Password: ZapStudio2026
           EOF
+          cd bundle && zip -r ../FULL_STORE_PACKAGE.zip .
 
-          zip -r FULL_STORE_PACKAGE.zip release_bundle
-
-      - name: Publish GitHub Release (Triggers Auto-Email)
+      - name: Terbitkan ke GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          name: "Game Build #${{ github.run_number }} (EXE + AAB + Keystore)"
-          body: |
-            Build otomatis selesai! Unduh **FULL_STORE_PACKAGE.zip** di bawah ini yang berisi:
-            - `upgraded-3d-game 1.0.0.exe` (Windows Desktop)
-            - `app-release.aab` (Android App Bundle Signed — Google Play & Amazon Appstore)
-            - `app-release.apk` (Android APK untuk tes langsung di HP)
-            - `upload-keystore.jks` + `KEYSTORE_INFO.txt` (Kunci tanda tangan aplikasi Android)
-            - `upgraded_game.html` (Versi Web HTML5)
-            - `store_metadata.txt` (Judul, Deskripsi, Data Safety, Privacy Policy)
+          name: "Build #${{ github.run_number }} (${{ steps.cfg.outputs.title }})"
+          make_latest: true
           files: FULL_STORE_PACKAGE.zip
