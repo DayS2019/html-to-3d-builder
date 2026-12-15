@@ -1,17 +1,12 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="author" content="ZapSclap Studio" />
-  <meta name="description" content="Bastion Pulse TD - ZapSclap Studio. Pertahankan benteng 3D dari gelombang musuh dengan menara Pulse, Frost, Upgrade, dan skill khusus selama 500 stage." />
+<html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="author" content="ZapSclap Studio">
+  <meta name="description" content="Bastion Pulse TD - ZapSclap Studio. Pertahankan benteng 3D dari gelombang musuh dengan menara Pulse, Frost, Upgrade, dan skill khusus selama 500 stage.">
   <title>Bastion Pulse TD - ZapSclap Studio</title>
 
-  <script async
-    data-ad-client="ca-pub-9040296564966124"
-    src="https://googlesyndication.com"
-    crossorigin="anonymous">
-  </script>
+  
   <script>
     window.adsbygoogle = window.adsbygoogle || [];
     var adBreak = adConfig = function(o) { adsbygoogle.push(o); };
@@ -19,7 +14,7 @@
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 
   <style>
     * {
@@ -148,19 +143,28 @@
       height: 100%;
     }
   </style>
-</head>
+<style>
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 100% !important;
+      min-height: 100vh !important;
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
+      background: #000 !important;
+    }
+    canvas {
+      max-width: 100% !important;
+      display: block;
+    }
+  </style></head>
 <body class="flex flex-col min-h-screen bg-[#080d1a] text-sky-50">
 
   <!-- Iklan Statis Luar Area Bingkai Game (Dipertahankan Tanpa Diubah) -->
   <div id="external-static-ad-top" class="w-full max-w-6xl mx-auto px-3 pt-2">
     <div class="bg-[#111836] border border-amber-500/40 rounded-xl p-2 text-center shadow-lg">
-      <div class="text-[10px] uppercase tracking-widest text-amber-300/80 mb-1">Advertisement</div>
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-9040296564966124"
-           data-ad-slot="9000000001"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
+      
+      
     </div>
   </div>
 
@@ -236,7 +240,7 @@
           <div class="relative">
             <button id="btn-portal-menu" type="button" class="btn-gold rounded-lg px-2.5 py-1.5 text-xs font-bold flex items-center gap-1 cursor-pointer">
               <span>🌐</span>
-              <span>PORTAL</span>
+              
               <span>▾</span>
             </button>
 
@@ -245,50 +249,17 @@
                 Ekosistem ZapSclap Studio
               </div>
               <div class="max-h-80 overflow-y-auto flex flex-col gap-0.5 pr-1">
-                <a href="https://zapsclapstudio.my.id" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-amber-500/20 text-amber-100 font-semibold">
-                  <span>🌐 Portal Utama ZapSclap</span>
-                  <span class="text-[10px] text-amber-300">↗</span>
-                </a>
-                <a href="https://zapsclapstudio.my.id/forum" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-amber-500/20 text-amber-100">
-                  <span>🤝 Forum</span>
-                  <span class="text-[10px] text-amber-300">↗</span>
-                </a>
-                <a href="https://zapsclapstudio.my.id/enginezapsclap" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-amber-500/20 text-amber-100">
-                  <span>🛠 Engine ZapScalp</span>
-                  <span class="text-[10px] text-amber-300">↗</span>
-                </a>
-                <a href="https://zapsclapstudio.my.id/htmltoaab" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-amber-500/20 text-amber-100">
-                  <span>📲 Html to aab</span>
-                  <span class="text-[10px] text-amber-300">↗</span>
-                </a>
-                <a href="https://zapsclapstudio.my.id/generateimage" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-amber-500/20 text-amber-100">
-                  <span>📱 Generate Image</span>
-                  <span class="text-[10px] text-amber-300">↗</span>
-                </a>
-                <a href="https://zapsclapstudio.my.id/generatemusic" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-amber-500/20 text-amber-100">
-                  <span>🔈 Generate Music</span>
-                  <span class="text-[10px] text-amber-300">↗</span>
-                </a>
-                <a href="https://zapsclapstudio.my.id/studiomusic" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-amber-500/20 text-amber-100">
-                  <span>🔉 Studio Music</span>
-                  <span class="text-[10px] text-amber-300">↗</span>
-                </a>
-                <a href="https://zapsclapstudio.my.id/studiomusicpro" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-amber-500/20 text-amber-100">
-                  <span>🔊 Studio Music Pro</span>
-                  <span class="text-[10px] text-amber-300">↗</span>
-                </a>
-                <a href="https://zapsclapstudio.my.id/videobrand" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-amber-500/20 text-amber-100">
-                  <span>📽 Video Brand</span>
-                  <span class="text-[10px] text-amber-300">↗</span>
-                </a>
-                <a href="https://zapsclapstudio.my.id/3model" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-amber-500/20 text-amber-100">
-                  <span>💃 3 Model</span>
-                  <span class="text-[10px] text-amber-300">↗</span>
-                </a>
-                <a href="https://zapsclapstudio.my.id/isotoon" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-amber-500/20 text-amber-100">
-                  <span>📺 Iso Toon</span>
-                  <span class="text-[10px] text-amber-300">↗</span>
-                </a>
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
                 <button id="btn-share-portal" type="button" class="w-full text-left flex items-center justify-between px-2.5 py-2 mt-1 rounded-lg bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-400/40 text-emerald-200 font-semibold cursor-pointer">
                   <span>📧 Share</span>
                   <span class="text-[10px]">Bagikan / Salin</span>
@@ -337,7 +308,7 @@
             <p class="text-[11px] uppercase tracking-[0.25em] text-amber-300/80 font-semibold">ZapSclap Studio Presents</p>
             <h2 class="font-royal text-2xl sm:text-3xl font-extrabold text-amber-200 mt-1">BASTION PULSE TD</h2>
             <p class="text-xs sm:text-sm text-sky-100/85 mt-2 leading-relaxed">
-              Pasang menara Pulse & Frost di pad benteng isometrik 3D, tingkatkan level menara, dan tahan gelombang musuh sepanjang 500 stage!
+              Pasang menara Pulse &amp; Frost di pad benteng isometrik 3D, tingkatkan level menara, dan tahan gelombang musuh sepanjang 500 stage!
             </p>
           </div>
 
@@ -402,40 +373,11 @@
     </section>
 
     <!-- Bilah Bawah: Pulse, Frost, Upgrade, Skill Overdrive & Sponsor -->
-    <footer id="control-dock" class="royal-frame rounded-xl p-2.5 sm:p-3 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex flex-wrap items-center gap-2 flex-1">
-        <button id="toolPulse" type="button" class="btn-neon active-tool px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
-          <span>🔸</span>
-          <span>Pulse (50 🪙)</span>
-        </button>
-
-        <button id="toolFrost" type="button" class="btn-neon px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
-          <span>❄️</span>
-          <span>Frost (65 🪙)</span>
-        </button>
-
-        <button id="toolUp" type="button" class="btn-neon px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
-          <span>⬆️</span>
-          <span>Upgrade (60 🪙)</span>
-        </button>
-
-        <button id="btn-overdrive-skill" type="button" class="btn-gold px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
-          <span>⚡</span>
-          <span id="overdrive-skill-label">Pulsa Benteng</span>
-        </button>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <button id="btn-sponsor-reward" type="button" class="btn-sponsor px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 cursor-pointer">
-          <span>🪙</span>
-          <span>Sponsor (+150 🪙 AD)</span>
-        </button>
-      </div>
-    </footer>
+    
 
     <!-- Footer Studio & Tautan Legal -->
     <div class="w-full py-2 px-3 flex flex-wrap items-center justify-between gap-2 text-xs text-sky-200/75 border-t border-amber-700/30">
-      <div>© 2027 ZapSclap Studio. All Rights Reserved.</div>
+      
       <div class="flex flex-wrap items-center gap-3">
         <button type="button" data-legal-modal="about" class="hover:text-amber-300 underline cursor-pointer">About</button>
         <button type="button" data-legal-modal="contact" class="hover:text-amber-300 underline cursor-pointer">Contact</button>
@@ -448,13 +390,8 @@
   <!-- Iklan Statis Luar Area Bingkai Game (Dipertahankan Tanpa Diubah) -->
   <div id="external-static-ad-bottom" class="w-full max-w-6xl mx-auto px-3 pb-4">
     <div class="bg-[#111836] border border-amber-500/40 rounded-xl p-2 text-center shadow-lg">
-      <div class="text-[10px] uppercase tracking-widest text-amber-300/80 mb-1">Advertisement</div>
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-9040296564966124"
-           data-ad-slot="9000000002"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
+      
+      
     </div>
   </div>
 
@@ -492,7 +429,7 @@
       <ul class="text-xs sm:text-sm text-sky-100/90 space-y-2 list-disc pl-5">
         <li>Pilih tool <strong>Pulse (50 🪙)</strong> atau <strong>Frost (65 🪙)</strong> di bilah bawah, lalu ketuk pad bercahaya di benteng 3D untuk memasang menara.</li>
         <li>Pilih <strong>Upgrade (60 🪙)</strong> dan ketuk menara yang sudah terpasang untuk menaikkan level hingga Lv.3.</li>
-        <li>Gunakan <strong>Pulsa Benteng</strong> saat cooldown siap untuk memberi damage kejut & memperlambat seluruh musuh di jalur.</li>
+        <li>Gunakan <strong>Pulsa Benteng</strong> saat cooldown siap untuk memberi damage kejut &amp; memperlambat seluruh musuh di jalur.</li>
       </ul>
       <button id="btn-ok-howto" type="button" class="btn-gold w-full py-2.5 rounded-xl font-bold text-sm cursor-pointer mt-1">
         Mengerti
@@ -1782,147 +1719,226 @@
     })();
   </script>
 
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+      function cleanSafe() {
+        document.querySelectorAll('footer, a').forEach(el => {
+          if (el.querySelector('canvas')) return;
+          const t = (el.innerText || '').trim().toUpperCase();
+          const h = (el.getAttribute('href') || '').toLowerCase();
+          if (el.tagName === 'FOOTER' || t === 'ABOUT' || t === 'CONTACT' ||
+              t === 'PRIVACY POLICY' || t === 'TERMS OF SERVICE' || h.startsWith('http')) {
+            el.remove();
+          }
+        });
+        document.querySelectorAll('button, div, p, span').forEach(el => {
+          if (el.querySelector('canvas') || el.querySelector('button')) return;
+          const t = (el.innerText || '').trim().toUpperCase();
+          if ((t.includes('ALL RIGHTS RESERVED') && t.length < 120) ||
+              (t === 'ADVERTISEMENT' && el.children.length === 0)) {
+            el.remove();
+          }
+        });
+        document.querySelectorAll('button, [role="button"], div, span').forEach(el => {
+          if (el.querySelector('canvas')) return;
+          const t = (el.innerText || '').trim().toUpperCase();
+          if ((t === 'PORTAL' || t === 'PORTAL ▾' || t === 'PORTAL ▼') && el.children.length <= 2) {
+            el.remove();
+          }
+        });
+      }
+      cleanSafe();
+      setTimeout(cleanSafe, 350);
+      window.dispatchEvent(new Event('resize'));
+      setTimeout(() => window.dispatchEvent(new Event('resize')), 250);
+    });
+  </script>
 <!-- STUDIO 3D UPGRADE MODULE -->
 <script type="module">
-import * as THREE from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+<script type="module">
+  try {
+    let targetScene = null;
+    let oldPlayerMesh = null;
 
-let targetScene = null;
-let playerOldMesh = null;
+    if (window.gameScene && window.playerMesh) {
+      targetScene = window.gameScene;
+      oldPlayerMesh = window.playerMesh;
+    } else {
+      window.scene?.traverse((obj) => {
+        if (!targetScene && obj.isScene) targetScene = obj;
+        if (!oldPlayerMesh && obj.isMesh && (obj.geometry instanceof THREE.BoxGeometry || obj.type === 'Mesh')) {
+          if (obj !== window.renderer && obj !== window.camera) {
+            oldPlayerMesh = obj;
+          }
+        }
+      });
+    }
 
-window.scene.traverse((child) => {
-  if (child.isScene) {
-    targetScene = child;
+    if (targetScene) {
+      if (oldPlayerMesh) {
+        oldPlayerMesh.visible = false;
+      }
+
+      const playerGroup = new THREE.Group();
+      playerGroup.name = "FuturisticKnightPlayer";
+      playerGroup.scale.set(1.0, 1.0, 1.0);
+      playerGroup.position.set(0, 0.0, 0);
+      playerGroup.rotation.y = 0.0;
+
+      const matArmorBlue = new THREE.MeshStandardMaterial({
+        color: 0x0284c7,
+        metalness: 0.85,
+        roughness: 0.25
+      });
+
+      const matArmorDark = new THREE.MeshStandardMaterial({
+        color: 0x0f172a,
+        metalness: 0.9,
+        roughness: 0.3
+      });
+
+      const matVisorGlow = new THREE.MeshStandardMaterial({
+        color: 0x38bdf8,
+        emissive: 0x0284c7,
+        emissiveIntensity: 2.0,
+        metalness: 0.2,
+        roughness: 0.1
+      });
+
+      const matGoldTrim = new THREE.MeshStandardMaterial({
+        color: 0xf59e0b,
+        metalness: 0.8,
+        roughness: 0.2
+      });
+
+      const matBlade = new THREE.MeshStandardMaterial({
+        color: 0xe0f2fe,
+        emissive: 0x0284c7,
+        emissiveIntensity: 3.0,
+        transparent: true,
+        opacity: 0.9,
+        metalness: 0.1,
+        roughness: 0.1
+      });
+
+      const torsoGeo = new THREE.BoxGeometry(0.6, 0.7, 0.35);
+      const torso = new THREE.Mesh(torsoGeo, matArmorBlue);
+      torso.position.y = 1.05;
+      playerGroup.add(torso);
+
+      const chestPlateGeo = new THREE.BoxGeometry(0.5, 0.5, 0.15);
+      const chestPlate = new THREE.Mesh(chestPlateGeo, matArmorDark);
+      chestPlate.position.set(0, 1.08, 0.15);
+      playerGroup.add(chestPlate);
+
+      const coreGeo = new THREE.CylinderGeometry(0.08, 0.08, 0.05, 16);
+      coreGeo.rotateX(Math.PI / 2);
+      const core = new THREE.Mesh(coreGeo, matVisorGlow);
+      core.position.set(0, 1.1, 0.22);
+      playerGroup.add(core);
+
+      const headGeo = new THREE.BoxGeometry(0.35, 0.35, 0.35);
+      const head = new THREE.Mesh(headGeo, matArmorDark);
+      head.position.y = 1.55;
+      playerGroup.add(head);
+
+      const visorGeo = new THREE.BoxGeometry(0.28, 0.08, 0.08);
+      const visor = new THREE.Mesh(visorGeo, matVisorGlow);
+      visor.position.set(0, 1.55, 0.18);
+      playerGroup.add(visor);
+
+      const crestGeo = new THREE.BoxGeometry(0.06, 0.15, 0.3);
+      const crest = new THREE.Mesh(crestGeo, matGoldTrim);
+      crest.position.set(0, 1.75, 0);
+      playerGroup.add(crest);
+
+      const shoulderRGeo = new THREE.BoxGeometry(0.25, 0.25, 0.25);
+      const shoulderLGeo = new THREE.BoxGeometry(0.25, 0.25, 0.25);
+      const shoulderR = new THREE.Mesh(shoulderRGeo, matArmorBlue);
+      const shoulderL = new THREE.Mesh(shoulderLGeo, matArmorBlue);
+      shoulderR.position.set(0.42, 1.32, 0);
+      shoulderL.position.set(-0.42, 1.32, 0);
+      playerGroup.add(shoulderR);
+      playerGroup.add(shoulderL);
+
+      const armGeo = new THREE.CylinderGeometry(0.09, 0.07, 0.5, 8);
+      const armR = new THREE.Mesh(armGeo, matArmorDark);
+      const armL = new THREE.Mesh(armGeo, matArmorDark);
+      armR.position.set(0.42, 1.0, 0);
+      armL.position.set(-0.42, 1.0, 0);
+      playerGroup.add(armR);
+      playerGroup.add(armL);
+
+      const swordGroup = new THREE.Group();
+      const hiltGeo = new THREE.BoxGeometry(0.08, 0.3, 0.08);
+      const hilt = new THREE.Mesh(hiltGeo, matArmorDark);
+      swordGroup.add(hilt);
+
+      const guardGeo = new THREE.BoxGeometry(0.35, 0.06, 0.08);
+      const guard = new THREE.Mesh(guardGeo, matGoldTrim);
+      guard.position.y = 0.12;
+      swordGroup.add(guard);
+
+      const bladeGeo = new THREE.BoxGeometry(0.12, 1.1, 0.03);
+      const blade = new THREE.Mesh(bladeGeo, matBlade);
+      blade.position.y = 0.7;
+      swordGroup.add(blade);
+
+      swordGroup.position.set(0.42, 0.7, 0.25);
+      swordGroup.rotation.x = -0.2;
+      playerGroup.add(swordGroup);
+
+      const legGeo = new THREE.CylinderGeometry(0.1, 0.08, 0.6, 8);
+      const legR = new THREE.Mesh(legGeo, matArmorDark);
+      const legL = new THREE.Mesh(legGeo, matArmorDark);
+      legR.position.set(0.18, 0.35, 0);
+      legL.position.set(-0.18, 0.35, 0);
+      playerGroup.add(legR);
+      playerGroup.add(legL);
+
+      const bootGeo = new THREE.BoxGeometry(0.16, 0.15, 0.25);
+      const bootR = new THREE.Mesh(bootGeo, matArmorBlue);
+      const bootL = new THREE.Mesh(bootGeo, matArmorBlue);
+      bootR.position.set(0.18, 0.07, 0.04);
+      bootL.position.set(-0.18, 0.07, 0.04);
+      playerGroup.add(bootR);
+      playerGroup.add(bootL);
+
+      targetScene.add(playerGroup);
+
+      let hemiLight = null;
+      targetScene.traverse((obj) => {
+        if (obj.isHemisphereLight) hemiLight = obj;
+      });
+
+      if (hemiLight) {
+        hemiLight.intensity = 1.5;
+      } else {
+        const newHemiLight = new THREE.HemisphereLight(0xffffff, 0x444444, 1.5);
+        newHemiLight.position.set(0, 20, 0);
+        targetScene.add(newHemiLight);
+      }
+
+      const clock = new THREE.Clock();
+      function animateCharacter() {
+        requestAnimationFrame(animateCharacter);
+        const elapsedTime = clock.getElapsedTime();
+        
+        torso.position.y = 1.05 + Math.sin(elapsedTime * 4) * 0.03;
+        head.position.y = 1.55 + Math.sin(elapsedTime * 4) * 0.03;
+        visor.position.y = 1.55 + Math.sin(elapsedTime * 4) * 0.03;
+        crest.position.y = 1.75 + Math.sin(elapsedTime * 4) * 0.03;
+        core.position.y = 1.1 + Math.sin(elapsedTime * 4) * 0.03;
+        
+        swordGroup.rotation.z = Math.sin(elapsedTime * 3) * 0.08;
+      }
+      animateCharacter();
+
+      window.futuristicKnight = playerGroup;
+    }
+  } catch (e) {
+    console.error("Injection error:", e);
   }
-  if (!playerOldMesh && child.isMesh && (child.geometry instanceof THREE.BoxGeometry || child.geometry.type === 'BoxGeometry')) {
-    playerOldMesh = child;
-  }
-});
-
-if (!targetScene) {
-  targetScene = window.scene;
-}
-
-if (playerOldMesh) {
-  playerOldMesh.visible = false;
-}
-
-const knightGroup = new THREE.Group();
-knightGroup.name = "FuturisticKnightPlayer";
-knightGroup.scale.set(1.0, 1.0, 1.0);
-knightGroup.position.set(0, 0.0, 0);
-knightGroup.rotation.y = 0.0;
-
-const matArmor = new THREE.MeshStandardMaterial({
-  color: 0x0284c7,
-  metalness: 0.85,
-  roughness: 0.2
-});
-
-const matArmorAccent = new THREE.MeshStandardMaterial({
-  color: 0x0f172a,
-  metalness: 0.9,
-  roughness: 0.3
-});
-
-const matVisor = new THREE.MeshStandardMaterial({
-  color: 0x38bdf8,
-  emissive: 0x0284c7,
-  emissiveIntensity: 2.0,
-  metalness: 0.5,
-  roughness: 0.1
-});
-
-const matGoldTrim = new THREE.MeshStandardMaterial({
-  color: 0xf59e0b,
-  metalness: 0.9,
-  roughness: 0.2
-});
-
-const matEnergyBlade = new THREE.MeshStandardMaterial({
-  color: 0x38bdf8,
-  emissive: 0x0284c7,
-  emissiveIntensity: 3.0,
-  transparent: true,
-  opacity: 0.9
-});
-
-const torsoGeo = new THREE.BoxGeometry(0.6, 0.7, 0.35);
-const torso = new THREE.Mesh(torsoGeo, matArmor);
-torso.position.y = 1.05;
-torso.castShadow = true;
-knightGroup.add(torso);
-
-const chestGeo = new THREE.BoxGeometry(0.45, 0.45, 0.4);
-const chestPlate = new THREE.Mesh(chestGeo, matArmorAccent);
-chestPlate.position.set(0, 1.1, 0.05);
-knightGroup.add(chestPlate);
-
-const coreGeo = new THREE.CylinderGeometry(0.08, 0.08, 0.05, 16);
-const core = new THREE.Mesh(coreGeo, matVisor);
-core.rotation.x = Math.PI / 2;
-core.position.set(0, 1.1, 0.23);
-knightGroup.add(core);
-
-const headGeo = new THREE.BoxGeometry(0.35, 0.35, 0.35);
-const head = new THREE.Mesh(headGeo, matArmor);
-head.position.y = 1.55;
-head.castShadow = true;
-knightGroup.add(head);
-
-const visorGeo = new THREE.BoxGeometry(0.3, 0.1, 0.08);
-const visor = new THREE.Mesh(visorGeo, matVisor);
-visor.position.set(0, 1.55, 0.18);
-knightGroup.add(visor);
-
-const crestGeo = new THREE.BoxGeometry(0.06, 0.18, 0.25);
-const crest = new THREE.Mesh(crestGeo, matGoldTrim);
-crest.position.set(0, 1.78, 0);
-knightGroup.add(crest);
-
-const shoulderGeo = new THREE.SphereGeometry(0.18, 16, 16);
-const lShoulder = new THREE.Mesh(shoulderGeo, matGoldTrim);
-lShoulder.position.set(-0.4, 1.35, 0);
-const rShoulder = new THREE.Mesh(shoulderGeo, matGoldTrim);
-rShoulder.position.set(0.4, 1.35, 0);
-knightGroup.add(lShoulder);
-knightGroup.add(rShoulder);
-
-const upperArmGeo = new THREE.CylinderGeometry(0.1, 0.08, 0.4, 8);
-const lArm = new THREE.Group();
-const lUpper = new THREE.Mesh(upperArmGeo, matArmor);
-lUpper.position.y = -0.2;
-lArm.add(lUpper);
-lArm.position.set(-0.45, 1.25, 0);
-knightGroup.add(lArm);
-
-const rArm = new THREE.Group();
-const rUpper = new THREE.Mesh(upperArmGeo, matArmor);
-rUpper.position.y = -0.2;
-rArm.add(rUpper);
-rArm.position.set(0.45, 1.25, 0);
-knightGroup.add(rArm);
-
-const swordGroup = new THREE.Group();
-const hiltGeo = new THREE.BoxGeometry(0.08, 0.3, 0.08);
-const hilt = new THREE.Mesh(hiltGeo, matArmorAccent);
-hilt.position.y = -0.15;
-swordGroup.add(hilt);
-
-const bladeGeo = new THREE.BoxGeometry(0.12, 1.1, 0.03);
-const blade = new THREE.Mesh(bladeGeo, matEnergyBlade);
-blade.position.y = 0.45;
-swordGroup.add(blade);
-
-swordGroup.position.set(0.15, -0.4, 0.1);
-swordGroup.rotation.z = -0.1;
-rArm.add(swordGroup);
-
-const legGeo = new THREE.CylinderGeometry(0.12, 0.1, 0.55, 8);
-const lLeg = new THREE.Group();
-const lThigh = new THREE.Mesh(legGeo, matArmor);
-lThigh.position.y = -0.275;
-lLeg.add(lThigh);
-lLeg.position.set(-0.18, 0.65,
 </script>
-</body>
-</html>
+</script>
+</body></html>
