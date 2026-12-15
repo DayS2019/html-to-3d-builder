@@ -10,7 +10,51 @@ permissions:
   contents: write
 
 jobs:
-  build-all:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build Windows Desktop EXE
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path win_app/www | Out-Null
+          Copy-Item output/upgraded_game.html win_app/www/index.html
+          Set-Location win_app
+          @'
+          const { app, BrowserWindow } = require('electron');
+          app.whenReady().then(() => {
+            const win = new BrowserWindow({
+              width: 1280,
+              height: 720,
+              autoHideMenuBar: true,
+              webPreferences: { nodeIntegration: false, contextIsolation: true }
+            });
+            win.loadFile('www/index.html');
+          });
+          app.on('window-all-closed', () => app.quit());
+          '@ | Set-Content -Encoding UTF8 main.js
+          @'
+          {
+            "name": "zapsclap-3d-game",
+            "version": "1.0.0",
+            "main": "main.js"
+          }
+          '@ | Set-Content -Encoding UTF8 package.json
+          npm install electron electron-packager --save-dev
+          npx electron-packager . ZapSclapGame --platform=win32 --arch=x64 --out=dist --overwrite
+          Compress-Archive -Path dist/ZapSclapGame-win32-x64/* -DestinationPath ../Windows-Game-EXE.zip -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: win-artifact
+          path: Windows-Game-EXE.zip
+
+  build-android:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,94 +68,69 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Baca Konfigurasi Order
-        id: cfg
+      - name: Build Signed Android AAB, APK & Keystore
         run: |
+          TITLE="ZapSclap 3D Game"
+          PKG="com.zapstudio.upgraded3dgame"
           if [ -f output/order_config.json ]; then
-            TITLE=$(jq -r '.gameTitle // "ZapSclap Game"' output/order_config.json | tr -cd '[:alnum:] _-')
-            PKG=$(jq -r '.packageId // "com.zapstudio.upgraded3dgame"' output/order_config.json | tr -cd '[:alnum:]._')
-            OID=$(jq -r '.orderId // "STUDIO-BUILD"' output/order_config.json | tr -cd '[:alnum:]-_')
-          else
-            TITLE="ZapSclap Game"
-            PKG="com.zapstudio.upgraded3dgame"
-            OID="STUDIO-BUILD"
+            RAW_T=$(jq -r '.gameTitle // "ZapSclap 3D Game"' output/order_config.json | tr -cd '[:alnum:] ')
+            RAW_P=$(jq -r '.packageId // "com.zapstudio.upgraded3dgame"' output/order_config.json | tr -cd '[:alnum:].')
+            [ -n "$RAW_T" ] && TITLE="$RAW_T"
+            [ -n "$RAW_P" ] && PKG="$RAW_P"
           fi
-          [ -z "$TITLE" ] && TITLE="ZapSclap Game"
-          [ -z "$PKG" ] && PKG="com.zapstudio.upgraded3dgame"
-          echo "title=$TITLE" >> $GITHUB_OUTPUT
-          echo "pkg=$PKG" >> $GITHUB_OUTPUT
-          echo "oid=$OID" >> $GITHUB_OUTPUT
-
-      - name: Build Windows Portable EXE
-        run: |
-          mkdir -p win_app/www
-          cp output/upgraded_game.html win_app/www/index.html
-          cat << 'EOF' > win_app/main.js
-          const { app, BrowserWindow } = require('electron');
-          app.whenReady().then(() => {
-            const win = new BrowserWindow({ width: 1280, height: 720, autoHideMenuBar: true });
-            win.loadFile('www/index.html');
-          });
-          EOF
-          cat << 'EOF' > win_app/package.json
-          {
-            "name": "zapsclap-game",
-            "version": "1.0.0",
-            "main": "main.js",
-            "build": {
-              "appId": "com.zapstudio.upgraded3dgame",
-              "productName": "ZapSclap-Game",
-              "win": { "target": "portable" }
-            }
-          }
-          EOF
-          cd win_app
-          npm install electron@28.3.3 electron-builder@24.13.3 --save-dev
-          npx electron-builder --win portable
-
-      - name: Build Signed Android AAB & APK + Keystore
-        run: |
-          mkdir -p android_app/www
-          cp output/upgraded_game.html android_app/www/index.html
-          cd android_app
+          mkdir -p android_app/www && cd android_app
+          cp ../output/upgraded_game.html www/index.html
           npm init -y
-          npm install @capacitor/core@6.1.2 @capacitor/cli@6.1.2 @capacitor/android@6.1.2
-          npx cap init "${{ steps.cfg.outputs.title }}" "${{ steps.cfg.outputs.pkg }}" --web-dir=www
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npx cap init "$TITLE" "$PKG" --web-dir=www
           npx cap add android
           npx cap sync android
           keytool -genkey -v -keystore upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload -storepass ZapStudio2026 -keypass ZapStudio2026 -dname "CN=ZapSclap Studio, O=ZapSclap, C=ID"
           cd android
           chmod +x gradlew
           ./gradlew bundleRelease assembleRelease -Pandroid.injected.signing.store.file=../upload-keystore.jks -Pandroid.injected.signing.store.password=ZapStudio2026 -Pandroid.injected.signing.key.alias=upload -Pandroid.injected.signing.key.password=ZapStudio2026
-
-      - name: Gabungkan Semua ke FULL_STORE_PACKAGE.zip
-        if: always()
-        run: |
-          mkdir -p bundle
-          cp win_app/dist/*.exe bundle/ 2>/dev/null || true
-          cp android_app/android/app/build/outputs/bundle/release/*.aab bundle/app-release.aab 2>/dev/null || true
-          cp android_app/android/app/build/outputs/apk/release/*.apk bundle/app-release.apk 2>/dev/null || true
-          cp android_app/upload-keystore.jks bundle/ 2>/dev/null || true
-          cp output/upgraded_game.html bundle/ 2>/dev/null || true
-          cp output/store_metadata.txt bundle/ 2>/dev/null || true
-          if [ -d output/screenshots ]; then
-            zip -r bundle/store_screenshots.zip output/screenshots/ 2>/dev/null || true
-          fi
-          cat << EOF > bundle/KEYSTORE_INFO.txt
-          Order ID: ${{ steps.cfg.outputs.oid }}
-          Game Title: ${{ steps.cfg.outputs.title }}
-          Package ID: ${{ steps.cfg.outputs.pkg }}
+          cd ../..
+          mkdir -p android_out
+          cp android_app/android/app/build/outputs/bundle/release/*.aab android_out/app-release.aab
+          cp android_app/android/app/build/outputs/apk/release/*.apk android_out/app-release.apk
+          cp android_app/upload-keystore.jks android_out/upload-keystore.jks
+          cat << EOF > android_out/KEYSTORE_INFO.txt
+          Game Title: $TITLE
+          Package ID: $PKG
           Keystore File: upload-keystore.jks
           Key Alias: upload
-          Store & Key Password: ZapStudio2026
+          Store Password: ZapStudio2026
+          Key Password: ZapStudio2026
           EOF
-          cd bundle && zip -r ../FULL_STORE_PACKAGE.zip .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-artifact
+          path: android_out/
+
+  package-and-release:
+    needs: [build-windows, build-android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: downloaded_artifacts
+
+      - name: Gabungkan Semua ke FULL_STORE_PACKAGE.zip
+        run: |
+          mkdir -p final_bundle
+          cp downloaded_artifacts/win-artifact/Windows-Game-EXE.zip final_bundle/
+          cp downloaded_artifacts/android-artifact/* final_bundle/
+          cp output/upgraded_game.html final_bundle/
+          [ -f output/store_metadata.txt ] && cp output/store_metadata.txt final_bundle/
+          cd final_bundle && zip -r ../FULL_STORE_PACKAGE.zip .
 
       - name: Terbitkan ke GitHub Releases
-        if: always()
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          name: "Build #${{ github.run_number }} (${{ steps.cfg.outputs.title }})"
+          name: "Build #${{ github.run_number }} (EXE + AAB + APK + Keystore)"
           make_latest: true
           files: FULL_STORE_PACKAGE.zip
