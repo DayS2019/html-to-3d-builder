@@ -81,7 +81,7 @@ jobs:
       - name: Buat FULL_STORE_PACKAGE.zip
         run: |
           mkdir -p bundle/Windows-Game
-          if [ -f artifacts/windows-exe/Windows-Game-EXE.zip ]; then unzip -q artifacts/windows-exe/Windows-Game-EXE.zip -d bundle/Windows-Game; fi
+          if [ -f artifacts/windows-exe/Windows-Game-EXE.zip ]; then python3 -m zipfile -e artifacts/windows-exe/Windows-Game-EXE.zip bundle/Windows-Game; fi
           cp artifacts/android-aab/*.aab bundle/app-release.aab || true
           cp artifacts/android-aab/*.apk bundle/app-release.apk || true
           cp artifacts/android-aab/upload-keystore.jks bundle/ || true
