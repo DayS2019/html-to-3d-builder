@@ -1,53 +1,35 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<style>
-html, body { margin: 0 !important; padding: 0 !important; width: 100% !important; min-height: 100vh !important; overflow-x: hidden !important; overflow-y: auto !important; background: #050811; }
-ins, .adsbygoogle, [id*='ad-'], [class*='advertisement'], a[href^='http'] { display: none !important; }
-canvas { max-width: 100% !important; height: auto !important; }
-</style>
+<style id='zs-resp-style'>html, body { margin: 0 !important; padding: 0 !important; width: 100% !important; min-height: 100vh !important; overflow-y: auto !important; overflow-x: hidden !important; background: #050811; } canvas { max-width: 100% !important; height: auto !important; } ins, .adsbygoogle, [id*='ad-'], [class*='advertisement'], a[href^='http'] { display: none !important; }</style>
 <script>
 (function() {
-  function cleanWebLinks() {
-    var list = document.querySelectorAll('a, span, button');
-    for (var i = 0; i < list.length; i++) {
-      var el = list[i];
+  function cleanSurgical() {
+    var nodes = document.querySelectorAll('a, span, button, div, p, footer');
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.querySelector('canvas')) continue;
+      var btns = el.querySelectorAll('button');
+      if (btns.length > 1) continue;
       var txt = (el.textContent || '').trim().toUpperCase();
-      if (txt === 'ABOUT' || txt === 'CONTACT' || txt === 'PRIVACY POLICY' || txt === 'TERMS OF SERVICE' || txt === 'ADVERTISEMENT' || txt === 'PORTAL' || txt === 'SPONSOR (+150 AD)' || txt.indexOf('ALL RIGHTS RESERVED') !== -1) {
+      var isExactFooterLink = (txt === 'ABOUT' || txt === 'CONTACT' || txt === 'PRIVACY POLICY' || txt === 'TERMS OF SERVICE' || txt === 'ADVERTISEMENT' || txt === 'PORTAL');
+      var isSponsorBtn = (el.tagName === 'BUTTON' && (txt.indexOf('SPONSOR') !== -1 || txt.indexOf('+150 AD') !== -1));
+      var isCopyrightLine = (el.children.length === 0 && txt.indexOf('ALL RIGHTS RESERVED') !== -1);
+      if (isExactFooterLink || isSponsorBtn || isCopyrightLine) {
+        el.style.setProperty('display', 'none', 'important');
         el.remove();
       }
     }
   }
-  function fitViewport() {
-    cleanWebLinks();
-    var body = document.body;
-    if (!body) return;
-    body.style.transform = '';
-    body.style.width = '100%';
-    body.style.height = 'auto';
-    var vh = window.innerHeight;
-    var sh = body.scrollHeight;
-    if (sh > vh && vh > 200) {
-      var ratio = vh / sh;
-      if (ratio >= 0.72) {
-        body.style.transformOrigin = 'top center';
-        body.style.transform = 'scale(' + ratio.toFixed(3) + ')';
-        body.style.overflow = 'hidden';
-      } else {
-        body.style.overflowY = 'auto';
-      }
-    }
-  }
-  window.addEventListener('load', function() { setTimeout(fitViewport, 250); setTimeout(fitViewport, 1200); });
-  window.addEventListener('resize', fitViewport);
-  setInterval(cleanWebLinks, 1500);
+  window.addEventListener('load', function() { cleanSurgical(); setTimeout(cleanSurgical, 500); setTimeout(cleanSurgical, 1500); });
+  setInterval(cleanSurgical, 1200);
 })();
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="author" content="ZapSclap Studio" />
-  <meta name="description" content="Bastion Pulse TD - ZapSclap Studio. Pertahankan benteng 3D dari gelombang musuh dengan menara Pulse, Frost, Upgrade, dan skill khusus selama 500 stage." />
-  <title>Bastion Pulse TD - ZapSclap Studio</title>
+  <meta name="description" content="Dawn Lane Duel - ZapSclap Studio. Dorong jalur fajar 3D bersama minion, kalahkan hero lawan, dan hancurkan turret musuh selama 500 stage." />
+  <title>Dawn Lane Duel - ZapSclap Studio</title>
 
   <script async
     data-ad-client="ca-pub-9040296564966124"
@@ -75,8 +57,8 @@ canvas { max-width: 100% !important; height: auto !important; }
       padding: 0;
       width: 100%;
       min-height: 100vh;
-      background-color: #080d1a;
-      color: #f0f9ff;
+      background-color: #091311;
+      color: #f0fdf4;
       font-family: 'Inter', sans-serif;
       overflow-x: hidden;
     }
@@ -86,14 +68,14 @@ canvas { max-width: 100% !important; height: auto !important; }
     }
 
     .royal-frame {
-      background: linear-gradient(145deg, rgba(16, 25, 56, 0.96), rgba(8, 13, 28, 0.98));
+      background: linear-gradient(145deg, rgba(16, 36, 32, 0.96), rgba(8, 18, 17, 0.98));
       border: 2px solid transparent;
-      border-image: linear-gradient(135deg, #fde68a, #f59e0b, #0284c7, #fbbf24) 1;
+      border-image: linear-gradient(135deg, #fde68a, #f59e0b, #10b981, #fbbf24) 1;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85), inset 0 0 14px rgba(251, 191, 36, 0.2);
     }
 
     .royal-pill {
-      background: linear-gradient(180deg, rgba(24, 34, 72, 0.92) 0%, rgba(10, 15, 36, 0.96) 100%);
+      background: linear-gradient(180deg, rgba(20, 48, 42, 0.92) 0%, rgba(8, 22, 19, 0.96) 100%);
       border: 1px solid rgba(251, 191, 36, 0.52);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(254, 243, 199, 0.2);
     }
@@ -116,62 +98,53 @@ canvas { max-width: 100% !important; height: auto !important; }
       box-shadow: 0 2px 0 #78350f;
     }
 
-    .btn-gold:disabled, .btn-gold.active-tool {
-      outline: 2px solid #fef08a;
-    }
-
     .btn-gold:disabled {
       opacity: 0.55;
       cursor: not-allowed;
     }
 
-    .btn-neon {
-      background: linear-gradient(180deg, #67e8f9 0%, #0284c7 65%, #1e1b4b 100%);
-      border: 1px solid #cffafe;
-      box-shadow: 0 5px 0 #0c4a6e, 0 8px 18px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.45);
-      color: #ffffff;
-      transition: transform 0.12s ease, filter 0.12s ease;
-    }
-
-    .btn-neon:hover:not(:disabled) {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-
-    .btn-neon:active:not(:disabled) {
-      transform: translateY(3px);
-      box-shadow: 0 2px 0 #0c4a6e;
-    }
-
-    .btn-neon.active-tool {
-      outline: 2px solid #fef08a;
-      filter: brightness(1.15);
-    }
-
-    .btn-neon:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .btn-sponsor {
-      background: linear-gradient(180deg, #34d399 0%, #059669 65%, #064e3b 100%);
-      border: 1px solid #a7f3d0;
+    .btn-emerald {
+      background: linear-gradient(180deg, #6ee7b7 0%, #059669 65%, #064e3b 100%);
+      border: 1px solid #d1fae5;
       box-shadow: 0 5px 0 #022c22, 0 8px 18px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.45);
       color: #ffffff;
       transition: transform 0.12s ease, filter 0.12s ease;
     }
 
-    .btn-sponsor:hover:not(:disabled) {
+    .btn-emerald:hover:not(:disabled) {
       filter: brightness(1.08);
       transform: translateY(-1px);
     }
 
-    .btn-sponsor:active:not(:disabled) {
+    .btn-emerald:active:not(:disabled) {
       transform: translateY(3px);
       box-shadow: 0 2px 0 #022c22;
     }
 
-    .btn-sponsor:disabled {
+    .btn-emerald:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-violet {
+      background: linear-gradient(180deg, #d8b4fe 0%, #9333ea 65%, #4c1d95 100%);
+      border: 1px solid #f3e8ff;
+      box-shadow: 0 5px 0 #2e1065, 0 8px 18px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+
+    .btn-violet:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-violet:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #2e1065;
+    }
+
+    .btn-violet:disabled {
       opacity: 0.55;
       cursor: not-allowed;
     }
@@ -184,18 +157,18 @@ canvas { max-width: 100% !important; height: auto !important; }
       touch-action: none;
     }
 
-    #bastion-canvas {
+    #duel-canvas {
       display: block;
       width: 100%;
       height: 100%;
     }
   </style>
 </head>
-<body class="flex flex-col min-h-screen bg-[#080d1a] text-sky-50">
+<body class="flex flex-col min-h-screen bg-[#091311] text-emerald-50">
 
   <!-- Iklan Statis Luar Area Bingkai Game (Dipertahankan Tanpa Diubah) -->
   <div id="external-static-ad-top" class="w-full max-w-6xl mx-auto px-3 pt-2">
-    <div class="bg-[#111836] border border-amber-500/40 rounded-xl p-2 text-center shadow-lg">
+    <div class="bg-[#112420] border border-amber-500/40 rounded-xl p-2 text-center shadow-lg">
       <div class="text-[10px] uppercase tracking-widest text-amber-300/80 mb-1">Advertisement</div>
       <ins class="adsbygoogle"
            style="display:block"
@@ -212,34 +185,34 @@ canvas { max-width: 100% !important; height: auto !important; }
     <!-- Royal HUD Atas Berbingkai Emas -->
     <header id="royal-hud" class="royal-frame rounded-xl p-2.5 sm:p-3 flex flex-col gap-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <!-- Judul Game & Badge Bastion Agung -->
+        <!-- Judul Game & Badge Puncak Fajar Agung -->
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-gradient-to-br from-amber-400 via-sky-500 to-indigo-800 border border-amber-200/80 flex items-center justify-center text-lg sm:text-xl shadow-inner">
-            🏰
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-gradient-to-br from-amber-400 via-emerald-500 to-teal-900 border border-amber-200/80 flex items-center justify-center text-lg sm:text-xl shadow-inner">
+            ⚔️
           </div>
           <div>
             <div class="flex items-center gap-2 flex-wrap">
               <h1 class="font-royal text-base sm:text-xl font-extrabold tracking-wider text-amber-200">
-                BASTION PULSE TD
+                DAWN LANE DUEL
               </h1>
-              <span id="grand-bastion-badge" class="hidden px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-amber-500/25 border border-amber-300 text-amber-200">
-                👑 Bastion Agung
+              <span id="grand-dawn-badge" class="hidden px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-amber-500/25 border border-amber-300 text-amber-200">
+                👑 Puncak Fajar Agung
               </span>
             </div>
-            <p class="text-[11px] text-sky-200/75">ZapSclap Studio • Pertahanan Menara Isometrik 3D</p>
+            <p class="text-[11px] text-emerald-200/75">ZapSclap Studio • Duel Jalur Fajar 3D</p>
           </div>
         </div>
 
-        <!-- Metrik Utama: Stage, Cuaca/Atmosfer, Koin Emas, Skor -->
+        <!-- Metrik Utama: Stage, Cuaca/Suasana, Koin Emas, Skor -->
         <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <div class="royal-pill rounded-lg px-2.5 py-1.5 flex items-center gap-1.5">
             <span class="text-[10px] uppercase tracking-wider text-amber-300/80">Stage</span>
             <span id="hud-stage" class="font-bold text-xs sm:text-sm text-amber-100">1/500</span>
           </div>
 
-          <div class="royal-pill rounded-lg px-2.5 py-1.5 flex items-center gap-1.5" title="Atmosfer Benteng">
-            <span id="hud-weather-icon">🛡️</span>
-            <span id="hud-weather-text" class="text-[11px] sm:text-xs font-medium text-sky-100">Fajar Benteng</span>
+          <div class="royal-pill rounded-lg px-2.5 py-1.5 flex items-center gap-1.5" title="Suasana Fajar">
+            <span id="hud-weather-icon">🌅</span>
+            <span id="hud-weather-text" class="text-[11px] sm:text-xs font-medium text-emerald-100">Fajar Emas</span>
           </div>
 
           <div class="royal-pill rounded-lg px-2.5 py-1.5 flex items-center gap-1.5">
@@ -341,54 +314,54 @@ canvas { max-width: 100% !important; height: auto !important; }
         </div>
       </div>
 
-      <!-- Progress Bar Gelombang & Pertahanan Stage -->
+      <!-- Progress Bar Kerusakan Turret Musuh -->
       <div class="flex flex-col gap-1">
         <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-          <span id="bastion-status-text" class="text-sky-100/95 font-medium">
-            🏰 Wave 1/8 • Base ♥♥♥♥♥ • Menara: 0
+          <span id="duel-status-text" class="text-emerald-100/95 font-medium">
+            ⚔️ Hero HP: 100/100 • Turret Kanan: 100% • Kill: 0
           </span>
           <span id="progress-text" class="font-bold text-amber-300">0%</span>
         </div>
         <div class="w-full h-3 rounded-full bg-black/65 border border-amber-700/60 overflow-hidden p-0.5">
-          <div id="progress-bar-fill" class="h-full rounded-full bg-gradient-to-r from-amber-400 via-sky-400 to-emerald-400 transition-all duration-150" style="width: 0%;"></div>
+          <div id="progress-bar-fill" class="h-full rounded-full bg-gradient-to-r from-amber-400 via-emerald-400 to-cyan-400 transition-all duration-150" style="width: 0%;"></div>
         </div>
       </div>
     </header>
 
-    <!-- Area Viewport Benteng Isometrik 3D -->
+    <!-- Area Viewport Duel Jalur 3D -->
     <section class="relative royal-frame rounded-2xl overflow-hidden flex-1 min-h-[380px] sm:min-h-[450px]">
       <div id="game-canvas-wrap">
-        <canvas id="bastion-canvas"></canvas>
+        <canvas id="duel-canvas"></canvas>
       </div>
 
       <!-- Toast Notifikasi -->
       <div id="status-toast" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-20 px-4 py-2 rounded-full bg-slate-950/90 border border-amber-400/75 text-amber-100 text-xs font-semibold shadow-xl pointer-events-none">
-        Pesan Bastion Pulse TD
+        Pesan Dawn Lane Duel
       </div>
 
-      <!-- Info Tool Aktif di Pojok Kiri Atas -->
-      <div id="active-tool-hud" class="bg-slate-950/75 border border-amber-400/40 rounded-xl px-3 py-1.5 text-[11px] text-amber-100 absolute top-3 left-3 z-10 pointer-events-none">
-        🎯 Tool Aktif: PULSE (50 🪙) • Ketuk pad bercahaya untuk memasang
+      <!-- Info Status Duel di Pojok Kiri Atas -->
+      <div id="active-duel-hud" class="bg-slate-950/75 border border-amber-400/40 rounded-xl px-3 py-1.5 text-[11px] text-amber-100 absolute top-3 left-3 z-10 pointer-events-none">
+        ⚔️ WASD/Panah/Arah gerak 360° • Serang, Dash, Stun, & Upgrade Hero
       </div>
 
       <!-- Menu Utama Overlay -->
       <div id="main-menu-overlay" class="absolute inset-0 z-30 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="royal-frame rounded-2xl max-w-md w-full p-5 sm:p-6 text-center flex flex-col gap-4">
-          <div class="text-4xl">🏰⚡🛡️</div>
+          <div class="text-4xl">⚔️🌅🗼</div>
           <div>
             <p class="text-[11px] uppercase tracking-[0.25em] text-amber-300/80 font-semibold">ZapSclap Studio Presents</p>
-            <h2 class="font-royal text-2xl sm:text-3xl font-extrabold text-amber-200 mt-1">BASTION PULSE TD</h2>
-            <p class="text-xs sm:text-sm text-sky-100/85 mt-2 leading-relaxed">
-              Pasang menara Pulse & Frost di pad benteng isometrik 3D, tingkatkan level menara, dan tahan gelombang musuh sepanjang 500 stage!
+            <h2 class="font-royal text-2xl sm:text-3xl font-extrabold text-amber-200 mt-1">DAWN LANE DUEL</h2>
+            <p class="text-xs sm:text-sm text-emerald-100/85 mt-2 leading-relaxed">
+              Dorong jalur fajar 3D bersama minion, kalahkan hero lawan, tingkatkan level hero, dan hancurkan turret musuh sepanjang 500 stage!
             </p>
           </div>
 
           <div class="flex flex-col gap-2.5 mt-1">
             <button id="btn-start-new" type="button" class="btn-gold w-full py-3 rounded-xl font-royal font-bold text-sm sm:text-base tracking-wide cursor-pointer">
-              ✦ MULAI PERTAHANAN BARU
+              ✦ MULAI DUEL BARU
             </button>
 
-            <button id="btn-continue-game" type="button" class="btn-neon w-full py-3 rounded-xl font-royal font-bold text-sm sm:text-base tracking-wide cursor-pointer">
+            <button id="btn-continue-game" type="button" class="btn-emerald w-full py-3 rounded-xl font-royal font-bold text-sm sm:text-base tracking-wide cursor-pointer">
               ⟳ LANJUTKAN STAGE
             </button>
 
@@ -402,8 +375,8 @@ canvas { max-width: 100% !important; height: auto !important; }
       <!-- Pause Overlay -->
       <div id="pause-overlay" class="hidden absolute inset-0 z-30 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="royal-frame rounded-2xl max-w-sm w-full p-5 text-center flex flex-col gap-3.5">
-          <h3 class="font-royal text-xl font-bold text-amber-200">PERTAHANAN DIJEDA</h3>
-          <p class="text-xs text-sky-100/80">Menara dan pasukan musuh ditahan sementara.</p>
+          <h3 class="font-royal text-xl font-bold text-amber-200">DUEL DIJEDA</h3>
+          <p class="text-xs text-emerald-100/80">Pertarungan di jalur fajar ditahan sementara.</p>
           <button id="btn-resume-game" type="button" class="btn-gold w-full py-2.5 rounded-xl font-bold text-sm cursor-pointer">
             ▶ LANJUTKAN
           </button>
@@ -416,12 +389,12 @@ canvas { max-width: 100% !important; height: auto !important; }
       <!-- Stage Clear / Defeat Overlay -->
       <div id="stage-clear-overlay" class="hidden absolute inset-0 z-30 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="royal-frame rounded-2xl max-w-md w-full p-5 sm:p-6 text-center flex flex-col gap-3.5">
-          <div id="stage-result-emoji" class="text-3xl">🏰⚡🏆</div>
+          <div id="stage-result-emoji" class="text-3xl">⚔️🗼🏆</div>
           <h3 id="stage-clear-title" class="font-royal text-xl sm:text-2xl font-extrabold text-amber-200">
-            BASTION TERPERTAHANKAN!
+            TURRET MUSUH HANCUR!
           </h3>
-          <p id="stage-clear-desc" class="text-xs sm:text-sm text-sky-100/85">
-            Seluruh gelombang musuh berhasil ditumpas di benteng 3D!
+          <p id="stage-clear-desc" class="text-xs sm:text-sm text-emerald-100/85">
+            Jalur fajar berhasil ditaklukkan dengan gemilang!
           </p>
           <div id="clear-bonus-box" class="royal-pill rounded-xl p-3 flex justify-around text-xs">
             <div>
@@ -436,39 +409,44 @@ canvas { max-width: 100% !important; height: auto !important; }
           <button id="btn-next-stage" type="button" class="btn-gold w-full py-3 rounded-xl font-royal font-bold text-sm sm:text-base cursor-pointer">
             LANJUT KE STAGE BERIKUTNYA →
           </button>
-          <button id="btn-retry-stage" type="button" class="hidden btn-neon w-full py-3 rounded-xl font-royal font-bold text-sm sm:text-base cursor-pointer">
+          <button id="btn-retry-stage" type="button" class="hidden btn-emerald w-full py-3 rounded-xl font-royal font-bold text-sm sm:text-base cursor-pointer">
             ⟳ ULANGI STAGE INI
           </button>
         </div>
       </div>
     </section>
 
-    <!-- Bilah Bawah: Pulse, Frost, Upgrade, Skill Overdrive & Sponsor -->
+    <!-- Bilah Bawah: Arah Gerak, Serang, Dash, Stun, Upgrade Hero & Sponsor -->
     <footer id="control-dock" class="royal-frame rounded-xl p-2.5 sm:p-3 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex flex-wrap items-center gap-2 flex-1">
-        <button id="toolPulse" type="button" class="btn-neon active-tool px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
-          <span>🔸</span>
-          <span>Pulse (50 🪙)</span>
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 flex-1">
+        <button data-hold="left" type="button" class="royal-pill hover:border-amber-300 px-2.5 py-2.5 rounded-xl text-xs font-bold text-amber-100 cursor-pointer">◀</button>
+        <button data-hold="up" type="button" class="royal-pill hover:border-amber-300 px-2.5 py-2.5 rounded-xl text-xs font-bold text-amber-100 cursor-pointer">▲</button>
+        <button data-hold="down" type="button" class="royal-pill hover:border-amber-300 px-2.5 py-2.5 rounded-xl text-xs font-bold text-amber-100 cursor-pointer">▼</button>
+        <button data-hold="right" type="button" class="royal-pill hover:border-amber-300 px-2.5 py-2.5 rounded-xl text-xs font-bold text-amber-100 cursor-pointer">▶</button>
+
+        <button id="btn-skill-atk" data-hold="atk" type="button" class="btn-gold px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1 cursor-pointer">
+          <span>⚔️</span>
+          <span>Serang</span>
         </button>
 
-        <button id="toolFrost" type="button" class="btn-neon px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
-          <span>❄️</span>
-          <span>Frost (65 🪙)</span>
+        <button id="btn-skill-dash" data-hold="dash" type="button" class="btn-emerald px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1 cursor-pointer">
+          <span>💨</span>
+          <span id="dash-cooldown-label">Dash</span>
         </button>
 
-        <button id="toolUp" type="button" class="btn-neon px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+        <button id="btn-skill-stun" data-hold="nova" type="button" class="btn-violet px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1 cursor-pointer">
+          <span>✨</span>
+          <span id="stun-cooldown-label">Stun</span>
+        </button>
+
+        <button id="btn-upgrade-hero" type="button" class="royal-pill hover:border-amber-300 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-amber-200 flex items-center gap-1 cursor-pointer">
           <span>⬆️</span>
-          <span>Upgrade (60 🪙)</span>
-        </button>
-
-        <button id="btn-overdrive-skill" type="button" class="btn-gold px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
-          <span>⚡</span>
-          <span id="overdrive-skill-label">Pulsa Benteng</span>
+          <span id="upgrade-hero-label">Upgrade (60 🪙)</span>
         </button>
       </div>
 
       <div class="flex items-center gap-2">
-        <button id="btn-sponsor-reward" type="button" class="btn-sponsor px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 cursor-pointer">
+        <button id="btn-sponsor-reward" type="button" class="btn-emerald px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 cursor-pointer">
           <span>🪙</span>
           <span>Sponsor (+150 🪙 AD)</span>
         </button>
@@ -476,7 +454,7 @@ canvas { max-width: 100% !important; height: auto !important; }
     </footer>
 
     <!-- Footer Studio & Tautan Legal -->
-    <div class="w-full py-2 px-3 flex flex-wrap items-center justify-between gap-2 text-xs text-sky-200/75 border-t border-amber-700/30">
+    <div class="w-full py-2 px-3 flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-200/75 border-t border-amber-700/30">
       <div>© 2027 ZapSclap Studio. All Rights Reserved.</div>
       <div class="flex flex-wrap items-center gap-3">
         <button type="button" data-legal-modal="about" class="hover:text-amber-300 underline cursor-pointer">About</button>
@@ -489,7 +467,7 @@ canvas { max-width: 100% !important; height: auto !important; }
 
   <!-- Iklan Statis Luar Area Bingkai Game (Dipertahankan Tanpa Diubah) -->
   <div id="external-static-ad-bottom" class="w-full max-w-6xl mx-auto px-3 pb-4">
-    <div class="bg-[#111836] border border-amber-500/40 rounded-xl p-2 text-center shadow-lg">
+    <div class="bg-[#112420] border border-amber-500/40 rounded-xl p-2 text-center shadow-lg">
       <div class="text-[10px] uppercase tracking-widest text-amber-300/80 mb-1">Advertisement</div>
       <ins class="adsbygoogle"
            style="display:block"
@@ -510,7 +488,7 @@ canvas { max-width: 100% !important; height: auto !important; }
       <div class="text-4xl">🎬</div>
       <div>
         <h3 class="font-royal text-xl font-extrabold text-amber-200">Klaim +150 Koin Emas</h3>
-        <p class="text-xs sm:text-sm text-sky-100/85 mt-2 leading-relaxed">
+        <p class="text-xs sm:text-sm text-emerald-100/85 mt-2 leading-relaxed">
           Tonton video iklan sponsor hingga selesai untuk memperoleh <span class="text-amber-300 font-bold">+150 koin</span>. Jika iklan ditutup lebih awal atau belum tersedia, koin tidak bertambah.
         </p>
       </div>
@@ -518,7 +496,7 @@ canvas { max-width: 100% !important; height: auto !important; }
       <div id="reward-feedback" class="hidden text-xs font-semibold px-3 py-2 rounded-lg bg-slate-900/90 border border-amber-400/45 text-amber-200">
       </div>
 
-      <button id="btn-trigger-reward-ad" type="button" class="btn-sponsor w-full py-3 rounded-xl font-bold text-sm cursor-pointer">
+      <button id="btn-trigger-reward-ad" type="button" class="btn-emerald w-full py-3 rounded-xl font-bold text-sm cursor-pointer">
         ▶ Tonton Iklan Sponsor (+150 🪙)
       </button>
     </div>
@@ -530,11 +508,11 @@ canvas { max-width: 100% !important; height: auto !important; }
       <button id="btn-close-howto" type="button" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center cursor-pointer">
         ✕
       </button>
-      <h3 class="font-royal text-xl font-bold text-amber-200">Cara Bermain Bastion Pulse TD</h3>
-      <ul class="text-xs sm:text-sm text-sky-100/90 space-y-2 list-disc pl-5">
-        <li>Pilih tool <strong>Pulse (50 🪙)</strong> atau <strong>Frost (65 🪙)</strong> di bilah bawah, lalu ketuk pad bercahaya di benteng 3D untuk memasang menara.</li>
-        <li>Pilih <strong>Upgrade (60 🪙)</strong> dan ketuk menara yang sudah terpasang untuk menaikkan level hingga Lv.3.</li>
-        <li>Gunakan <strong>Pulsa Benteng</strong> saat cooldown siap untuk memberi damage kejut & memperlambat seluruh musuh di jalur.</li>
+      <h3 class="font-royal text-xl font-bold text-amber-200">Cara Bermain Dawn Lane Duel</h3>
+      <ul class="text-xs sm:text-sm text-emerald-100/90 space-y-2 list-disc pl-5">
+        <li>Gerakkan hero 360° dengan <strong>WASD / Panah</strong> atau tombol arah, lalu tekan <strong>Serang (Spasi/J)</strong> untuk menebas minion, hero lawan, dan turret kanan.</li>
+        <li>Gunakan <strong>Dash (Shift/K)</strong> untuk melesat dan <strong>Stun (E/L)</strong> untuk memberi damage serta efek stun area.</li>
+        <li>Tekan <strong>Upgrade</strong> untuk memperkuat serangan & HP maksimal hero menggunakan koin emas.</li>
       </ul>
       <button id="btn-ok-howto" type="button" class="btn-gold w-full py-2.5 rounded-xl font-bold text-sm cursor-pointer mt-1">
         Mengerti
@@ -549,7 +527,7 @@ canvas { max-width: 100% !important; height: auto !important; }
         ✕
       </button>
       <h3 id="legal-modal-title" class="font-royal text-xl font-bold text-amber-200">Informasi</h3>
-      <div id="legal-modal-body" class="text-xs sm:text-sm text-sky-100/85 space-y-2.5 leading-relaxed max-h-[65vh] overflow-y-auto pr-1">
+      <div id="legal-modal-body" class="text-xs sm:text-sm text-emerald-100/85 space-y-2.5 leading-relaxed max-h-[65vh] overflow-y-auto pr-1">
       </div>
     </div>
   </div>
@@ -571,51 +549,39 @@ canvas { max-width: 100% !important; height: auto !important; }
         } catch (e) {}
       }
 
-      const STORAGE_KEY = "bastionpulsetd_zapsclap";
+      const STORAGE_KEY = "dawnlaneduel_zapsclap";
       const TOTAL_STAGES = 500;
-      const MAX_WAVES = 8;
       const ANTI_CLICK_MS = 1500;
-      const OVERDRIVE_COOLDOWN_MS = 10000;
+      const LANE_HALF_X = 13.5;
+      const LANE_HALF_Z = 4.2;
 
-      // Jalur musuh dan pad menara dalam koordinat dunia 3D (X, Z)
-      const PATH_3D = [
-        { x: -11.5, z: -5.5 },
-        { x: -5.2, z: -5.5 },
-        { x: -5.2, z: 4.8 },
-        { x: 2.2, z: 4.8 },
-        { x: 2.2, z: -4.2 },
-        { x: 11.2, z: -4.2 }
+      const DAWN_ATMOSPHERES = [
+        { name: "Fajar Emas", icon: "🌅", sky: 0x1e293b, fog: 0x4c2a3a, ground: 0x18382b, lane: 0x57534e },
+        { name: "Embunan Pagi", icon: "🌿", sky: 0x132a28, fog: 0x244e48, ground: 0x164234, lane: 0x4b5563 },
+        { name: "Mentari Senja", icon: "🌇", sky: 0x2e1a29, fog: 0x6b2d44, ground: 0x24332a, lane: 0x5c4b44 },
+        { name: "Kabut Rimba", icon: "🍃", sky: 0x0f261f, fog: 0x1d4739, ground: 0x143b2c, lane: 0x475569 },
+        { name: "Cahaya Fajar", icon: "✨", sky: 0x1f243d, fog: 0x3f4773, ground: 0x1b3b32, lane: 0x52525b },
+        { name: "Takhta Fajar", icon: "👑", sky: 0x2b2115, fog: 0x594226, ground: 0x263624, lane: 0x665842 }
       ];
 
-      const PADS_3D = [
-        { x: -8.2, z: -2.2 },
-        { x: -2.2, z: -2.4 },
-        { x: -2.2, z: 1.6 },
-        { x: 0.4, z: 1.6 },
-        { x: 5.2, z: -0.8 },
-        { x: 5.2, z: 3.2 },
-        { x: 8.6, z: -0.8 }
-      ];
-
-      const BASTION_ATMOSPHERES = [
-        { name: "Fajar Benteng", icon: "🌅", sky: 0x162447, fog: 0x1f4068, ground: 0x1b3342, path: 0x3b4d63 },
-        { name: "Malam Kristal", icon: "💎", sky: 0x0b132b, fog: 0x1c2541, ground: 0x162b38, path: 0x334e68 },
-        { name: "Bara Senja", icon: "🔥", sky: 0x2a1428, fog: 0x4a1c36, ground: 0x292438, path: 0x5c374c },
-        { name: "Kabut Zamrud", icon: "🌿", sky: 0x0d2624, fog: 0x18423e, ground: 0x153632, path: 0x2c5e56 },
-        { name: "Badai Astral", icon: "⚡", sky: 0x151033, fog: 0x281e5c, ground: 0x1c1938, path: 0x3f376e },
-        { name: "Emas Kerajaan", icon: "👑", sky: 0x261c12, fog: 0x47331d, ground: 0x2e261b, path: 0x665133 }
-      ];
+      const inp = { left: false, right: false, up: false, down: false, atk: false, dash: false, nova: false };
+      const keyMap = {
+        ArrowLeft: "left", KeyA: "left",
+        ArrowRight: "right", KeyD: "right",
+        ArrowUp: "up", KeyW: "up",
+        ArrowDown: "down", KeyS: "down",
+        Space: "atk", KeyJ: "atk",
+        ShiftLeft: "dash", ShiftRight: "dash", KeyK: "dash",
+        KeyE: "nova", KeyL: "nova"
+      };
 
       const state = {
         stage: 1,
         coins: 120,
         score: 0,
-        tool: "pulse",
-        wave: 1,
-        lives: 5,
-        toSpawn: 0,
-        spawnT: 0,
-        waveGap: 0,
+        kills: 0,
+        heroBonusLv: 0,
+        waveT: 0.5,
         inMenu: true,
         isPaused: false,
         stageEnded: false,
@@ -623,10 +589,12 @@ canvas { max-width: 100% !important; height: auto !important; }
         isAdPaused: false,
         muted: false,
         themeIndex: 0,
-        overdriveCooldownEnd: 0,
-        towers: [],
-        creeps: [],
-        shots: []
+        p: null,
+        e: null,
+        tA: null,
+        tB: null,
+        units: [],
+        fx: []
       };
 
       // Audio 8-bit mandiri (Web Audio API)
@@ -659,25 +627,26 @@ canvas { max-width: 100% !important; height: auto !important; }
             osc.stop(now + duration + 0.01);
           } catch (e) {}
         },
-        buildTower(isFrost) {
-          this.playTone(isFrost ? 640 : 520, 0.07, "triangle", 0.05, 0);
-          this.playTone(isFrost ? 880 : 720, 0.08, "square", 0.035, 0.05);
+        slash() {
+          this.playTone(360, 0.055, "square", 0.035, 0);
         },
-        upgradeTower() {
-          [587.33, 783.99, 1046.5].forEach((f, i) => {
+        dash() {
+          this.playTone(620, 0.07, "triangle", 0.05, 0);
+        },
+        stun() {
+          [260, 390, 520].forEach((f, i) => {
+            this.playTone(f, 0.09, "sawtooth", 0.045, i * 0.045);
+          });
+        },
+        upgrade() {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
             this.playTone(f, 0.07, "triangle", 0.05, i * 0.045);
           });
         },
-        shoot(isFrost) {
-          this.playTone(isFrost ? 740 : 480, 0.035, isFrost ? "sine" : "square", 0.025, 0);
-        },
-        overdrive() {
-          [440, 659.25, 880, 1174.66].forEach((f, i) => {
-            this.playTone(f, 0.09, "sawtooth", 0.045, i * 0.05);
+        kill() {
+          [740, 987.77].forEach((f, i) => {
+            this.playTone(f, 0.08, "triangle", 0.055, i * 0.05);
           });
-        },
-        leakLife() {
-          this.playTone(175, 0.14, "sawtooth", 0.06, 0);
         },
         stageClear() {
           [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
@@ -721,14 +690,14 @@ canvas { max-width: 100% !important; height: auto !important; }
             stage: state.stage,
             coins: state.coins,
             score: state.score,
+            heroBonusLv: state.heroBonusLv,
             muted: state.muted,
             themeIndex: state.themeIndex,
-            overdriveCooldownEnd: state.overdriveCooldownEnd,
             updatedAt: Date.now()
           };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
           if (showFeedback) {
-            showToast("💾 Progres benteng disimpan!");
+            showToast("💾 Progres duel disimpan!");
           }
         } catch (e) {
           if (showFeedback) {
@@ -747,73 +716,125 @@ canvas { max-width: 100% !important; height: auto !important; }
         }
       }
 
-      function isGrandBastionStage(stageNum) {
+      function isGrandDawnStage(stageNum) {
         return stageNum % 10 === 0;
       }
 
-      function selectTool(newTool) {
-        state.tool = newTool;
-        document.getElementById("toolPulse")?.classList.toggle("active-tool", newTool === "pulse");
-        document.getElementById("toolFrost")?.classList.toggle("active-tool", newTool === "frost");
-        document.getElementById("toolUp")?.classList.toggle("active-tool", newTool === "up");
+      // Visualisasi Grafis 3D Penuh (Three.js)
+      let scene, camera, renderer, groundMesh, laneMesh;
 
-        const infoEl = document.getElementById("active-tool-hud");
-        if (infoEl) {
-          if (newTool === "pulse") {
-            infoEl.textContent = "🎯 Tool Aktif: PULSE (50 🪙) • Tembakan cepat • Ketuk pad bercahaya";
-          } else if (newTool === "frost") {
-            infoEl.textContent = "❄️ Tool Aktif: FROST (65 🪙) • Perlambat musuh • Ketuk pad bercahaya";
-          } else {
-            infoEl.textContent = "⬆️ Tool Aktif: UPGRADE (60 🪙) • Ketuk menara terpasang untuk naik level";
-          }
-        }
+      function createHeroMesh3D(team) {
+        const group = new THREE.Group();
+        const isAlly = team === "a";
+
+        const shadow = new THREE.Mesh(
+          new THREE.CircleGeometry(0.85, 16),
+          new THREE.MeshBasicMaterial({ color: 0x050a08, transparent: true, opacity: 0.42 })
+        );
+        shadow.rotation.x = -Math.PI / 2;
+        shadow.position.y = 0.03;
+        group.add(shadow);
+
+        const body = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.45, 0.55, 1.25, 12),
+          new THREE.MeshStandardMaterial({
+            color: isAlly ? 0x2563eb : 0xdc2626,
+            roughness: 0.35,
+            metalness: 0.25
+          })
+        );
+        body.position.y = 0.65;
+        body.castShadow = true;
+        group.add(body);
+
+        const head = new THREE.Mesh(
+          new THREE.SphereGeometry(0.36, 12, 10),
+          new THREE.MeshStandardMaterial({
+            color: isAlly ? 0xfbbf24 : 0xf43f5e,
+            roughness: 0.3
+          })
+        );
+        head.position.y = 1.5;
+        head.castShadow = true;
+        group.add(head);
+
+        const blade = new THREE.Mesh(
+          new THREE.BoxGeometry(0.14, 0.14, 1.1),
+          new THREE.MeshBasicMaterial({ color: 0xfde047 })
+        );
+        blade.position.set(0, 0.9, 0.65);
+        group.add(blade);
+        group.userData.body = body;
+
+        return group;
       }
 
-      function clear3DEntities() {
-        state.towers.forEach((t) => {
-          if (t.mesh && scene) {
-            scene.remove(t.mesh);
-            t.mesh.traverse((child) => {
-              if (child.geometry) child.geometry.dispose();
-              if (child.material) {
-                if (Array.isArray(child.material)) child.material.forEach((m) => m.dispose());
-                else child.material.dispose();
-              }
-            });
-          }
-        });
-        state.creeps.forEach((c) => {
-          if (c.mesh && scene) {
-            scene.remove(c.mesh);
-            c.mesh.traverse((child) => {
-              if (child.geometry) child.geometry.dispose();
-              if (child.material) {
-                if (Array.isArray(child.material)) child.material.forEach((m) => m.dispose());
-                else child.material.dispose();
-              }
-            });
-          }
-        });
-        state.shots.forEach((s) => {
-          if (s.mesh && scene) {
-            scene.remove(s.mesh);
-            if (s.mesh.geometry) s.mesh.geometry.dispose();
-            if (s.mesh.material) s.mesh.material.dispose();
-          }
-        });
-        state.towers = [];
-        state.creeps = [];
-        state.shots = [];
-        syncPadVisuals();
+      function createTurretMesh3D(team) {
+        const group = new THREE.Group();
+        const isAlly = team === "a";
+
+        const shadow = new THREE.Mesh(
+          new THREE.CircleGeometry(1.35, 18),
+          new THREE.MeshBasicMaterial({ color: 0x050a08, transparent: true, opacity: 0.48 })
+        );
+        shadow.rotation.x = -Math.PI / 2;
+        shadow.position.y = 0.03;
+        group.add(shadow);
+
+        const tower = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.82, 1.08, 2.4, 10),
+          new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.45, roughness: 0.35 })
+        );
+        tower.position.y = 1.2;
+        tower.castShadow = true;
+        group.add(tower);
+
+        const orb = new THREE.Mesh(
+          new THREE.SphereGeometry(0.55, 14, 12),
+          new THREE.MeshBasicMaterial({ color: isAlly ? 0x38bdf8 : 0xf43f5e })
+        );
+        orb.position.y = 2.65;
+        group.add(orb);
+
+        return group;
       }
 
-      function startWave(waveNum) {
-        state.wave = waveNum;
-        const gpBonus = isGrandBastionStage(state.stage) ? 3 : 0;
-        state.toSpawn = 5 + waveNum * 2 + gpBonus;
-        state.spawnT = 0.35;
-        state.waveGap = 0;
-        updateHUD();
+      function createMinionMesh3D(team) {
+        const mesh = new THREE.Mesh(
+          new THREE.SphereGeometry(0.36, 10, 8),
+          new THREE.MeshStandardMaterial({
+            color: team === "a" ? 0x60a5fa : 0xfb7185,
+            roughness: 0.4
+          })
+        );
+        mesh.position.y = 0.38;
+        mesh.castShadow = true;
+        return mesh;
+      }
+
+      function clearDuel3DEntities() {
+        if (state.p && state.p.mesh && scene) scene.remove(state.p.mesh);
+        if (state.e && state.e.mesh && scene) scene.remove(state.e.mesh);
+        if (state.tA && state.tA.mesh && scene) scene.remove(state.tA.mesh);
+        if (state.tB && state.tB.mesh && scene) scene.remove(state.tB.mesh);
+
+        state.units.forEach((u) => {
+          if (u.mesh && scene) scene.remove(u.mesh);
+        });
+        state.fx.forEach((f) => {
+          if (f.mesh && scene) scene.remove(f.mesh);
+        });
+        state.units = [];
+        state.fx = [];
+      }
+
+      function applyDawnAtmosphere() {
+        if (!scene) return;
+        const atm = DAWN_ATMOSPHERES[state.themeIndex % DAWN_ATMOSPHERES.length];
+        scene.background = new THREE.Color(atm.sky);
+        scene.fog = new THREE.FogExp2(atm.fog, 0.016);
+        if (groundMesh && groundMesh.material) groundMesh.material.color.setHex(atm.ground);
+        if (laneMesh && laneMesh.material) laneMesh.material.color.setHex(atm.lane);
       }
 
       function setupStage(stageNum, startingCoins = null) {
@@ -821,25 +842,83 @@ canvas { max-width: 100% !important; height: auto !important; }
         state.stage = clamped;
         if (typeof startingCoins === "number") {
           state.coins = Math.max(120, startingCoins);
-        } else if (state.coins < 50) {
+        } else if (state.coins < 60) {
           state.coins += 65;
         }
-        state.lives = 5;
+        state.kills = 0;
+        state.waveT = 0.45;
         state.stageEnded = false;
         state.isWinEnd = false;
-        state.themeIndex = (clamped + Math.floor(Math.random() * BASTION_ATMOSPHERES.length)) % BASTION_ATMOSPHERES.length;
+        state.themeIndex = (clamped + Math.floor(Math.random() * DAWN_ATMOSPHERES.length)) % DAWN_ATMOSPHERES.length;
 
-        clear3DEntities();
-        applyBastionAtmosphere();
+        clearDuel3DEntities();
+        applyDawnAtmosphere();
+
+        const bonusHp = state.heroBonusLv * 14;
+        const pMesh = createHeroMesh3D("a");
+        pMesh.position.set(-8.5, 0, 0);
+        if (scene) scene.add(pMesh);
+
+        const eMesh = createHeroMesh3D("b");
+        eMesh.position.set(8.5, 0, 0);
+        if (scene) scene.add(eMesh);
+
+        const tAMesh = createTurretMesh3D("a");
+        tAMesh.position.set(-11.5, 0, 0);
+        if (scene) scene.add(tAMesh);
+
+        const tBMesh = createTurretMesh3D("b");
+        tBMesh.position.set(11.5, 0, 0);
+        if (scene) scene.add(tBMesh);
+
+        const turretHp = 320 + (clamped - 1) * 28 + (isGrandDawnStage(clamped) ? 120 : 0);
+
+        state.p = {
+          team: "a",
+          x: -8.5,
+          z: 0,
+          ang: 0,
+          hp: 100 + bonusHp,
+          maxHp: 100 + bonusHp,
+          atkCd: 0,
+          dashCd: 0,
+          novaCd: 0,
+          stun: 0,
+          swing: 0,
+          resp: 0,
+          mesh: pMesh
+        };
+
+        state.e = {
+          team: "b",
+          x: 8.5,
+          z: 0,
+          ang: Math.PI,
+          hp: 100 + (clamped - 1) * 10,
+          maxHp: 100 + (clamped - 1) * 10,
+          atkCd: 0,
+          dashCd: 0,
+          novaCd: 0,
+          stun: 0,
+          swing: 0,
+          resp: 0,
+          mesh: eMesh
+        };
+
+        state.tA = { x: -11.5, z: 0, hp: 320 + bonusHp, maxHp: 320 + bonusHp, cd: 0, mesh: tAMesh };
+        state.tB = { x: 11.5, z: 0, hp: turretHp, maxHp: turretHp, cd: 0, mesh: tBMesh };
+
         document.getElementById("stage-clear-overlay")?.classList.add("hidden");
-        startWave(1);
         updateHUD();
         saveProgress(false);
       }
 
-      function getStageProgressPercent() {
-        const waveFraction = ((state.wave - 1) + (state.creeps.length === 0 && state.toSpawn === 0 ? 1 : 0.45)) / MAX_WAVES;
-        return Math.max(0, Math.min(100, Math.round(waveFraction * 100)));
+      function getHeroLevel() {
+        return 1 + Math.floor(state.coins / 150) + state.heroBonusLv;
+      }
+
+      function getHeroAttackDamage() {
+        return 22 + (getHeroLevel() - 1) * 5;
       }
 
       function updateHUD() {
@@ -848,243 +927,174 @@ canvas { max-width: 100% !important; height: auto !important; }
         const scoreEl = document.getElementById("hud-score");
         const weatherIcon = document.getElementById("hud-weather-icon");
         const weatherText = document.getElementById("hud-weather-text");
-        const statusText = document.getElementById("bastion-status-text");
+        const statusText = document.getElementById("duel-status-text");
         const pctEl = document.getElementById("progress-text");
         const fillEl = document.getElementById("progress-bar-fill");
-        const badgeEl = document.getElementById("grand-bastion-badge");
+        const badgeEl = document.getElementById("grand-dawn-badge");
+        const upLabel = document.getElementById("upgrade-hero-label");
 
         if (stageEl) stageEl.textContent = `${state.stage}/${TOTAL_STAGES}`;
         if (coinsEl) coinsEl.textContent = String(state.coins);
         if (scoreEl) scoreEl.textContent = String(Math.floor(state.score));
 
-        const atm = BASTION_ATMOSPHERES[state.themeIndex % BASTION_ATMOSPHERES.length];
+        const atm = DAWN_ATMOSPHERES[state.themeIndex % DAWN_ATMOSPHERES.length];
         if (weatherIcon) weatherIcon.textContent = atm.icon;
         if (weatherText) weatherText.textContent = atm.name;
 
-        const hearts = "♥".repeat(Math.max(0, state.lives)) + "·".repeat(Math.max(0, 5 - state.lives));
+        const turPct = state.tB ? Math.max(0, Math.round(((state.tB.maxHp - state.tB.hp) / state.tB.maxHp) * 100)) : 0;
+        const hpInfo = state.p
+          ? (state.p.resp > 0 ? `Respawn ${Math.ceil(state.p.resp)}s` : `Hero HP ${Math.ceil(state.p.hp)}/${state.p.maxHp}`)
+          : "Hero HP 100/100";
+
         if (statusText) {
-          statusText.textContent = `🏰 Wave ${state.wave}/${MAX_WAVES} • Base ${hearts} • Menara: ${state.towers.length}`;
+          statusText.textContent = `⚔️ ${hpInfo} (Lv.${getHeroLevel()}) • Turret Kanan Rusak: ${turPct}% • Kill: ${state.kills}`;
         }
 
-        const pct = getStageProgressPercent();
-        if (pctEl) pctEl.textContent = `${pct}%`;
-        if (fillEl) fillEl.style.width = `${pct}%`;
+        if (pctEl) pctEl.textContent = `${turPct}%`;
+        if (fillEl) fillEl.style.width = `${turPct}%`;
 
         if (badgeEl) {
-          if (isGrandBastionStage(state.stage)) badgeEl.classList.remove("hidden");
+          if (isGrandDawnStage(state.stage)) badgeEl.classList.remove("hidden");
           else badgeEl.classList.add("hidden");
         }
+
+        if (upLabel) {
+          upLabel.textContent = `Upgrade (60 🪙) • Lv.${getHeroLevel()}`;
+        }
       }
 
-      function createTowerMesh3D(kind, lv) {
-        const group = new THREE.Group();
-        const isFrost = kind === "frost";
-
-        // Bayangan menara di atas benteng
-        const shadow = new THREE.Mesh(
-          new THREE.CircleGeometry(0.95, 16),
-          new THREE.MeshBasicMaterial({ color: 0x050811, transparent: true, opacity: 0.45 })
-        );
-        shadow.rotation.x = -Math.PI / 2;
-        shadow.position.y = 0.03;
-        group.add(shadow);
-
-        // Alas batu emas / kuningan
-        const base = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.62, 0.76, 0.35, 8),
-          new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.5, roughness: 0.35 })
-        );
-        base.position.y = 0.2;
-        base.castShadow = true;
-        group.add(base);
-
-        // Menara utama
-        const towerHeight = 0.9 + lv * 0.28;
-        const body = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.42, 0.54, towerHeight, 10),
-          new THREE.MeshStandardMaterial({
-            color: isFrost ? 0x38bdf8 : 0xf59e0b,
-            metalness: 0.35,
-            roughness: 0.28
-          })
-        );
-        body.position.y = 0.35 + towerHeight * 0.5;
-        body.castShadow = true;
-        group.add(body);
-
-        // Kristal inti di puncak menara
-        const core = new THREE.Mesh(
-          new THREE.OctahedronGeometry(0.28 + lv * 0.05, 0),
-          new THREE.MeshBasicMaterial({ color: isFrost ? 0xe0f2fe : 0xfef08a })
-        );
-        core.position.y = 0.65 + towerHeight;
-        group.add(core);
-        group.userData.core = core;
-
-        return group;
-      }
-
-      function createCreepMesh3D() {
-        const group = new THREE.Group();
-
-        const shadow = new THREE.Mesh(
-          new THREE.CircleGeometry(0.62, 14),
-          new THREE.MeshBasicMaterial({ color: 0x050811, transparent: true, opacity: 0.42 })
-        );
-        shadow.rotation.x = -Math.PI / 2;
-        shadow.position.y = 0.03;
-        group.add(shadow);
-
-        const body = new THREE.Mesh(
-          new THREE.SphereGeometry(0.52, 12, 10),
-          new THREE.MeshStandardMaterial({ color: 0xf43f5e, roughness: 0.35, metalness: 0.2 })
-        );
-        body.position.y = 0.55;
-        body.castShadow = true;
-        group.add(body);
-        group.userData.bodyMat = body.material;
-
-        // Indikator HP bar di atas musuh
-        const hpBg = new THREE.Mesh(
-          new THREE.PlaneGeometry(1.05, 0.14),
-          new THREE.MeshBasicMaterial({ color: 0x0f172a, side: THREE.DoubleSide })
-        );
-        hpBg.position.set(0, 1.35, 0);
-        hpBg.rotation.x = -0.45;
-        group.add(hpBg);
-
-        const hpFill = new THREE.Mesh(
-          new THREE.PlaneGeometry(0.98, 0.09),
-          new THREE.MeshBasicMaterial({ color: 0x22c55e, side: THREE.DoubleSide })
-        );
-        hpFill.position.set(0, 1.37, 0.01);
-        hpFill.rotation.x = -0.45;
-        group.add(hpFill);
-        group.userData.hpFill = hpFill;
-
-        return group;
-      }
-
-      function interactPadAtWorld(wx, wz) {
+      function handleUpgradeHero() {
         if (state.inMenu || state.isPaused || state.stageEnded || state.isAdPaused) return;
-
-        let bestIdx = -1;
-        let bestDist = 2.15;
-        PADS_3D.forEach((pad, idx) => {
-          const d = Math.hypot(pad.x - wx, pad.z - wz);
-          if (d < bestDist) {
-            bestDist = d;
-            bestIdx = idx;
-          }
-        });
-
-        if (bestIdx === -1) return;
-        const pad = PADS_3D[bestIdx];
-        const existing = state.towers.find((t) => t.padIdx === bestIdx);
-
-        if (state.tool === "up") {
-          if (!existing) {
-            showToast("Pilih pad yang sudah memiliki menara untuk upgrade.");
-            return;
-          }
-          if (existing.lv >= 3) {
-            showToast("Menara sudah mencapai level maksimal (Lv.3).");
-            return;
-          }
-          if (state.coins < 60) {
-            showToast("Koin tidak cukup untuk Upgrade (butuh 60 🪙).");
-            return;
-          }
-          state.coins -= 60;
-          existing.lv += 1;
-          if (existing.mesh && scene) scene.remove(existing.mesh);
-          existing.mesh = createTowerMesh3D(existing.kind, existing.lv);
-          existing.mesh.position.set(pad.x, 0.25, pad.z);
-          if (scene) scene.add(existing.mesh);
-          state.score += 75 * state.stage;
-          Sound8Bit.upgradeTower();
-          saveProgress(false);
-          updateHUD();
-          showToast(`⬆️ Menara naik ke Lv.${existing.lv}!`);
+        if (state.coins < 60) {
+          showToast("Koin tidak cukup untuk Upgrade Hero (butuh 60 🪙).");
           return;
         }
-
-        if (existing) {
-          showToast("Pad sudah terisi menara. Pilih Upgrade untuk meningkatkannya.");
-          return;
+        state.coins -= 60;
+        state.heroBonusLv += 1;
+        if (state.p) {
+          state.p.maxHp += 16;
+          state.p.hp = Math.min(state.p.maxHp, state.p.hp + 30);
         }
-
-        const cost = state.tool === "frost" ? 65 : 50;
-        if (state.coins < cost) {
-          showToast(`Koin tidak cukup (butuh ${cost} 🪙).`);
-          return;
-        }
-
-        state.coins -= cost;
-        const mesh = createTowerMesh3D(state.tool, 1);
-        mesh.position.set(pad.x, 0.25, pad.z);
-        if (scene) scene.add(mesh);
-
-        state.towers.push({
-          padIdx: bestIdx,
-          x: pad.x,
-          z: pad.z,
-          kind: state.tool,
-          lv: 1,
-          cd: 0,
-          mesh
-        });
-        state.score += 50 * state.stage;
-        Sound8Bit.buildTower(state.tool === "frost");
-        syncPadVisuals();
+        state.score += 90 * state.stage;
+        Sound8Bit.upgrade();
         saveProgress(false);
         updateHUD();
+        showToast(`⬆️ Hero naik ke Lv.${getHeroLevel()}!`);
       }
 
-      function handleOverdriveSkill() {
-        if (state.inMenu || state.isPaused || state.stageEnded || state.isAdPaused) return;
-        const now = Date.now();
-        if (now < state.overdriveCooldownEnd) {
-          const sisa = Math.ceil((state.overdriveCooldownEnd - now) / 1000);
-          showToast(`⏳ Pulsa Benteng cooldown: ${sisa}s`);
-          return;
-        }
+      function spawnMinionWave() {
+        const minionHp = 42 + (state.stage - 1) * 5;
+        [-2.2, 0, 2.2].forEach((zOff) => {
+          const mA = createMinionMesh3D("a");
+          mA.position.set(-9.5, 0, zOff);
+          if (scene) scene.add(mA);
+          state.units.push({ team: "a", x: -9.5, z: zOff, hp: minionHp, maxHp: minionHp, cd: 0, stun: 0, mesh: mA });
 
-        state.overdriveCooldownEnd = now + OVERDRIVE_COOLDOWN_MS;
-        Sound8Bit.overdrive();
-        let hitCount = 0;
-        state.creeps.forEach((c) => {
-          c.hp -= 24 + state.stage * 3;
-          c.slowT = 2.6;
-          hitCount += 1;
+          const mB = createMinionMesh3D("b");
+          mB.position.set(9.5, 0, zOff);
+          if (scene) scene.add(mB);
+          state.units.push({ team: "b", x: 9.5, z: zOff, hp: minionHp, maxHp: minionHp, cd: 0, stun: 0, mesh: mB });
         });
-        state.score += 120 * state.stage;
-        showToast(hitCount > 0 ? `⚡ Pulsa Benteng menghantam ${hitCount} musuh!` : "⚡ Pulsa Benteng siap melindungi jalur!");
-        updateHUD();
       }
 
-      function updateOverdriveSkillButton() {
-        const btn = document.getElementById("btn-overdrive-skill");
-        const label = document.getElementById("overdrive-skill-label");
-        if (!btn || !label) return;
-        const rem = state.overdriveCooldownEnd - Date.now();
-        if (rem > 0) {
-          btn.disabled = true;
-          label.textContent = `Pulsa Benteng (${Math.ceil(rem / 1000)}s)`;
-        } else {
-          btn.disabled = false;
-          label.textContent = "Pulsa Benteng";
+      function addSlashEffect3D(actor, radius, colorHex) {
+        const arcMesh = new THREE.Mesh(
+          new THREE.RingGeometry(radius * 0.45, radius * 0.85, 16, 1, -0.7, 1.4),
+          new THREE.MeshBasicMaterial({ color: colorHex, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
+        );
+        arcMesh.rotation.x = -Math.PI / 2;
+        arcMesh.rotation.z = -actor.ang + Math.PI / 2;
+        arcMesh.position.set(actor.x, 0.25, actor.z);
+        if (scene) scene.add(arcMesh);
+        state.fx.push({ t: 0.16, mesh: arcMesh });
+      }
+
+      function slashAttack(actor, dmg, range) {
+        actor.swing = 0.16;
+        addSlashEffect3D(actor, range * 0.35, actor.team === "a" ? 0xfde047 : 0xfb7185);
+
+        const p = state.p;
+        const e = state.e;
+        const tA = state.tA;
+        const tB = state.tB;
+        const worldRange = range * 0.055;
+
+        state.units.forEach((u) => {
+          if (u.team !== actor.team && Math.hypot(u.x - actor.x, u.z - actor.z) <= worldRange + 0.85) {
+            u.hp -= dmg;
+            if (u.hp <= 0 && actor.team === "a") {
+              state.coins += 18;
+              state.score += 55;
+            }
+          }
+        });
+
+        const enemyHero = actor.team === "a" ? e : p;
+        if (enemyHero && enemyHero.resp <= 0 && Math.hypot(enemyHero.x - actor.x, enemyHero.z - actor.z) <= worldRange + 1.15) {
+          enemyHero.hp -= dmg;
+          if (enemyHero.hp <= 0) {
+            enemyHero.resp = 4;
+            if (actor.team === "a") {
+              state.kills += 1;
+              state.coins += 45;
+              state.score += 180;
+              Sound8Bit.kill();
+            }
+          }
+        }
+
+        const enemyTur = actor.team === "a" ? tB : tA;
+        if (enemyTur && enemyTur.hp > 0 && Math.hypot(enemyTur.x - actor.x, enemyTur.z - actor.z) <= worldRange + 1.9) {
+          enemyTur.hp = Math.max(0, enemyTur.hp - dmg);
+          if (actor.team === "a") state.score += 35;
         }
       }
 
-      function finishStage(won) {
+      function castStunNova(actor, dmg, radius) {
+        const worldR = radius * 0.055;
+        const ringMesh = new THREE.Mesh(
+          new THREE.RingGeometry(worldR * 0.72, worldR, 24),
+          new THREE.MeshBasicMaterial({ color: 0xc084fc, side: THREE.DoubleSide, transparent: true, opacity: 0.8 })
+        );
+        ringMesh.rotation.x = -Math.PI / 2;
+        ringMesh.position.set(actor.x, 0.22, actor.z);
+        if (scene) scene.add(ringMesh);
+        state.fx.push({ t: 0.28, mesh: ringMesh });
+
+        state.units.forEach((u) => {
+          if (u.team !== actor.team && Math.hypot(u.x - actor.x, u.z - actor.z) <= worldR) {
+            u.hp -= dmg;
+            u.stun = 1.25;
+            if (u.hp <= 0 && actor.team === "a") {
+              state.coins += 18;
+              state.score += 55;
+            }
+          }
+        });
+
+        const enemyHero = actor.team === "a" ? state.e : state.p;
+        if (enemyHero && enemyHero.resp <= 0 && Math.hypot(enemyHero.x - actor.x, enemyHero.z - actor.z) <= worldR + 0.8) {
+          enemyHero.hp -= dmg;
+          enemyHero.stun = 1.25;
+          if (enemyHero.hp <= 0) {
+            enemyHero.resp = 4;
+            if (actor.team === "a") {
+              state.kills += 1;
+              state.coins += 45;
+              state.score += 180;
+              Sound8Bit.kill();
+            }
+          }
+        }
+      }
+
+      function finishDuel(won) {
         if (state.stageEnded) return;
         state.stageEnded = true;
         state.isWinEnd = won;
-        updateHUD();
 
-        const bonusScore = won ? state.stage * 250 + state.lives * 80 : 0;
-        const bonusCoins = won ? (isGrandBastionStage(state.stage) ? 150 : 60) : 0;
+        const bonusScore = won ? state.stage * 250 + state.kills * 120 : 0;
+        const bonusCoins = won ? (isGrandDawnStage(state.stage) ? 150 : 65) : 0;
 
         if (won) {
           state.score += bonusScore;
@@ -1107,22 +1117,22 @@ canvas { max-width: 100% !important; height: auto !important; }
         const overlay = document.getElementById("stage-clear-overlay");
 
         if (won) {
-          if (emojiEl) emojiEl.textContent = isGrandBastionStage(state.stage) ? "👑🏰⚡🏆" : "🏰⚡🏆";
+          if (emojiEl) emojiEl.textContent = isGrandDawnStage(state.stage) ? "👑⚔️🗼🏆" : "⚔️🗼🏆";
           if (titleEl) {
-            titleEl.textContent = isGrandBastionStage(state.stage)
-              ? `BASTION AGUNG STAGE ${state.stage} AMAN!`
-              : `STAGE ${state.stage} TERPERTAHANKAN!`;
+            titleEl.textContent = isGrandDawnStage(state.stage)
+              ? `PUNCAK FAJAR AGUNG STAGE ${state.stage} MENANG!`
+              : `STAGE ${state.stage} DITAKLUKKAN!`;
           }
-          if (descEl) descEl.textContent = "Seluruh gelombang musuh berhasil dipukul mundur!";
+          if (descEl) descEl.textContent = "Turret musuh di jalur fajar berhasil dihancurkan!";
           if (bonusBox) bonusBox.classList.remove("hidden");
           if (scoreEl) scoreEl.textContent = `+${bonusScore}`;
           if (coinsEl) coinsEl.textContent = `+${bonusCoins} 🪙`;
           if (nextBtn) nextBtn.classList.remove("hidden");
           if (retryBtn) retryBtn.classList.add("hidden");
         } else {
-          if (emojiEl) emojiEl.textContent = "💥🏰🛑";
-          if (titleEl) titleEl.textContent = "BASTION JEBOL!";
-          if (descEl) descEl.textContent = "Musuh menembus pertahanan base. Ulangi stage untuk bertahan kembali!";
+          if (emojiEl) emojiEl.textContent = "💥🗼🛑";
+          if (titleEl) titleEl.textContent = "TURRET KITA HANCUR!";
+          if (descEl) descEl.textContent = "Turret tim Anda roboh. Ulangi stage untuk merebut kembali jalur fajar!";
           if (bonusBox) bonusBox.classList.add("hidden");
           if (nextBtn) nextBtn.classList.add("hidden");
           if (retryBtn) retryBtn.classList.remove("hidden");
@@ -1130,204 +1140,189 @@ canvas { max-width: 100% !important; height: auto !important; }
         if (overlay) overlay.classList.remove("hidden");
       }
 
-      function stepSimulation(dt) {
-        if (state.toSpawn > 0) {
-          state.spawnT -= dt;
-          if (state.spawnT <= 0) {
-            state.toSpawn -= 1;
-            state.spawnT = Math.max(0.42, 1.05 - state.wave * 0.06);
-            const maxHp = 34 + state.wave * 18 + (state.stage - 1) * 4;
-            const mesh = createCreepMesh3D();
-            mesh.position.set(PATH_3D[0].x, 0.25, PATH_3D[0].z);
-            if (scene) scene.add(mesh);
+      function stepDuel(dt) {
+        const p = state.p;
+        const e = state.e;
+        if (!p || !e || !state.tA || !state.tB) return;
 
-            state.creeps.push({
-              x: PATH_3D[0].x,
-              z: PATH_3D[0].z,
-              seg: 1,
-              hp: maxHp,
-              maxHp,
-              speed: 3.1 + Math.min(2.6, state.wave * 0.22 + (state.stage - 1) * 0.02),
-              slowT: 0,
-              mesh
-            });
+        state.waveT -= dt;
+        if (state.waveT <= 0 && state.units.length < 16) {
+          state.waveT = 8.5;
+          spawnMinionWave();
+        }
+
+        [p, e].forEach((h) => {
+          h.atkCd = Math.max(0, h.atkCd - dt);
+          h.dashCd = Math.max(0, h.dashCd - dt);
+          h.novaCd = Math.max(0, h.novaCd - dt);
+          h.stun = Math.max(0, h.stun - dt);
+          h.swing = Math.max(0, h.swing - dt);
+          if (h.resp > 0) {
+            h.resp -= dt;
+            if (h.resp <= 0) {
+              h.hp = h.maxHp;
+              h.x = h.team === "a" ? -9.0 : 9.0;
+              h.z = 0;
+            }
           }
-        } else if (state.creeps.length === 0) {
-          if (state.wave >= MAX_WAVES) {
-            finishStage(true);
-            return;
+          if (h.mesh) {
+            h.mesh.visible = h.resp <= 0;
+            h.mesh.position.set(h.x, 0, h.z);
+            h.mesh.rotation.y = -h.ang + Math.PI / 2;
           }
-          state.waveGap += dt;
-          if (state.waveGap >= 1.35) {
-            state.waveGap = 0;
-            state.coins += 30;
-            startWave(state.wave + 1);
+        });
+
+        // Kontrol Hero Pemain
+        if (p.resp <= 0 && p.stun <= 0) {
+          const mx = (inp.right ? 1 : 0) - (inp.left ? 1 : 0);
+          const mz = (inp.down ? 1 : 0) - (inp.up ? 1 : 0);
+          const ml = Math.hypot(mx, mz);
+          if (ml > 0) {
+            p.ang = Math.atan2(mz, mx);
+            const spd = 7.4;
+            p.x = Math.max(-LANE_HALF_X, Math.min(LANE_HALF_X, p.x + (mx / ml) * spd * dt));
+            p.z = Math.max(-LANE_HALF_Z, Math.min(LANE_HALF_Z, p.z + (mz / ml) * spd * dt));
+          }
+          if (inp.dash && p.dashCd <= 0) {
+            p.dashCd = 2.6;
+            p.x = Math.max(-LANE_HALF_X, Math.min(LANE_HALF_X, p.x + Math.cos(p.ang) * 3.8));
+            p.z = Math.max(-LANE_HALF_Z, Math.min(LANE_HALF_Z, p.z + Math.sin(p.ang) * 3.8));
+            Sound8Bit.dash();
+          }
+          if (inp.nova && p.novaCd <= 0) {
+            p.novaCd = 5.5;
+            castStunNova(p, 26 + (getHeroLevel() - 1) * 5, 118);
+            Sound8Bit.stun();
+          }
+          if (inp.atk && p.atkCd <= 0) {
+            p.atkCd = 0.42;
+            slashAttack(p, getHeroAttackDamage(), 72);
+            Sound8Bit.slash();
+          }
+          if (p.x < -8.8) {
+            p.hp = Math.min(p.maxHp, p.hp + 18 * dt);
           }
         }
 
-        // Gerak musuh sepanjang jalur 3D
-        state.creeps.forEach((c) => {
-          c.slowT = Math.max(0, c.slowT - dt);
-          const spd = c.slowT > 0 ? c.speed * 0.52 : c.speed;
-          const target = PATH_3D[c.seg];
-          if (!target) return;
-          const dx = target.x - c.x;
-          const dz = target.z - c.z;
-          const dist = Math.hypot(dx, dz);
-          if (dist <= spd * dt) {
-            c.x = target.x;
-            c.z = target.z;
-            c.seg += 1;
-          } else {
-            c.x += (dx / dist) * spd * dt;
-            c.z += (dz / dist) * spd * dt;
+        // AI Hero Lawan
+        if (e.resp <= 0 && e.stun <= 0) {
+          const retreat = e.hp < e.maxHp * 0.28;
+          const nearPlayer = p.resp <= 0 && Math.hypot(p.x - e.x, p.z - e.z) < 8.5;
+          const tx = retreat ? 10.2 : (nearPlayer ? p.x : state.tA.x + 2.2);
+          const tz = retreat ? 0 : (nearPlayer ? p.z : 0);
+          const dx = tx - e.x;
+          const dz = tz - e.z;
+          const dist = Math.hypot(dx, dz) || 1;
+          e.ang = Math.atan2(dz, dx);
+          if (retreat || dist > 1.8) {
+            const eSpd = 5.5 + Math.min(2.0, (state.stage - 1) * 0.04);
+            e.x = Math.max(-LANE_HALF_X, Math.min(LANE_HALF_X, e.x + (dx / dist) * eSpd * dt));
+            e.z = Math.max(-LANE_HALF_Z, Math.min(LANE_HALF_Z, e.z + (dz / dist) * eSpd * dt));
           }
-
-          if (c.mesh) {
-            c.mesh.position.x = c.x;
-            c.mesh.position.z = c.z;
-            if (c.mesh.userData.bodyMat) {
-              c.mesh.userData.bodyMat.color.setHex(c.slowT > 0 ? 0x38bdf8 : 0xf43f5e);
-            }
-            if (c.mesh.userData.hpFill) {
-              const ratio = Math.max(0.01, c.hp / c.maxHp);
-              c.mesh.userData.hpFill.scale.x = ratio;
-            }
+          if (!retreat && e.atkCd <= 0 && dist < 2.6) {
+            e.atkCd = 0.72;
+            slashAttack(e, 14 + Math.floor(state.stage * 0.4), 68);
           }
-        });
-
-        // Filter musuh mati atau lolos ke base
-        const remainingCreeps = [];
-        state.creeps.forEach((c) => {
-          if (c.hp <= 0) {
-            state.coins += 14;
-            state.score += 45 + state.wave * 10;
-            if (c.mesh && scene) scene.remove(c.mesh);
-          } else if (c.seg >= PATH_3D.length) {
-            state.lives -= 1;
-            Sound8Bit.leakLife();
-            if (c.mesh && scene) scene.remove(c.mesh);
-          } else {
-            remainingCreeps.push(c);
+          if (e.x > 8.8) {
+            e.hp = Math.min(e.maxHp, e.hp + 14 * dt);
           }
-        });
-        state.creeps = remainingCreeps;
-
-        if (state.lives <= 0) {
-          finishStage(false);
-          return;
         }
 
-        // Menara menembak target terdekat di jangkauan
-        state.towers.forEach((t) => {
-          if (t.mesh && t.mesh.userData.core) {
-            t.mesh.userData.core.rotation.y += dt * (2.5 + t.lv);
-          }
-          t.cd = Math.max(0, t.cd - dt);
-          if (t.cd > 0) return;
-
-          const range = (t.kind === "frost" ? 6.5 : 7.4) + (t.lv - 1) * 0.85;
-          let chosen = null;
-          let bestProgress = -1;
-          state.creeps.forEach((c) => {
-            const d = Math.hypot(c.x - t.x, c.z - t.z);
-            const prog = c.seg + 0.01;
-            if (d <= range && prog > bestProgress) {
-              bestProgress = prog;
-              chosen = c;
+        // Gerak Minion
+        state.units.forEach((u) => {
+          u.cd = Math.max(0, u.cd - dt);
+          u.stun = Math.max(0, u.stun - dt);
+          if (u.stun <= 0) {
+            const dir = u.team === "a" ? 1 : -1;
+            const oppU = state.units.find((o) => o.team !== u.team && Math.hypot(o.x - u.x, o.z - u.z) < 4.2);
+            const oppH = u.team === "a" ? e : p;
+            const oppT = u.team === "a" ? state.tB : state.tA;
+            const tgt = oppU || (oppH && oppH.resp <= 0 && Math.hypot(oppH.x - u.x, oppH.z - u.z) < 4.2 ? oppH : oppT);
+            const dx = tgt.x - u.x;
+            const dz = tgt.z - u.z;
+            const d = Math.hypot(dx, dz) || 1;
+            if (d > 1.25) {
+              u.x += ((dx / d) * 3.1 + dir * 0.35) * dt;
+              u.z += (dz / d) * 3.1 * dt;
+            } else if (u.cd <= 0) {
+              u.cd = 0.9;
+              tgt.hp = Math.max(0, tgt.hp - 7);
+              if (tgt === e && tgt.hp <= 0) e.resp = 4;
             }
-          });
-
-          if (!chosen) return;
-          t.cd = t.kind === "frost" ? 0.85 : Math.max(0.24, 0.48 - (t.lv - 1) * 0.08);
-          const shotMesh = new THREE.Mesh(
-            new THREE.SphereGeometry(0.18, 8, 8),
-            new THREE.MeshBasicMaterial({ color: t.kind === "frost" ? 0x7dd3fc : 0xfde047 })
-          );
-          shotMesh.position.set(t.x, 1.15, t.z);
-          if (scene) scene.add(shotMesh);
-
-          state.shots.push({
-            x: t.x,
-            z: t.z,
-            target: chosen,
-            kind: t.kind,
-            dmg: (t.kind === "frost" ? 12 : 18) + (t.lv - 1) * 11,
-            mesh: shotMesh
-          });
-          Sound8Bit.shoot(t.kind === "frost");
+          }
+          if (u.mesh) u.mesh.position.set(u.x, 0, u.z);
         });
 
-        // Update proyektil
-        const activeShots = [];
-        state.shots.forEach((s) => {
-          if (!state.creeps.includes(s.target)) {
-            if (s.mesh && scene) scene.remove(s.mesh);
+        const aliveUnits = [];
+        state.units.forEach((u) => {
+          if (u.hp <= 0) {
+            if (u.mesh && scene) scene.remove(u.mesh);
+          } else {
+            aliveUnits.push(u);
+          }
+        });
+        state.units = aliveUnits;
+
+        // Serangan Turret
+        [[state.tA, "a"], [state.tB, "b"]].forEach(([tur, team]) => {
+          if (!tur || tur.hp <= 0) {
+            if (tur && tur.mesh) tur.mesh.visible = false;
             return;
           }
-          const dx = s.target.x - s.x;
-          const dz = s.target.z - s.z;
-          const dist = Math.hypot(dx, dz);
-          const spd = 19.5;
-          if (dist <= spd * dt) {
-            s.target.hp -= s.dmg;
-            if (s.kind === "frost") s.target.slowT = 2.1;
-            if (s.mesh && scene) scene.remove(s.mesh);
-          } else {
-            s.x += (dx / dist) * spd * dt;
-            s.z += (dz / dist) * spd * dt;
-            if (s.mesh) {
-              s.mesh.position.x = s.x;
-              s.mesh.position.z = s.z;
-            }
-            activeShots.push(s);
+          tur.cd = Math.max(0, tur.cd - dt);
+          if (tur.cd > 0) return;
+          const oppU = state.units.find((u) => u.team !== team && Math.hypot(u.x - tur.x, u.z - tur.z) < 6.8);
+          const oppH = team === "a" ? e : p;
+          const tgt = oppU || (oppH && oppH.resp <= 0 && Math.hypot(oppH.x - tur.x, oppH.z - tur.z) < 6.8 ? oppH : null);
+          if (tgt) {
+            tur.cd = 1.05;
+            tgt.hp = Math.max(0, tgt.hp - 18);
+            if (tgt === p && p.hp <= 0) p.resp = 4;
+            if (tgt === e && e.hp <= 0) e.resp = 4;
           }
         });
-        state.shots = activeShots;
+
+        // Update Efek 3D
+        const activeFx = [];
+        state.fx.forEach((f) => {
+          f.t -= dt;
+          if (f.t <= 0) {
+            if (f.mesh && scene) scene.remove(f.mesh);
+          } else {
+            activeFx.push(f);
+          }
+        });
+        state.fx = activeFx;
+
+        // Kamera mengikuti posisi hero secara halus
+        if (camera) {
+          const targetCamX = Math.max(-4.5, Math.min(4.5, p.x * 0.35));
+          camera.position.x += (targetCamX - camera.position.x) * Math.min(1, dt * 6);
+          camera.lookAt(camera.position.x * 0.75, 0.2, 0);
+        }
 
         updateHUD();
-      }
 
-      // Visualisasi Grafis 3D Penuh (Three.js)
-      let scene, camera, renderer, groundMesh, pathMeshes = [], padMeshes = [], raycaster, pointerNDC;
-
-      function syncPadVisuals() {
-        padMeshes.forEach((padObj, idx) => {
-          const occupied = state.towers.some((t) => t.padIdx === idx);
-          if (padObj.mat) {
-            padObj.mat.color.setHex(occupied ? 0x334155 : 0xfde047);
-            padObj.mat.opacity = occupied ? 0.45 : 0.72;
-          }
-        });
-      }
-
-      function applyBastionAtmosphere() {
-        if (!scene) return;
-        const atm = BASTION_ATMOSPHERES[state.themeIndex % BASTION_ATMOSPHERES.length];
-        scene.background = new THREE.Color(atm.sky);
-        scene.fog = new THREE.FogExp2(atm.fog, 0.018);
-        if (groundMesh && groundMesh.material) groundMesh.material.color.setHex(atm.ground);
-        pathMeshes.forEach((pm) => {
-          if (pm && pm.material) pm.material.color.setHex(atm.path);
-        });
+        if (state.tB.hp <= 0) finishDuel(true);
+        else if (state.tA.hp <= 0) finishDuel(false);
       }
 
       function initThreeJS() {
         const wrap = document.getElementById("game-canvas-wrap");
-        const canvas = document.getElementById("bastion-canvas");
+        const canvas = document.getElementById("duel-canvas");
         if (!wrap || !canvas || !window.THREE) return;
 
-        const atm = BASTION_ATMOSPHERES[0];
+        const atm = DAWN_ATMOSPHERES[0];
         scene = new THREE.Scene();
         scene.background = new THREE.Color(atm.sky);
-        scene.fog = new THREE.FogExp2(atm.fog, 0.018);
+        scene.fog = new THREE.FogExp2(atm.fog, 0.016);
 
         const w = Math.max(300, wrap.clientWidth);
         const h = Math.max(320, wrap.clientHeight);
 
         camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 160);
-        camera.position.set(0, 15.5, 13.5);
-        camera.lookAt(0, 0.2, -0.4);
+        camera.position.set(0, 14.5, 13.5);
+        camera.lookAt(0, 0.2, 0);
 
         renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
         renderer.setSize(w, h, false);
@@ -1335,98 +1330,61 @@ canvas { max-width: 100% !important; height: auto !important; }
         renderer.shadowMap.enabled = true;
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
-        const ambient = new THREE.AmbientLight(0xdbeafe, 0.85);
+        const ambient = new THREE.AmbientLight(0xd1fae5, 0.85);
         scene.add(ambient);
 
-        const dirLight = new THREE.DirectionalLight(0xfef08a, 1.3);
-        dirLight.position.set(10, 18, 12);
+        const dirLight = new THREE.DirectionalLight(0xfde68a, 1.35);
+        dirLight.position.set(12, 18, 10);
         dirLight.castShadow = true;
         scene.add(dirLight);
 
-        // Alas benteng isometrik 3D
         groundMesh = new THREE.Mesh(
-          new THREE.BoxGeometry(28, 0.5, 16),
+          new THREE.BoxGeometry(34, 0.5, 16),
           new THREE.MeshStandardMaterial({ color: atm.ground, roughness: 0.85 })
         );
         groundMesh.position.set(0, -0.25, 0);
         groundMesh.receiveShadow = true;
         scene.add(groundMesh);
 
-        // Segmen jalur musuh 3D
-        for (let i = 0; i < PATH_3D.length - 1; i++) {
-          const a = PATH_3D[i];
-          const b = PATH_3D[i + 1];
-          const dx = b.x - a.x;
-          const dz = b.z - a.z;
-          const len = Math.hypot(dx, dz) + 1.4;
-          const seg = new THREE.Mesh(
-            new THREE.BoxGeometry(len, 0.12, 1.65),
-            new THREE.MeshStandardMaterial({ color: atm.path, roughness: 0.7 })
-          );
-          seg.position.set((a.x + b.x) * 0.5, 0.06, (a.z + b.z) * 0.5);
-          seg.rotation.y = -Math.atan2(dz, dx);
-          seg.receiveShadow = true;
-          scene.add(seg);
-          pathMeshes.push(seg);
-        }
-
-        // Menara Base kristal biru di ujung jalur
-        const endPt = PATH_3D[PATH_3D.length - 1];
-        const basePillar = new THREE.Mesh(
-          new THREE.CylinderGeometry(1.15, 1.35, 1.6, 8),
-          new THREE.MeshStandardMaterial({ color: 0x0284c7, metalness: 0.5, roughness: 0.3 })
+        laneMesh = new THREE.Mesh(
+          new THREE.BoxGeometry(27.5, 0.12, 9.2),
+          new THREE.MeshStandardMaterial({ color: atm.lane, roughness: 0.72 })
         );
-        basePillar.position.set(endPt.x, 0.8, endPt.z);
-        scene.add(basePillar);
+        laneMesh.position.set(0, 0.06, 0);
+        laneMesh.receiveShadow = true;
+        scene.add(laneMesh);
 
-        // Pad pemasangan menara
-        PADS_3D.forEach((pad) => {
-          const mat = new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.72 });
-          const mesh = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.14, 1.8), mat);
-          mesh.position.set(pad.x, 0.07, pad.z);
-          scene.add(mesh);
-          padMeshes.push({ mesh, mat });
+        window.addEventListener("resize", () => {
+          if (!wrap || !renderer || !camera) return;
+          const nw = Math.max(300, wrap.clientWidth);
+          const nh = Math.max(320, wrap.clientHeight);
+          camera.aspect = nw / nh;
+          camera.updateProjectionMatrix();
+          renderer.setSize(nw, nh, false);
         });
-
-        raycaster = new THREE.Raycaster();
-        pointerNDC = new THREE.Vector2();
-
-        canvas.addEventListener("pointerdown", (ev) => {
-          if (state.inMenu || state.isPaused || state.stageEnded || state.isAdPaused) return;
-          const rect = canvas.getBoundingClientRect();
-          pointerNDC.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
-          pointerNDC.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
-          raycaster.setFromCamera(pointerNDC, camera);
-          const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
-          const hitPt = new THREE.Vector3();
-          if (raycaster.ray.intersectPlane(plane, hitPt)) {
-            interactPadAtWorld(hitPt.x, hitPt.z);
-          }
-        });
-
-        window.addEventListener("resize", handleBastionResize);
       }
 
-      function handleBastionResize() {
-        const wrap = document.getElementById("game-canvas-wrap");
-        if (!wrap || !renderer || !camera) return;
-        const w = Math.max(300, wrap.clientWidth);
-        const h = Math.max(320, wrap.clientHeight);
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-        renderer.setSize(w, h, false);
+      function updateCooldownButtons() {
+        const dashLbl = document.getElementById("dash-cooldown-label");
+        const stunLbl = document.getElementById("stun-cooldown-label");
+        if (dashLbl && state.p) {
+          dashLbl.textContent = state.p.dashCd > 0 ? `${state.p.dashCd.toFixed(1)}s` : "Dash";
+        }
+        if (stunLbl && state.p) {
+          stunLbl.textContent = state.p.novaCd > 0 ? `${state.p.novaCd.toFixed(1)}s` : "Stun";
+        }
       }
 
       let lastTime = performance.now();
-      function animateBastionLoop(now) {
-        requestAnimationFrame(animateBastionLoop);
+      function animateDuelLoop(now) {
+        requestAnimationFrame(animateDuelLoop);
         const dt = Math.min(0.05, (now - lastTime) / 1000);
         lastTime = now;
 
-        updateOverdriveSkillButton();
+        updateCooldownButtons();
 
         if (!state.inMenu && !state.isPaused && !state.stageEnded && !state.isAdPaused) {
-          stepSimulation(dt);
+          stepDuel(dt);
         }
 
         if (renderer && scene && camera) {
@@ -1615,10 +1573,10 @@ canvas { max-width: 100% !important; height: auto !important; }
         if (!modal || !titleEl || !bodyEl) return;
 
         if (type === "about") {
-          titleEl.textContent = "Tentang Bastion Pulse TD";
+          titleEl.textContent = "Tentang Dawn Lane Duel";
           bodyEl.innerHTML = `
-            <p><strong>Bastion Pulse TD</strong> adalah game pertahanan menara isometrik 3D karya <strong>ZapSclap Studio</strong>.</p>
-            <p>Bangun menara Pulse & Frost, lakukan upgrade, dan pertahankan benteng hingga Stage 500.</p>
+            <p><strong>Dawn Lane Duel</strong> adalah game duel jalur fajar 3D karya <strong>ZapSclap Studio</strong>.</p>
+            <p>Dorong jalur bersama minion, kalahkan hero lawan, lakukan upgrade, dan hancurkan turret musuh hingga Stage 500.</p>
           `;
         } else if (type === "contact") {
           titleEl.textContent = "Kontak ZapSclap Studio";
@@ -1635,7 +1593,7 @@ canvas { max-width: 100% !important; height: auto !important; }
         } else {
           titleEl.textContent = "Terms of Service";
           bodyEl.innerHTML = `
-            <p>Dengan memainkan <strong>Bastion Pulse TD</strong>, Anda menyetujui ketentuan penggunaan layanan web ZapSclap Studio.</p>
+            <p>Dengan memainkan <strong>Dawn Lane Duel</strong>, Anda menyetujui ketentuan penggunaan layanan web ZapSclap Studio.</p>
             <p>© 2027 ZapSclap Studio. All Rights Reserved.</p>
           `;
         }
@@ -1650,18 +1608,18 @@ canvas { max-width: 100% !important; height: auto !important; }
         const portalUrl = "https://zapsclapstudio.my.id";
         if (navigator.share) {
           navigator.share({
-            title: "Bastion Pulse TD - ZapSclap Studio",
-            text: "Mainkan Bastion Pulse TD di Portal ZapSclap Studio: " + portalUrl,
+            title: "Dawn Lane Duel - ZapSclap Studio",
+            text: "Mainkan Dawn Lane Duel di Portal ZapSclap Studio: " + portalUrl,
             url: portalUrl
           }).catch(() => {});
         }
         try {
-          const inp = document.createElement("input");
-          inp.value = portalUrl;
-          document.body.appendChild(inp);
-          inp.select();
+          const inpEl = document.createElement("input");
+          inpEl.value = portalUrl;
+          document.body.appendChild(inpEl);
+          inpEl.select();
           document.execCommand("copy");
-          document.body.removeChild(inp);
+          document.body.removeChild(inpEl);
           showToast("📧 Link Portal disalin: " + portalUrl);
         } catch (e) {
           showToast("📧 Portal: " + portalUrl);
@@ -1674,18 +1632,51 @@ canvas { max-width: 100% !important; height: auto !important; }
       }
 
       function bindUIEvents() {
+        window.addEventListener("keydown", (e) => {
+          if (e.code === "KeyP") {
+            if (state.inMenu || state.stageEnded) return;
+            state.isPaused = !state.isPaused;
+            document.getElementById("pause-overlay")?.classList.toggle("hidden", !state.isPaused);
+            return;
+          }
+          if (keyMap[e.code]) {
+            e.preventDefault();
+            inp[keyMap[e.code]] = true;
+          }
+        });
+
+        window.addEventListener("keyup", (e) => {
+          if (keyMap[e.code]) inp[keyMap[e.code]] = false;
+        });
+
+        document.querySelectorAll("[data-hold]").forEach((btn) => {
+          const k = btn.getAttribute("data-hold");
+          btn.addEventListener("pointerdown", (e) => {
+            e.preventDefault();
+            inp[k] = true;
+          });
+          ["pointerup", "pointercancel", "pointerleave"].forEach((ev) => {
+            btn.addEventListener(ev, () => {
+              inp[k] = false;
+            });
+          });
+        });
+
+        document.getElementById("btn-upgrade-hero")?.addEventListener("click", handleUpgradeHero);
+
         document.getElementById("btn-start-new")?.addEventListener("click", () => {
-          Sound8Bit.buildTower(false);
+          Sound8Bit.slash();
           state.score = 0;
+          state.heroBonusLv = 0;
           state.inMenu = false;
           state.isPaused = false;
           document.getElementById("main-menu-overlay")?.classList.add("hidden");
           setupStage(1, 120);
-          showToast("✦ Pertahanan dimulai - Stage 1/500!");
+          showToast("✦ Duel jalur fajar dimulai - Stage 1/500!");
         });
 
         document.getElementById("btn-continue-game")?.addEventListener("click", () => {
-          Sound8Bit.upgradeTower();
+          Sound8Bit.upgrade();
           const saved = loadSavedData();
           state.inMenu = false;
           state.isPaused = false;
@@ -1694,8 +1685,8 @@ canvas { max-width: 100% !important; height: auto !important; }
           if (saved && typeof saved.stage === "number") {
             state.coins = Math.max(120, Number(saved.coins) || 120);
             state.score = Number(saved.score) || 0;
+            state.heroBonusLv = Number(saved.heroBonusLv) || 0;
             state.muted = Boolean(saved.muted);
-            state.overdriveCooldownEnd = Number(saved.overdriveCooldownEnd) || 0;
             syncAudioIcon();
             setupStage(saved.stage, state.coins);
             showToast(`⟳ Melanjutkan Stage ${state.stage}/${TOTAL_STAGES}`);
@@ -1714,18 +1705,13 @@ canvas { max-width: 100% !important; height: auto !important; }
           document.getElementById("howto-modal")?.classList.add("hidden");
         });
 
-        document.getElementById("toolPulse")?.addEventListener("click", () => selectTool("pulse"));
-        document.getElementById("toolFrost")?.addEventListener("click", () => selectTool("frost"));
-        document.getElementById("toolUp")?.addEventListener("click", () => selectTool("up"));
-        document.getElementById("btn-overdrive-skill")?.addEventListener("click", handleOverdriveSkill);
-
         document.getElementById("btn-sponsor-reward")?.addEventListener("click", openRewardModal);
         document.getElementById("btn-close-reward-modal")?.addEventListener("click", closeRewardModal);
         document.getElementById("btn-trigger-reward-ad")?.addEventListener("click", triggerReward150Coins);
 
         document.getElementById("btn-next-stage")?.addEventListener("click", handleNextStageWithAd);
         document.getElementById("btn-retry-stage")?.addEventListener("click", () => {
-          Sound8Bit.buildTower(false);
+          Sound8Bit.slash();
           setupStage(state.stage, Math.max(120, state.coins));
           showToast(`⟳ Mengulangi Stage ${state.stage}/${TOTAL_STAGES}`);
         });
@@ -1787,20 +1773,6 @@ canvas { max-width: 100% !important; height: auto !important; }
           });
         });
         document.getElementById("btn-close-legal")?.addEventListener("click", closeLegalModal);
-
-        window.addEventListener("keydown", (e) => {
-          if (e.code === "KeyP") {
-            if (state.inMenu || state.stageEnded) return;
-            state.isPaused = !state.isPaused;
-            document.getElementById("pause-overlay")?.classList.toggle("hidden", !state.isPaused);
-          } else if (e.key === "1") {
-            selectTool("pulse");
-          } else if (e.key === "2") {
-            selectTool("frost");
-          } else if (e.key === "3") {
-            selectTool("up");
-          }
-        });
       }
 
       window.addEventListener("load", () => {
@@ -1811,17 +1783,18 @@ canvas { max-width: 100% !important; height: auto !important; }
           state.stage = Math.max(1, Math.min(TOTAL_STAGES, Number(saved.stage) || 1));
           state.coins = Math.max(120, Number(saved.coins) || 120);
           state.score = Number(saved.score) || 0;
+          state.heroBonusLv = Number(saved.heroBonusLv) || 0;
           state.muted = Boolean(saved.muted);
-          state.overdriveCooldownEnd = Number(saved.overdriveCooldownEnd) || 0;
         }
 
         syncAudioIcon();
         initThreeJS();
         setupStage(state.stage, state.coins);
         bindUIEvents();
-        requestAnimationFrame(animateBastionLoop);
+        requestAnimationFrame(animateDuelLoop);
       });
     })();
   </script>
 </body>
 </html>
+<!-- zapstudio-build-trigger: 2026-12-15T06:24:25.844Z -->
