@@ -22,8 +22,8 @@ jobs:
           mkdir win_app\www
           copy output\upgraded_game.html win_app\www\index.html
           cd win_app
-          python -c "import json; json.dump({'name':'zapsclap-game','version':'1.0.0','main':'main.js'}, open('package.json','w'))"
-          python -c "open('main.js','w').write('const{app,BrowserWindow}=require(\"electron\");app.whenReady().then(()=>{const w=new BrowserWindow({width:1280,height:720,autoHideMenuBar:true});w.loadFile(\"www/index.html\")});')"
+          Set-Content -Path package.json -Value '{"name":"zapsclap-game","version":"1.0.0","main":"main.js"}'
+          Set-Content -Path main.js -Value 'const { app, BrowserWindow } = require("electron"); app.whenReady().then(() => { const w = new BrowserWindow({ width: 1280, height: 720, autoHideMenuBar: true }); w.loadFile("www/index.html"); });'
           npm install electron@28.3.3 @electron/packager@18.3.3 --save-dev
           npx electron-packager . ZapSclapGame --platform=win32 --arch=x64 --out=dist --overwrite
           powershell Compress-Archive -Path dist\ZapSclapGame-win32-x64\* -DestinationPath ..\Windows-Game-EXE.zip
@@ -48,7 +48,7 @@ jobs:
           mkdir -p android_app/www
           cp output/upgraded_game.html android_app/www/index.html
           cd android_app
-          python3 -c "import json; json.dump({'name':'zapsclap-game','version':'1.0.0'}, open('package.json','w'))"
+          printf '{"name":"zapsclap-game","version":"1.0.0"}\n' > package.json
           npm install @capacitor/core@5.7.8 @capacitor/cli@5.7.8 @capacitor/android@5.7.8
           npx cap init "ZapSclap Game" "com.zapstudio.upgraded3dgame" --web-dir=www
           npx cap add android
